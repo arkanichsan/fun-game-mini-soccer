@@ -1,0 +1,29 @@
+import { NextResponse } from 'next/server';
+import { isAdmin } from '@/lib/admin';
+import { db } from '@/lib/supabase';
+
+export async function POST(req: Request) {
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Akses admin diperlukan.' }, { status: 401 });
+  const b = await req.json().catch(() => ({}));
+  const required = ['title','slug','event_date','start_time','venue_name','venue_address'];
+  if (required.some(k => typeof b[k] !== 'string' || !b[k].trim())) return NextResponse.json({ error: 'Lengkapi nama event, slug, tanggal, jam mulai, venue, dan alamat.' }, { status: 400 });
+  const player_capacity = Number(b.player_capacity ?? b.capacity ?? 32);
+  const goalkeeper_capacity = Number(b.goalkeeper_capacity ?? 0);
+  if (!Number.isInteger(player_capacity) || !Number.isInteger(goalkeeper_capacity) || player_capacity < 0 || goalkeeper_capacity < 0 || player_capacity + goalkeeper_capacity < 1) return NextResponse.json({ error: 'Kuota pemain dan kiper tidak valid.' }, { status: 400 });
+  const facilities = Array.isArray(b.facilities) ? b.facilities.filter((x: unknown) => typeof x === 'string').slice(0,20) : [];
+  const { data, error } = await db().from('events').insert({
+    title:b.title.trim(), slug:b.slug.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-'),
+    event_date:b.event_date, start_time:b.start_time, end_time:b.end_time || null,
+    venue_name:b.venue_name.trim(), venue_address:b.venue_address.trim(), maps_url:b.maps_url || null,
+    facilities, player_capacity, goalkeeper_capacity, capacity:player_capacity+goalkeeper_capacity,
+    fee:b.fee || null, description:b.description || null, status:'open'
+  }).select().single();
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json(data, { status: 201 });
+}
+export async function GET() {
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Akses admin diperlukan.' }, { status: 401 });
+  const { data, error } = await db().from('events').select('*,participants(id,name,role,created_at)').order('created_at',{ascending:false});
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json(data);
+}
