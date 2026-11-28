@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
+import { trackPageView } from '@/lib/analytics';
 
 type EventData = {
   id: string;
@@ -61,6 +62,7 @@ export default function EventPage() {
   }
 
   useEffect(() => {
+    trackPageView('event_detail', slug);
     refresh();
     const t = setInterval(refresh, 5000);
     return () => clearInterval(t);

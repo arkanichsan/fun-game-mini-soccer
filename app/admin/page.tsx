@@ -47,6 +47,12 @@ export default function AdminPage() {
   const [events, setEvents] = useState<any[]>([]);
   const [busyParticipantId, setBusyParticipantId] = useState<string | null>(null);
   const [busyWaitingId, setBusyWaitingId] = useState<string | null>(null);
+  const [analyticsOpen, setAnalyticsOpen] = useState(false);
+  const [analyticsPeriod, setAnalyticsPeriod] = useState('7d');
+  const [analyticsEventId, setAnalyticsEventId] = useState('all');
+  const [analyticsData, setAnalyticsData] = useState<any>(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+  const [analyticsError, setAnalyticsError] = useState('');
 
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<any>(null);
@@ -71,6 +77,21 @@ export default function AdminPage() {
     }
   }
 
+  async function loadAnalytics(eventId = analyticsEventId, period = analyticsPeriod) {
+    setAnalyticsLoading(true);
+    setAnalyticsError('');
+    try {
+      const params = new URLSearchParams({ event_id: eventId, period });
+      const response = await fetch(`/api/admin/analytics?${params.toString()}`, { cache: 'no-store' });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Gagal memuat analytics.');
+      setAnalyticsData(data);
+    } catch (err) {
+      setAnalyticsError(err instanceof Error ? err.message : 'Gagal memuat analytics.');
+    } finally {
+      setAnalyticsLoading(false);
+    }
+  }
   // DELETE PARTICIPANT
   async function removePerson(eventId: string, personId: string) {
     if (!confirm('Hapus peserta ini?')) return;
@@ -515,6 +536,28 @@ export default function AdminPage() {
           <p className="muted">
             Kelola event, peserta, pembayaran, dan materi update dari satu tempat.
           </p>
+          <div className="analytics-entry-row">
+            <div><b>WEBSITE ANALYTICS</b><small>Pantau traffic halaman event dan pengunjung.</small></div>
+            <button type="button" className="admin-action-button analytics-trigger" onClick={() => { const next = !analyticsOpen; setAnalyticsOpen(next); if (next) loadAnalytics(); }}>
+              {analyticsOpen ? 'TUTUP ANALYTICS ↑' : '↗ WEBSITE ANALYTICS'}
+            </button>
+          </div>
+          {analyticsOpen && (
+            <section className="analytics-panel">
+              <div className="analytics-panel-head"><div><span className="eyebrow">TRAFFIC OVERVIEW</span><h2>Website Analytics</h2><p>Data kunjungan mulai dihitung setelah fitur ini aktif.</p></div><button type="button" onClick={() => loadAnalytics()}>↻ Refresh</button></div>
+              <div className="analytics-filters">
+                <label>EVENT<select value={analyticsEventId} onChange={(e) => { setAnalyticsEventId(e.target.value); loadAnalytics(e.target.value, analyticsPeriod); }}><option value="all">Semua Event & Halaman</option>{events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title}</option>)}</select></label>
+                <label>PERIODE<select value={analyticsPeriod} onChange={(e) => { setAnalyticsPeriod(e.target.value); loadAnalytics(analyticsEventId, e.target.value); }}><option value="7d">7 Hari Terakhir</option><option value="30d">30 Hari Terakhir</option><option value="all">Semua Waktu</option></select></label>
+              </div>
+              {analyticsError ? <p className="notice">{analyticsError}</p> : analyticsLoading && !analyticsData ? <p className="muted">Memuat data analytics...</p> : analyticsData && <>
+                <div className="analytics-kpis"><div><small>PAGE VIEWS</small><strong>{analyticsData.total_views.toLocaleString('id-ID')}</strong></div><div><small>UNIQUE VISITORS</small><strong>{analyticsData.unique_visitors.toLocaleString('id-ID')}</strong></div></div>
+                <div className="analytics-breakdown"><h3>TRAFFIC HALAMAN</h3><div><span>Landing page /event</span><b>{analyticsData.by_page.directory || 0}</b></div><div><span>Tab Ongoing Event</span><b>{analyticsData.by_page.ongoing_tab || 0}</b></div><div><span>Tab History Event</span><b>{analyticsData.by_page.history_tab || 0}</b></div><div><span>Detail halaman event</span><b>{analyticsData.by_page.event_detail || 0}</b></div></div>
+                <div className="analytics-breakdown"><h3>PERFORMA PER EVENT</h3>{(analyticsData.events || []).filter((ev: any) => analyticsEventId === 'all' || ev.id === analyticsEventId).map((ev: any) => { const stat = analyticsData.by_event?.[ev.id] || { views: 0, unique_visitors: 0 }; return <div key={ev.id}><span>{ev.title}</span><b>{stat.views} views · {stat.unique_visitors} visitors</b></div>; })}</div>
+                {analyticsData.truncated && <p className="muted">Data dibatasi 10.000 kunjungan terbaru untuk satu permintaan.</p>}
+                {analyticsData.total_views === 0 && <p className="muted">Belum ada data kunjungan pada periode ini. Traffic mulai tercatat setelah migration dijalankan dan versi terbaru ter-deploy.</p>}
+              </>}
+            </section>
+          )}
 
           <button
             type="button"

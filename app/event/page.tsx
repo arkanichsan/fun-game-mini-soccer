@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { trackPageView } from '@/lib/analytics';
 
 type EventItem = {
   id: string;
@@ -53,6 +54,7 @@ export default function EventDirectoryPage() {
       }
     }
     loadEvents();
+    trackPageView('directory');
     return () => { mounted = false; };
   }, []);
 
@@ -86,10 +88,10 @@ export default function EventDirectoryPage() {
 
         <section className="directory-content">
           <div className="directory-switcher" role="tablist" aria-label="Kategori event">
-            <button className={activeTab === 'ongoing' ? 'active' : ''} onClick={() => setActiveTab('ongoing')} role="tab" aria-selected={activeTab === 'ongoing'}>
+            <button className={activeTab === 'ongoing' ? 'active' : ''} onClick={() => { trackPageView('ongoing_tab'); setActiveTab('ongoing'); }} role="tab" aria-selected={activeTab === 'ongoing'}>
               <span className="switch-icon">◷</span> ONGOING EVENT <b>{ongoing.length}</b>
             </button>
-            <button className={activeTab === 'history' ? 'active' : ''} onClick={() => setActiveTab('history')} role="tab" aria-selected={activeTab === 'history'}>
+            <button className={activeTab === 'history' ? 'active' : ''} onClick={() => { trackPageView('history_tab'); setActiveTab('history'); }} role="tab" aria-selected={activeTab === 'history'}>
               <span className="switch-icon">↺</span> HISTORY EVENT <b>{history.length}</b>
             </button>
           </div>

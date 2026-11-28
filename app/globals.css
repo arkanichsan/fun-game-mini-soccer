@@ -624,3 +624,27 @@
 
 @media(max-width:640px) { .directory-footer { align-items:center; text-align:center; } .directory-footer strong,.directory-footer span { text-align:center; } }
 
+
+/* Admin analytics panel — matching the existing matchday palette. */
+.analytics-entry-row { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:26px 0 18px; padding:17px 19px; border:1px solid #dfe5db; border-radius:14px; background:#f8faf5; }
+.analytics-entry-row>div { display:flex; flex-direction:column; gap:5px; }
+.analytics-entry-row b { color:#172d25; font-size:11px; letter-spacing:1.2px; }
+.analytics-entry-row small { color:#7c887f; font-size:11px; }
+.analytics-trigger { background:#172d25 !important; color:#b8f36a !important; border-color:#172d25 !important; }
+.analytics-panel { margin:0 0 28px; padding:22px; border:1px solid #dfe5db; border-radius:16px; background:#fff; box-shadow:0 8px 24px rgba(23,45,37,.05); }
+.analytics-panel-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:20px; }
+.analytics-panel-head h2 { margin:6px 0; color:#172d25; font-family:'Barlow Condensed',sans-serif; font-size:30px; }
+.analytics-panel-head p { margin:0; color:#7c887f; font-size:11px; }
+.analytics-panel-head>button { padding:9px 12px; border:1px solid #dfe5db; border-radius:8px; background:#f6f8f3; color:#172d25; font-size:10px; font-weight:800; }
+.analytics-filters { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+.analytics-filters label { display:flex; flex-direction:column; gap:7px; color:#718477; font-size:9px; font-weight:900; letter-spacing:1px; }
+.analytics-filters select { width:100%; min-height:42px; padding:0 12px; border:1px solid #dfe5db; border-radius:8px; background:#fbfcf9; color:#172d25; font:600 12px 'DM Sans',sans-serif; }
+.analytics-kpis { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+.analytics-kpis>div { display:flex; flex-direction:column; gap:7px; padding:17px; border-radius:11px; background:#172d25; }
+.analytics-kpis small { color:#b8c8ba; font-size:9px; font-weight:900; letter-spacing:1.2px; }
+.analytics-kpis strong { color:#b8f36a; font-family:'Barlow Condensed',sans-serif; font-size:34px; }
+.analytics-breakdown { margin-top:18px; padding:16px; border:1px solid #e5eae2; border-radius:11px; }
+.analytics-breakdown h3 { margin:0 0 12px; color:#718477; font-size:9px; letter-spacing:1.3px; }
+.analytics-breakdown>div { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-top:1px solid #edf0eb; color:#66736a; font-size:11px; }
+.analytics-breakdown>div b { color:#172d25; text-align:right; }
+@media(max-width:600px) { .analytics-entry-row { align-items:stretch; flex-direction:column; } .analytics-trigger { width:100%; } .analytics-panel { padding:15px; } .analytics-filters { grid-template-columns:1fr; } .analytics-panel-head h2 { font-size:26px; } }
