@@ -162,16 +162,6 @@ export default function EventPage() {
           <h1>{event.title}</h1>
         </div>
 
-        {/* Match information is now directly below the event title, without a card. */}
-        <div className="hero-match-info">
-          <div className="hero-match-row">
-            <span className="hero-match-icon" aria-hidden="true">▦</span>
-            <div>
-              <span className="hero-match-label">TANGGAL PERTANDINGAN</span>
-              <strong>{date}</strong>
-            </div>
-          </div>
-
           {!!event.event_images?.length && (
             <div className="event-photo-gallery" aria-label="Galeri foto lapangan">
               <div className="event-photo-main">
@@ -185,6 +175,16 @@ export default function EventPage() {
               {event.event_images.length > 1 && <div className="event-photo-thumbs">{event.event_images.map((url, index) => <button type="button" key={url} className={activeGalleryImage === index ? 'active' : ''} onClick={() => setActiveGalleryImage(index)} aria-label={`Lihat foto ${index + 1}`}><img src={url} alt={`Thumbnail lapangan ${index + 1}`} /></button>)}</div>}
             </div>
           )}
+
+        {/* Match information follows the field photo gallery. */}
+        <div className="hero-match-info">
+          <div className="hero-match-row">
+            <span className="hero-match-icon" aria-hidden="true">▦</span>
+            <div>
+              <span className="hero-match-label">TANGGAL PERTANDINGAN</span>
+              <strong>{date}</strong>
+            </div>
+          </div>
 
           <div className="hero-match-row">
             <span className="hero-match-icon" aria-hidden="true">◷</span>
