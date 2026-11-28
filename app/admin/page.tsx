@@ -87,6 +87,20 @@ export default function AdminPage() {
     }
   }
 
+  async function demotePerson(eventId: string, personId: string, name: string) {
+    if (!confirm(`Turunkan ${name} ke Waiting List? Status pembayaran akan tetap disimpan.`)) return;
+    setBusyParticipantId(personId);
+    const r = await fetch(`/api/admin/events/${eventId}/waiting-list`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'demote', participant_id: personId }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) setError(d.error || 'Gagal memindahkan peserta ke Waiting List.');
+    else await loadEvents();
+    setBusyParticipantId(null);
+  }
+
   // WAITING LIST: add, promote, or remove entries.
   async function addWaitingEntry(eventId: string) {
     const name = prompt('Nama peserta waiting list:');
@@ -1000,6 +1014,13 @@ export default function AdminPage() {
 
                       <button
                         type="button"
+                        disabled={busyParticipantId === p.id}
+                        onClick={() => demotePerson(ev.id, p.id, p.name)}
+                      >
+                        {busyParticipantId === p.id ? 'Memproses...' : 'Turunkan ke WL'}
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => removePerson(ev.id, p.id)}
                       >
                         Hapus
@@ -1021,7 +1042,7 @@ export default function AdminPage() {
                       <li key={entry.id}>
                         <div className="admin-waiting-person">
                           <b>{index + 1}. {entry.name}</b>
-                          <small>{entry.role === 'goalkeeper' ? 'Kiper' : 'Pemain'}{entry.whatsapp ? ` · WA: ${entry.whatsapp}` : ''}</small>
+                          <small>{entry.role === 'goalkeeper' ? 'Kiper' : 'Pemain'} · {entry.paid ? 'Sudah bayar' : 'Belum bayar'}{entry.whatsapp ? ` · WA: ${entry.whatsapp}` : ''}</small>
                         </div>
                         <div className="admin-waiting-actions">
                           <button type="button" disabled={busyWaitingId === entry.id} onClick={() => promoteWaitingEntry(ev.id, entry.id, entry.name)}>{busyWaitingId === entry.id ? 'Memproses...' : 'Promosikan'}</button>

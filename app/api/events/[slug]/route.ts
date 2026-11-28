@@ -13,7 +13,7 @@ export async function GET(
 
   const { data: event, error } = await client
     .from('events')
-    .select('*,participants(id,name,role,paid,created_at)')
+    .select('*,participants(id,name,role,paid,created_at),event_waiting_list(id,name,role,paid,created_at)')
     .eq('slug', slug)
     .single();
 
@@ -27,5 +27,6 @@ export async function GET(
   return NextResponse.json({
     event,
     participants: event.participants ?? [],
+    waiting_list: event.event_waiting_list ?? [],
   });
 }

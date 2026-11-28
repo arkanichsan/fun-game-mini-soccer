@@ -455,3 +455,29 @@
   .admin-waiting-actions { width: 100%; }
   .admin-waiting-actions button { flex: 1; }
 }
+
+
+/* Public waiting list visibility */
+.public-waiting-list {
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid #eadfca;
+  border-radius: 16px;
+  background: #fffaf1;
+}
+.public-waiting-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+.public-waiting-head h3 { margin:0 0 4px; font-size:13px; letter-spacing:1.2px; }
+.public-waiting-head span { color:#8b7960; font-size:10px; }
+.public-waiting-head .waiting-live { color:#4d8b48; font-weight:900; font-size:9px; letter-spacing:1px; }
+.public-waiting-group { margin-top:14px; }
+.public-waiting-group > b { display:block; color:#8b7960; font-size:9px; letter-spacing:1.2px; margin-bottom:5px; }
+.public-waiting-group ol { list-style:none; margin:0; padding:0; }
+.public-waiting-group li { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #efe7d9; }
+.public-waiting-group li > span { color:#9b8a70; font-size:10px; font-weight:800; }
+.public-waiting-group li strong { font-size:12px; }
+.public-waiting-group li small { margin-left:auto; color:#9a7a3e; font-size:8px; font-weight:900; letter-spacing:.4px; text-align:right; }
+@media(max-width:560px) {
+  .public-waiting-list { padding:14px; }
+  .public-waiting-group li { gap:8px; }
+  .public-waiting-group li small { font-size:7px; }
+}

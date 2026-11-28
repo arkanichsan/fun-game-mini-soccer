@@ -30,12 +30,15 @@ type Participant = {
   created_at: string;
 };
 
+type WaitingEntry = Participant;
+
 export default function EventPage() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
 
   const [event, setEvent] = useState<EventData | null>(null);
   const [people, setPeople] = useState<Participant[]>([]);
+  const [waitingList, setWaitingList] = useState<WaitingEntry[]>([]);
   const [name, setName] = useState('');
   const [role, setRole] = useState<'player' | 'goalkeeper'>('player');
   const [loading, setLoading] = useState(true);
@@ -49,6 +52,7 @@ export default function EventPage() {
     if (r.ok) {
       setEvent(d.event);
       setPeople(d.participants || []);
+      setWaitingList(d.waiting_list || []);
     } else {
       setNotice(d.error || 'Event tidak ditemukan.');
     }
@@ -82,7 +86,9 @@ export default function EventPage() {
     }
 
     setName('');
-    setNotice('Nama berhasil ditambahkan!');
+    setNotice(d.waiting_list
+      ? 'Kuota posisi penuh. Nama lo berhasil masuk Waiting List!'
+      : 'Nama berhasil masuk daftar peserta!');
     refresh();
   }
 
@@ -117,6 +123,8 @@ export default function EventPage() {
     role === 'player'
       ? players.length >= playerLimit
       : keepers.length >= keeperLimit;
+  const waitingPlayers = waitingList.filter((p) => p.role === 'player');
+  const waitingKeepers = waitingList.filter((p) => p.role === 'goalkeeper');
 
   const date = new Date(`${event.event_date}T00:00:00`).toLocaleDateString(
     'id-ID',
@@ -305,6 +313,36 @@ export default function EventPage() {
             ) : (
               <div className="empty">Belum ada kiper.</div>
             )}
+
+            <div className="public-waiting-list">
+              <div className="public-waiting-head">
+                <div>
+                  <h3>WAITING LIST</h3>
+                  <span>{waitingList.length} orang mengantre</span>
+                </div>
+                <span className="waiting-live">● LIVE</span>
+              </div>
+              {waitingList.length ? (
+                <>
+                  {waitingPlayers.length > 0 && (
+                    <div className="public-waiting-group">
+                      <b>PEMAIN ({waitingPlayers.length})</b>
+                      <ol>
+                        {waitingPlayers.map((p, i) => <li key={p.id}><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><small>{p.paid ? 'SUDAH BAYAR' : 'MENUNGGU SLOT'}</small></li>)}
+                      </ol>
+                    </div>
+                  )}
+                  {waitingKeepers.length > 0 && (
+                    <div className="public-waiting-group">
+                      <b>KIPER ({waitingKeepers.length})</b>
+                      <ol>
+                        {waitingKeepers.map((p, i) => <li key={p.id}><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><small>{p.paid ? 'SUDAH BAYAR' : 'MENUNGGU SLOT'}</small></li>)}
+                      </ol>
+                    </div>
+                  )}
+                </>
+              ) : <p className="empty">Belum ada antrean waiting list.</p>}
+            </div>
           </article>
         </div>
 
@@ -316,7 +354,7 @@ export default function EventPage() {
               <br />
               <em>game.</em>
             </h2>
-            <p>Masukkan nama lo untuk masuk ke daftar pemain.</p>
+            <p>Masukkan nama dan posisi. Kalau kuota sudah penuh, pendaftaran otomatis masuk Waiting List.</p>
 
             <form onSubmit={join}>
               <label htmlFor="player-role">POSISI</label>
@@ -328,13 +366,10 @@ export default function EventPage() {
                 }
                 disabled={event.status !== 'open'}
               >
-                <option value="player" disabled={players.length >= playerLimit}>
+                <option value="player">
                   Pemain ({players.length}/{playerLimit})
                 </option>
-                <option
-                  value="goalkeeper"
-                  disabled={keepers.length >= keeperLimit}
-                >
+                <option value="goalkeeper">
                   Kiper ({keepers.length}/{keeperLimit})
                 </option>
               </select>
@@ -348,20 +383,16 @@ export default function EventPage() {
                 minLength={2}
                 maxLength={50}
                 required
-                disabled={event.status !== 'open' || selectedFull}
+                disabled={event.status !== 'open'}
               />
 
               <button
                 className="button dark"
                 disabled={
-                  sending || event.status !== 'open' || selectedFull
+                  sending || event.status !== 'open'
                 }
               >
-                {sending
-                  ? 'MENDAFTARKAN...'
-                  : selectedFull
-                    ? 'KUOTA POSISI PENUH'
-                    : 'GABUNG SEKARANG  →'}
+                {sending ? 'MENDAFTARKAN...' : selectedFull ? 'GABUNG WAITING LIST  →' : 'GABUNG SEKARANG  →'}
               </button>
             </form>
 
