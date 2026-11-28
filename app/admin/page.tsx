@@ -907,7 +907,12 @@ export default function AdminPage() {
 
               {expandedParticipants.includes(ev.id) && (
               <div className="admin-people">
-                {(ev.participants || []).map((p: any, i: number) => (
+                {[...(ev.participants || [])]
+                  .sort((a: any, b: any) => {
+                    if (!!a.paid !== !!b.paid) return a.paid ? -1 : 1;
+                    return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+                  })
+                  .map((p: any, i: number) => (
                   <div className="admin-person" key={p.id}>
                     <div className="admin-person-info">
                       <span>

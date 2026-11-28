@@ -102,8 +102,15 @@ export default function EventPage() {
     );
   }
 
-  const players = people.filter((p) => (p.role || 'player') === 'player');
-  const keepers = people.filter((p) => p.role === 'goalkeeper');
+  // Paid participants appear first; within each payment group, preserve original signup order.
+  const sortByPaymentThenSignup = (list: Participant[]) =>
+    [...list].sort((a, b) => {
+      if (a.paid !== b.paid) return a.paid ? -1 : 1;
+      return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+    });
+
+  const players = sortByPaymentThenSignup(people.filter((p) => (p.role || 'player') === 'player'));
+  const keepers = sortByPaymentThenSignup(people.filter((p) => p.role === 'goalkeeper'));
   const playerLimit = event.player_capacity ?? event.capacity;
   const keeperLimit = event.goalkeeper_capacity ?? 0;
   const selectedFull =
