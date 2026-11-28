@@ -46,6 +46,7 @@ export default function AdminPage() {
   const [busy, setBusy] = useState(false);
   const [events, setEvents] = useState<any[]>([]);
   const [busyParticipantId, setBusyParticipantId] = useState<string | null>(null);
+  const [busyWaitingId, setBusyWaitingId] = useState<string | null>(null);
 
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<any>(null);
@@ -84,6 +85,46 @@ export default function AdminPage() {
     } else {
       setError('Gagal menghapus peserta.');
     }
+  }
+
+  // WAITING LIST: add, promote, or remove entries.
+  async function addWaitingEntry(eventId: string) {
+    const name = prompt('Nama peserta waiting list:');
+    if (!name?.trim()) return;
+    const roleAnswer = prompt('Posisi: ketik P untuk Pemain atau K untuk Kiper', 'P');
+    if (!roleAnswer) return;
+    const role = roleAnswer.trim().toLowerCase().startsWith('k') ? 'goalkeeper' : 'player';
+    const whatsapp = prompt('Nomor WhatsApp (opsional):', '') || '';
+    const r = await fetch(`/api/admin/events/${eventId}/waiting-list`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name.trim(), role, whatsapp }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) setError(d.error || 'Gagal menambahkan waiting list.');
+    else await loadEvents();
+  }
+
+  async function promoteWaitingEntry(eventId: string, waitingId: string, name: string) {
+    if (!confirm(`Promosikan ${name} ke daftar peserta resmi? Status awalnya Belum Bayar.`)) return;
+    setBusyWaitingId(waitingId);
+    const r = await fetch(`/api/admin/events/${eventId}/waiting-list`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'promote', waiting_id: waitingId }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) setError(d.error || 'Gagal mempromosikan peserta.');
+    else await loadEvents();
+    setBusyWaitingId(null);
+  }
+
+  async function removeWaitingEntry(eventId: string, waitingId: string, name: string) {
+    if (!confirm(`Hapus ${name} dari waiting list?`)) return;
+    const r = await fetch(`/api/admin/events/${eventId}/waiting-list?waiting_id=${waitingId}`, { method: 'DELETE' });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) setError(d.error || 'Gagal menghapus waiting list.');
+    else await loadEvents();
   }
 
   // EDIT PARTICIPANT NAME
@@ -968,6 +1009,29 @@ export default function AdminPage() {
                 ))}
               </div>
               )}
+
+              <section className="admin-waiting-list">
+                <div className="admin-waiting-head">
+                  <div><b>Waiting List</b><small>{ev.event_waiting_list?.length || 0} orang dalam antrean</small></div>
+                  <button type="button" className="admin-action-button" onClick={() => addWaitingEntry(ev.id)}>+ Tambah WL</button>
+                </div>
+                {(ev.event_waiting_list || []).length > 0 ? (
+                  <ol className="admin-waiting-items">
+                    {[...(ev.event_waiting_list || [])].sort((a: any, b: any) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime()).map((entry: any, index: number) => (
+                      <li key={entry.id}>
+                        <div className="admin-waiting-person">
+                          <b>{index + 1}. {entry.name}</b>
+                          <small>{entry.role === 'goalkeeper' ? 'Kiper' : 'Pemain'}{entry.whatsapp ? ` · WA: ${entry.whatsapp}` : ''}</small>
+                        </div>
+                        <div className="admin-waiting-actions">
+                          <button type="button" disabled={busyWaitingId === entry.id} onClick={() => promoteWaitingEntry(ev.id, entry.id, entry.name)}>{busyWaitingId === entry.id ? 'Memproses...' : 'Promosikan'}</button>
+                          <button type="button" onClick={() => removeWaitingEntry(ev.id, entry.id, entry.name)}>Hapus</button>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                ) : <p className="muted">Belum ada peserta waiting list.</p>}
+              </section>
 
             </div>
           ))}
