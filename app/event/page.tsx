@@ -70,16 +70,7 @@ export default function EventDirectoryPage() {
 
   return (
     <main className="directory-page">
-      <div className="directory-shell">
-        <header className="directory-topbar">
-          <span className="directory-header-label">MATCHDAY / COMMUNITY</span>
-          <nav className="directory-nav" aria-label="Navigasi utama">
-            <a className="is-active" href="/event">EVENT</a>
-          </nav>
-          <a className="directory-admin-link" href="/admin">ADMIN <span>↗</span></a>
-        </header>
-
-        <section className="directory-hero">
+      <div className="directory-shell">`r`n        <section className="directory-hero">
           <div className="directory-hero-copy">
             <span className="directory-eyebrow">MATCHDAY / COMMUNITY</span>
             <h1>PILIH EVENT.<br /><em>GABUNG MAIN.</em></h1>

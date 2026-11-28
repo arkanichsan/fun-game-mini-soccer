@@ -613,3 +613,8 @@
 
 .directory-header-label { color:#718477; font-size:10px; font-weight:900; letter-spacing:2px; }
 
+
+.directory-event-cta { background:#fff; color:#172d25; border:1px solid #dfe5db; }
+.directory-event-cta:hover { background:#f4f6f1; color:#172d25; }
+.directory-event-cta span { color:#172d25; }
+
