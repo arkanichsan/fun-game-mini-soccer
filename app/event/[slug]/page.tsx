@@ -199,27 +199,29 @@ export default function EventPage() {
         </div>
       </header>
 
+      <section className="facility-section">
+        <article className="panel">
+          <div className="section-heading">
+            <span className="number">01</span>
+            <h2>Fasilitas</h2>
+          </div>
+          {event.facilities?.length ? (
+            <div className="facility-list">
+              {event.facilities.map((f, i) => (
+                <span className="facility" key={i}>
+                  <i>✓</i>
+                  {f}
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="muted">Informasi fasilitas belum ditambahkan.</p>
+          )}
+        </article>
+      </section>
+
       <section className="content-grid">
         <div className="main-column">
-          <article className="panel">
-            <div className="section-heading">
-              <span className="number">01</span>
-              <h2>Fasilitas</h2>
-            </div>
-            {event.facilities?.length ? (
-              <div className="facility-list">
-                {event.facilities.map((f, i) => (
-                  <span className="facility" key={i}>
-                    <i>✓</i>
-                    {f}
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <p className="muted">Informasi fasilitas belum ditambahkan.</p>
-            )}
-          </article>
-
           <article className="panel">
             <div className="section-heading">
               <span className="number">02</span>
@@ -378,10 +380,6 @@ export default function EventPage() {
             </div>
           </article>
 
-          <div className="side-note">
-            <b>PLAY FAIR. HAVE FUN.</b>
-            <span>See you on the pitch.</span>
-          </div>
         </aside>
       </section>
 
