@@ -12,6 +12,7 @@ type EventItem = {
   end_time?: string | null;
   venue_name: string;
   venue_address: string;
+  event_images?: string[] | null;
   maps_url?: string | null;
   capacity: number;
   player_capacity?: number;
@@ -124,10 +125,9 @@ export default function EventDirectoryPage() {
                 const isOpen = event.status === 'open' && event.event_date >= todayKey;
                 return activeTab === 'ongoing' ? (
                   <article className="directory-event-card" key={event.id}>
-                    <div className="directory-event-visual">
-                      <div className="visual-grid" />
+                    <div className={`directory-event-visual ${event.event_images?.[0] ? "has-event-photo" : ""}`}>
+                      {event.event_images?.[0] ? <img className="directory-event-photo" src={event.event_images[0]} alt={`Foto lapangan ${event.title}`} /> : <><div className="visual-grid" /><span className="visual-ball">⚽</span></>}
                       <span className="visual-label">MATCHDAY / {String(index + 1).padStart(2, '0')}</span>
-                      <span className="visual-ball">⚽</span>
                       <span className="visual-date">{new Date(`${event.event_date}T00:00:00`).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }).toUpperCase()}</span>
                     </div>
                     <div className="directory-event-info">
