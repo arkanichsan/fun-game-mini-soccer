@@ -375,3 +375,37 @@
   .event-admin-secondary-actions { gap: 10px; }
   .event-admin-secondary-actions .admin-card-action { flex: 1 1 100%; }
 }
+
+/* Compact participant rows on mobile: prevent the info column from stretching. */
+@media (max-width: 560px) {
+  .event-admin-card .admin-people .admin-person {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 0;
+    height: auto;
+    padding: 16px 0;
+  }
+
+  .event-admin-card .admin-people .admin-person-info {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 0;
+    gap: 7px;
+  }
+
+  .event-admin-card .admin-people .admin-person-actions {
+    flex: 0 0 auto;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .event-admin-card .admin-people .admin-person-actions button {
+    min-height: 38px;
+    padding: 9px 12px;
+  }
+}
