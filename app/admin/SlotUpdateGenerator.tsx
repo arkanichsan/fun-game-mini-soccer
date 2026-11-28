@@ -1,0 +1,538 @@
+'use client';
+
+import { useMemo, useRef, useState } from 'react';
+import { toPng } from 'html-to-image';
+
+type Participant = {
+  id: string;
+  name: string;
+  role?: string;
+  paid?: boolean;
+};
+
+type EventData = {
+  id: string;
+  title: string;
+  event_date?: string;
+  start_time?: string;
+  end_time?: string;
+  venue_name?: string;
+  venue_address?: string;
+  fee?: string | number;
+  facilities?: string[] | string;
+  player_capacity?: number;
+  goalkeeper_capacity?: number;
+  capacity?: number;
+  participants?: Participant[];
+};
+
+type Props = {
+  events: EventData[];
+};
+
+export default function SlotUpdateGenerator({ events }: Props) {
+  const [selectedId, setSelectedId] = useState('');
+  const [downloading, setDownloading] = useState(false);
+  const posterRef = useRef<HTMLDivElement>(null);
+
+  const selectedEvent = useMemo(
+    () => events.find((event) => event.id === selectedId) ?? events[0],
+    [events, selectedId]
+  );
+
+  if (!events?.length || !selectedEvent) {
+    return (
+      <section style={styles.wrapper}>
+        <span style={styles.eyebrow}>05 / EVENT MANAGEMENT</span>
+        <h2 style={styles.sectionTitle}>Slot Update Generator</h2>
+        <p style={styles.description}>Belum ada event untuk dibuatkan poster.</p>
+      </section>
+    );
+  }
+
+  const participants = selectedEvent.participants ?? [];
+  const players = participants.filter((person) => person.role !== 'goalkeeper');
+  const keepers = participants.filter((person) => person.role === 'goalkeeper');
+
+  const playerCapacity = selectedEvent.player_capacity ?? 28;
+  const keeperCapacity = selectedEvent.goalkeeper_capacity ?? 4;
+  const totalCapacity = playerCapacity + keeperCapacity;
+  const totalRegistered = players.length + keepers.length;
+  const playerRemaining = Math.max(0, playerCapacity - players.length);
+  const keeperRemaining = Math.max(0, keeperCapacity - keepers.length);
+
+  const facilities = Array.isArray(selectedEvent.facilities)
+    ? selectedEvent.facilities
+    : (selectedEvent.facilities ?? '')
+        .split(',')
+        .map((item) => item.trim())
+        .filter(Boolean);
+
+  function formatDate(date?: string) {
+    if (!date) return 'TANGGAL MENYUSUL';
+
+    const parsed = new Date(`${date}T00:00:00`);
+    if (Number.isNaN(parsed.getTime())) return date.toUpperCase();
+
+    return parsed
+      .toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric',
+      })
+      .toUpperCase();
+  }
+
+  function getSlotColor(remaining: number) {
+    if (remaining === 0) return '#8b948e';
+    if (remaining <= 10) return '#e44d43';
+    if (remaining <= 20) return '#d5a928';
+    return '#8bc900';
+  }
+
+  async function downloadPoster() {
+    if (!posterRef.current || downloading) return;
+
+    try {
+      setDownloading(true);
+      const dataUrl = await toPng(posterRef.current, {
+        pixelRatio: 2,
+        backgroundColor: '#ffffff',
+        cacheBust: true,
+      });
+
+      const link = document.createElement('a');
+      link.download = `slot-update-${selectedEvent.id}.png`;
+      link.href = dataUrl;
+      link.click();
+    } catch (error) {
+      console.error('Gagal membuat poster:', error);
+      alert('Gagal membuat poster. Coba lagi.');
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  async function copyWhatsApp() {
+    const message = [
+      `⚽ SLOT UPDATE — ${selectedEvent.title}`,
+      '',
+      `PEMAIN: ${players.length}/${playerCapacity}`,
+      playerRemaining === 0 ? 'Status: FULL' : `Sisa ${playerRemaining} slot`,
+      '',
+      `KIPER: ${keepers.length}/${keeperCapacity}`,
+      keeperRemaining === 0 ? 'Status: FULL' : `Sisa ${keeperRemaining} slot`,
+      '',
+      `Tanggal: ${formatDate(selectedEvent.event_date)}`,
+      `Waktu: ${selectedEvent.start_time || '18:00'} – ${selectedEvent.end_time || '20:00'} WIB`,
+      `Lokasi: ${selectedEvent.venue_name || '-'}`,
+      `HTM: ${selectedEvent.fee ?? '-'}`,
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(message);
+      alert('Teks update berhasil disalin!');
+    } catch {
+      alert('Gagal menyalin teks. Pastikan browser mengizinkan akses clipboard.');
+    }
+  }
+
+  function renderRoster(
+    list: Participant[],
+    capacity: number,
+    role: 'player' | 'keeper'
+  ) {
+    const visiblePeople = list.slice(0, capacity);
+    const emptySlots = Math.max(0, capacity - visiblePeople.length);
+
+    return (
+      <div style={styles.rosterGrid}>
+        {visiblePeople.map((person, index) => (
+          <div style={styles.rosterRow} key={person.id || `${role}-${index}`}>
+            <span style={styles.rosterNumber}>
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <span style={styles.rosterName}>{person.name}</span>
+          </div>
+        ))}
+
+        {Array.from({ length: emptySlots }, (_, index) => (
+          <div style={styles.rosterRow} key={`empty-${role}-${index}`}>
+            <span style={{ ...styles.rosterNumber, color: '#aab2ad' }}>
+              {String(visiblePeople.length + index + 1).padStart(2, '0')}
+            </span>
+            <span style={{ ...styles.rosterName, color: '#aab2ad' }}>—</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <section style={styles.wrapper}>
+      <div style={styles.sectionHeader}>
+        <div>
+          <span style={styles.eyebrow}>05 / EVENT MANAGEMENT</span>
+          <h2 style={styles.sectionTitle}>Slot Update Generator</h2>
+          <p style={styles.description}>
+            Buat poster update kuota langsung dari data pendaftaran.
+          </p>
+        </div>
+      </div>
+
+      <div style={styles.controls}>
+        <label style={styles.label}>
+          PILIH EVENT
+          <select
+            value={selectedEvent.id}
+            onChange={(event) => setSelectedId(event.target.value)}
+            style={styles.select}
+          >
+            {events.map((event) => (
+              <option key={event.id} value={event.id}>
+                {event.title}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <div style={styles.buttonRow}>
+          <button type="button" onClick={copyWhatsApp} style={styles.secondaryButton}>
+            COPY WHATSAPP
+          </button>
+          <button
+            type="button"
+            onClick={downloadPoster}
+            disabled={downloading}
+            style={{
+              ...styles.primaryButton,
+              opacity: downloading ? 0.65 : 1,
+              cursor: downloading ? 'wait' : 'pointer',
+            }}
+          >
+            {downloading ? 'MEMBUAT PNG...' : 'DOWNLOAD POSTER ↓'}
+          </button>
+        </div>
+      </div>
+
+      <div style={styles.previewArea}>
+        <div ref={posterRef} style={styles.poster}>
+          <header style={styles.posterTop}>
+            <div style={styles.kicker}>{selectedEvent.title}</div>
+            <h1 style={styles.posterTitle}>SLOT UPDATE</h1>
+            <div style={styles.dateText}>
+              MATCHDAY · {formatDate(selectedEvent.event_date)}
+            </div>
+          </header>
+
+          <section style={styles.totalSection}>
+            <div style={styles.totalNumber}>
+              {totalRegistered}/{totalCapacity}
+            </div>
+            <div style={styles.totalLabel}>
+              TOTAL
+              <br />
+              TERDAFTAR
+            </div>
+          </section>
+
+          <section style={styles.rosterSection}>
+            <div style={styles.playerColumn}>
+              <div style={styles.rosterHeading}>
+                <strong>PEMAIN ({players.length}/{playerCapacity})</strong>
+                <span
+                  style={{
+                    ...styles.remainingBadge,
+                    background: getSlotColor(playerRemaining),
+                  }}
+                >
+                  {playerRemaining === 0 ? 'FULL' : `SISA ${playerRemaining} SLOT`}
+                </span>
+              </div>
+              {renderRoster(players, playerCapacity, 'player')}
+            </div>
+
+            <div style={styles.keeperColumn}>
+              <div style={styles.rosterHeading}>
+                <strong>KIPER ({keepers.length}/{keeperCapacity})</strong>
+                <span
+                  style={{
+                    ...styles.remainingBadge,
+                    background: getSlotColor(keeperRemaining),
+                  }}
+                >
+                  {keeperRemaining === 0 ? 'FULL' : `SISA ${keeperRemaining} SLOT`}
+                </span>
+              </div>
+              {renderRoster(keepers, keeperCapacity, 'keeper')}
+            </div>
+          </section>
+
+          <section style={styles.eventInfo}>
+            <div style={styles.infoItem}>
+              <span style={styles.infoIcon}>◷</span>
+              <div style={styles.infoText}>
+                <b>WAKTU</b>
+                <span>
+                  {selectedEvent.start_time || '18:00'} –{' '}
+                  {selectedEvent.end_time || '20:00'} WIB
+                </span>
+              </div>
+            </div>
+
+            <div style={styles.infoItem}>
+              <span style={styles.infoIcon}>◎</span>
+              <div style={styles.infoText}>
+                <b>LOKASI</b>
+                <span>{selectedEvent.venue_name || '-'}</span>
+                {selectedEvent.venue_address ? (
+                  <small>{selectedEvent.venue_address}</small>
+                ) : null}
+              </div>
+            </div>
+
+            <div style={{ ...styles.infoItem, borderRight: 'none', paddingRight: 0 }}>
+              <span style={styles.infoIcon}>↗</span>
+              <div style={styles.infoText}>
+                <b>HTM</b>
+                <span>{selectedEvent.fee ?? '-'}</span>
+              </div>
+            </div>
+          </section>
+
+          <div style={styles.facilityBar}>
+            <strong>FASILITAS</strong>
+            {facilities.length > 0 ? (
+              facilities.map((facility, index) => <span key={`${facility}-${index}`}>{facility}</span>)
+            ) : (
+              <span>-</span>
+            )}
+          </div>
+
+          <footer style={styles.posterFooter}>FUN GAME MINI SOCCER</footer>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const styles: Record<string, React.CSSProperties> = {
+  wrapper: {
+    marginTop: 48,
+    padding: 24,
+    background: '#fff',
+    border: '1px solid #e8ebe6',
+    borderRadius: 16,
+    color: '#153b30',
+  },
+  sectionHeader: { marginBottom: 20 },
+  eyebrow: {
+    fontSize: 10,
+    fontWeight: 800,
+    letterSpacing: 2,
+    color: '#829087',
+  },
+  sectionTitle: { fontSize: 25, margin: '8px 0', fontWeight: 800 },
+  description: { fontSize: 13, color: '#7c8780', margin: 0 },
+  controls: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'end',
+    gap: 16,
+    marginBottom: 24,
+  },
+  label: {
+    display: 'grid',
+    gap: 8,
+    fontSize: 10,
+    fontWeight: 800,
+    letterSpacing: 1,
+    flex: '1 1 220px',
+  },
+  select: {
+    width: '100%',
+    padding: 12,
+    border: '1px solid #dce3dc',
+    borderRadius: 8,
+    background: '#fff',
+    color: '#153b30',
+    fontSize: 13,
+  },
+  buttonRow: { display: 'flex', flexWrap: 'wrap', gap: 8 },
+  primaryButton: {
+    border: 0,
+    borderRadius: 8,
+    background: '#153b30',
+    color: '#fff',
+    padding: '12px 16px',
+    fontWeight: 800,
+    fontSize: 11,
+  },
+  secondaryButton: {
+    border: '1px solid #dce3dc',
+    borderRadius: 8,
+    background: '#fff',
+    color: '#153b30',
+    padding: '12px 16px',
+    fontWeight: 800,
+    fontSize: 11,
+    cursor: 'pointer',
+  },
+  previewArea: {
+    background: '#f1f3ef',
+    padding: 20,
+    borderRadius: 12,
+    overflowX: 'auto',
+  },
+  poster: {
+    width: '100%',
+    maxWidth: 760,
+    minWidth: 560,
+    margin: '0 auto',
+    padding: '36px 40px 24px',
+    background: '#fff',
+    color: '#102f27',
+    fontFamily: 'Arial, sans-serif',
+    boxSizing: 'border-box',
+    boxShadow: '0 4px 20px rgba(20,40,30,.08)',
+  },
+  posterTop: {
+    textAlign: 'center',
+    borderBottom: '1px solid #b7c5bd',
+    paddingBottom: 20,
+  },
+  kicker: {
+    fontSize: 11,
+    fontWeight: 800,
+    letterSpacing: 3,
+    textTransform: 'uppercase',
+  },
+  posterTitle: {
+    margin: '16px 0 7px',
+    fontSize: 58,
+    lineHeight: 0.98,
+    fontWeight: 900,
+    letterSpacing: -2.5,
+    whiteSpace: 'nowrap',
+  },
+  dateText: { fontSize: 11, fontWeight: 800, letterSpacing: 2.2, marginTop: 10 },
+  totalSection: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 22,
+    padding: '18px 0',
+    borderBottom: '1px solid #b7c5bd',
+  },
+  totalNumber: { fontSize: 62, lineHeight: 1, fontWeight: 900, letterSpacing: -2.5 },
+  totalLabel: {
+    borderLeft: '1px solid #b7c5bd',
+    paddingLeft: 20,
+    fontSize: 12,
+    fontWeight: 900,
+    letterSpacing: 3,
+    lineHeight: 1.5,
+  },
+  rosterSection: {
+    display: 'grid',
+    gridTemplateColumns: '1.65fr 1fr',
+    gap: 18,
+    padding: '20px 0',
+    borderBottom: '1px solid #b7c5bd',
+  },
+  playerColumn: { paddingRight: 16, borderRight: '1px solid #b7c5bd', minWidth: 0 },
+  keeperColumn: { minWidth: 0 },
+  rosterHeading: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 7,
+    borderBottom: '1px solid #b7c5bd',
+    paddingBottom: 9,
+    marginBottom: 9,
+    fontSize: 12,
+  },
+  remainingBadge: {
+    borderRadius: 20,
+    padding: '4px 8px',
+    color: '#173126',
+    fontSize: 8,
+    fontWeight: 900,
+    whiteSpace: 'nowrap',
+  },
+  rosterGrid: { display: 'grid', gridTemplateColumns: '1fr 1fr', columnGap: 12 },
+  rosterRow: {
+    display: 'flex',
+    gap: 8,
+    alignItems: 'center',
+    minWidth: 0,
+    minHeight: 23,
+    borderBottom: '1px solid #edf0ec',
+    fontSize: 11,
+  },
+  rosterNumber: { width: 20, flexShrink: 0, color: '#53665c', fontSize: 10 },
+  rosterName: {
+    minWidth: 0,
+    fontWeight: 700,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+  eventInfo: {
+    display: 'grid',
+    gridTemplateColumns: '0.95fr 1.25fr 0.8fr',
+    alignItems: 'stretch',
+    padding: '18px 0',
+    borderBottom: '1px solid #b7c5bd',
+    gap: 14,
+  },
+  infoItem: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 9,
+    minWidth: 0,
+    borderRight: '1px solid #b7c5bd',
+    paddingRight: 10,
+  },
+  infoIcon: {
+    width: 30,
+    height: 30,
+    display: 'grid',
+    placeItems: 'center',
+    flexShrink: 0,
+    borderRadius: 8,
+    background: '#d8f58a',
+    fontSize: 18,
+  },
+  infoText: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 4,
+    minWidth: 0,
+    fontSize: 11,
+    lineHeight: 1.35,
+    overflowWrap: 'anywhere',
+  },
+  facilityBar: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: '8px 12px',
+    marginTop: 14,
+    padding: '11px 14px',
+    borderRadius: 24,
+    background: '#f0f7df',
+    fontSize: 9,
+    fontWeight: 700,
+  },
+  posterFooter: {
+    textAlign: 'center',
+    marginTop: 15,
+    fontSize: 8,
+    fontWeight: 800,
+    letterSpacing: 3,
+    color: '#849087',
+  },
+};

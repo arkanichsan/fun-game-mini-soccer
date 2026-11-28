@@ -1,6 +1,7 @@
 
 'use client';
 
+import SlotUpdateGenerator from './SlotUpdateGenerator';
 import { useState, type FormEvent } from 'react';
 
 export default function AdminPage() {
@@ -524,7 +525,8 @@ export default function AdminPage() {
           >
             Refresh daftar event
           </button>
-
+    <SlotUpdateGenerator events={events} />
+    
           {events.map((ev) => (
             <div className="event-admin-card" key={ev.id}>
               <div className="event-admin-top">
@@ -619,7 +621,7 @@ export default function AdminPage() {
                 ))}
               </div>
 
-                            {ev.status === 'open' && (
+              {ev.status === 'open' && (
                 <button
                   type="button"
                   className="close-event"
@@ -630,6 +632,8 @@ export default function AdminPage() {
               )}
             </div>
           ))}
+
+          <SlotUpdateGenerator events={events} />
         </section>
       )}
 
