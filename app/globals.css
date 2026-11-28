@@ -618,3 +618,6 @@
 .directory-event-cta:hover { background:#f4f6f1; color:#172d25; }
 .directory-event-cta span { color:#172d25; }
 
+
+.directory-footer strong em { color: inherit; }
+
