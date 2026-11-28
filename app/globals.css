@@ -169,3 +169,8 @@
     padding-top: 13px;
   }
 }
+
+/* Visitor page spacing: separate the facilities card from the event hero. */
+.facility-section {
+  margin-top: 22px;
+}
