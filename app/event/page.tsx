@@ -70,7 +70,8 @@ export default function EventDirectoryPage() {
 
   return (
     <main className="directory-page">
-      <div className="directory-shell">`r`n        <section className="directory-hero">
+      <div className="directory-shell">
+        <section className="directory-hero">
           <div className="directory-hero-copy">
             <span className="directory-eyebrow">MATCHDAY / COMMUNITY</span>
             <h1>PILIH EVENT.<br /><em>GABUNG MAIN.</em></h1>
