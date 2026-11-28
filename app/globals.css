@@ -25,3 +25,134 @@
 .payment-state.is-unpaid,.payment-public.is-unpaid{background:#fff2df;color:#94651b}
 .payment-public{margin-left:auto;padding:5px 8px;border-radius:999px;font-size:8px;font-weight:900;letter-spacing:.4px;white-space:nowrap}
 @media(max-width:560px){.event-admin-actions{display:grid;grid-template-columns:1fr}.admin-action-link,.admin-action-button{width:100%}.admin-person{display:grid;grid-template-columns:1fr}.admin-person-actions{justify-content:flex-start}.players li{gap:8px}.payment-public{font-size:7px;padding:4px 6px}}
+
+/* Tambahkan ke stylesheet global visitor page (mis. app/globals.css). */
+.hero-match-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 28px;
+  color: #f4f7f2;
+}
+
+.hero-match-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.hero-match-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.hero-match-icon {
+  display: inline-flex;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #b7f36a;
+  font-size: 16px;
+}
+
+.hero-match-row > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-match-label {
+  color: rgba(235, 244, 233, 0.62);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 1.4;
+}
+
+.hero-match-row strong {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.hero-match-address {
+  color: rgba(244, 247, 242, 0.72);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.hero-match-link {
+  width: fit-content;
+  margin-top: 3px;
+  color: #b7f36a;
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.registration-notes {
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(20, 42, 32, 0.18);
+  color: #203b2d;
+}
+
+.registration-notes-title {
+  display: block;
+  margin-bottom: 9px;
+  color: rgba(32, 59, 45, 0.65);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.registration-notes ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 17px;
+}
+
+.registration-notes li {
+  padding-left: 2px;
+  color: rgba(25, 48, 36, 0.88);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.registration-notes li::marker {
+  color: #315b3f;
+}
+
+@media (max-width: 600px) {
+  .hero-match-info {
+    margin-top: 22px;
+  }
+
+  .hero-match-row {
+    gap: 11px;
+    padding: 11px 0;
+  }
+
+  .hero-match-row strong {
+    font-size: 13px;
+  }
+
+  .hero-match-address {
+    font-size: 11px;
+  }
+
+  .registration-notes {
+    margin-top: 16px;
+    padding-top: 13px;
+  }
+}

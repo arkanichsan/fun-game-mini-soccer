@@ -1,23 +1,393 @@
 'use client';
+
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 
-type EventData = { id:string; slug:string; title:string; event_date:string; start_time:string; end_time?:string; venue_name:string; venue_address:string; maps_url?:string; facilities:string[]; capacity:number; player_capacity:number; goalkeeper_capacity:number; fee?:string; description?:string; status:string };
-type Participant = { id:string; name:string; role:'player'|'goalkeeper'; paid:boolean; created_at:string };
+type EventData = {
+  id: string;
+  slug: string;
+  title: string;
+  event_date: string;
+  start_time: string;
+  end_time?: string;
+  venue_name: string;
+  venue_address: string;
+  maps_url?: string;
+  facilities: string[];
+  capacity: number;
+  player_capacity: number;
+  goalkeeper_capacity: number;
+  fee?: string;
+  description?: string;
+  status: string;
+};
+
+type Participant = {
+  id: string;
+  name: string;
+  role: 'player' | 'goalkeeper';
+  paid: boolean;
+  created_at: string;
+};
+
 export default function EventPage() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
-  const [event,setEvent] = useState<EventData|null>(null); const [people,setPeople] = useState<Participant[]>([]); const [name,setName] = useState(''); const [role,setRole] = useState<'player'|'goalkeeper'>('player'); const [loading,setLoading] = useState(true); const [sending,setSending] = useState(false); const [notice,setNotice] = useState('');
-  async function refresh(){ const r=await fetch(`/api/events/${slug}`,{cache:'no-store'}); const d=await r.json(); if(r.ok){setEvent(d.event);setPeople(d.participants||[])} else setNotice(d.error||'Event tidak ditemukan.'); setLoading(false); }
-  useEffect(()=>{refresh(); const t=setInterval(refresh,5000); return ()=>clearInterval(t)},[slug]);
-  async function join(e:React.FormEvent){e.preventDefault();setSending(true);setNotice('');const r=await fetch(`/api/events/${slug}/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,role})});const d=await r.json();setSending(false);if(!r.ok){setNotice(d.error||'Gagal mendaftar.');return}setName('');setNotice('Nama berhasil ditambahkan!');refresh();}
-  if(loading)return <main className="shell"><div className="loading">Memuat event...</div></main>;
-  if(!event)return <main className="shell"><div className="loading">{notice||'Event tidak ditemukan.'}</div></main>;
-  const players=people.filter(p=>(p.role||'player')==='player'); const keepers=people.filter(p=>p.role==='goalkeeper'); const playerLimit=event.player_capacity ?? event.capacity; const keeperLimit=event.goalkeeper_capacity ?? 0; const selectedFull=role==='player'?players.length>=playerLimit:keepers.length>=keeperLimit;
-  const date=new Date(`${event.event_date}T00:00:00`).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  return <main className="event-shell"><header className="event-hero"><div className="topline"><span className="brand-mark">FG / MATCHDAY</span><span className="status">● {event.status==='open'?'PENDAFTARAN DIBUKA':'PENDAFTARAN DITUTUP'}</span></div><div className="hero-copy"><span className="eyebrow">LET'S PLAY TOGETHER</span><h1>{event.title}</h1><p>{event.description||'Kumpulkan teman, siapkan sepatu, dan sampai jumpa di lapangan.'}</p></div><div className="hero-stats"><div><b>{people.length}<small>/{event.capacity}</small></b><span>PESERTA TERDAFTAR</span></div><div><b>{event.fee||'—'}</b><span>HTM / PEMAIN</span></div></div></header>
-    <section className="content-grid"><div className="main-column"><article className="panel"><div className="section-heading"><span className="number">01</span><h2>Match information</h2></div><div className="detail-row"><div className="detail-icon">▦</div><div><label>TANGGAL PERTANDINGAN</label><strong>{date}</strong></div></div><div className="detail-row"><div className="detail-icon">◷</div><div><label>WAKTU KICK-OFF</label><strong>{event.start_time.slice(0,5)} WIB{event.end_time?` – ${event.end_time.slice(0,5)} WIB`:''}</strong></div></div><div className="detail-row"><div className="detail-icon">⌖</div><div className="detail-grow"><label>LOKASI PERTANDINGAN</label><strong>{event.venue_name}</strong><p>{event.venue_address}</p>{event.maps_url&&<a className="text-link" href={event.maps_url} target="_blank" rel="noreferrer">Buka petunjuk arah ↗</a>}</div></div></article>
-    <article className="panel"><div className="section-heading"><span className="number">02</span><h2>Fasilitas</h2></div>{event.facilities?.length?<div className="facility-list">{event.facilities.map((f,i)=><span className="facility" key={i}><i>✓</i>{f}</span>)}</div>:<p className="muted">Informasi fasilitas belum ditambahkan.</p>}</article>
-    <article className="panel"><div className="section-heading"><span className="number">03</span><h2>Daftar peserta</h2><span className="count-pill">{people.length} / {event.capacity}</span></div><div className="role-summary"><b>Pemain {players.length}/{playerLimit}</b><b>Kiper {keepers.length}/{keeperLimit}</b></div><div className="progress"><span style={{width:`${Math.min(100,event.capacity?people.length/event.capacity*100:0)}%`}}/></div><h3 className="list-subtitle">PEMAIN ({players.length}/{playerLimit})</h3>{players.length?<ol className="players">{players.map((p,i)=><li key={p.id}><span className="player-no">{String(i+1).padStart(2,'0')}</span><strong>{p.name}</strong><span className={`payment-public ${p.paid?'is-paid':'is-unpaid'}`}>{p.paid?'SUDAH BAYAR':'BELUM BAYAR'}</span><span className="joined">PLAYER</span></li>)}</ol>:<div className="empty">Belum ada pemain.</div>}<h3 className="list-subtitle">KIPER ({keepers.length}/{keeperLimit})</h3>{keepers.length?<ol className="players">{keepers.map((p,i)=><li key={p.id}><span className="player-no">{String(i+1).padStart(2,'0')}</span><strong>{p.name}</strong><span className={`payment-public ${p.paid?'is-paid':'is-unpaid'}`}>{p.paid?'SUDAH BAYAR':'BELUM BAYAR'}</span><span className="joined">KEEPER</span></li>)}</ol>:<div className="empty">Belum ada kiper.</div>}</article></div>
-    <aside className="side-column"><article className="join-card"><span className="eyebrow">SECURE YOUR SPOT</span><h2>Join the<br/><em>game.</em></h2><p>Masukkan nama lo untuk masuk ke daftar pemain.</p><form onSubmit={join}><label htmlFor="player-role">POSISI</label><select id="player-role" value={role} onChange={e=>setRole(e.target.value as 'player'|'goalkeeper')} disabled={event.status!=='open'}><option value="player" disabled={players.length>=playerLimit}>Pemain ({players.length}/{playerLimit})</option><option value="goalkeeper" disabled={keepers.length>=keeperLimit}>Kiper ({keepers.length}/{keeperLimit})</option></select><label htmlFor="player-name">NAMA PESERTA</label><input id="player-name" value={name} onChange={e=>setName(e.target.value)} placeholder="Contoh: Arkan" minLength={2} maxLength={50} required disabled={event.status!=='open'||selectedFull}/><button className="button dark" disabled={sending||event.status!=='open'||selectedFull}>{sending?'MENDAFTARKAN...':selectedFull?'KUOTA POSISI PENUH':'GABUNG SEKARANG  →'}</button></form>{notice&&<p className="notice">{notice}</p>}<div className="privacy">🔒 Peserta tidak bisa mengedit atau menghapus nama yang sudah terdaftar.</div></article><div className="side-note"><b>PLAY FAIR. HAVE FUN.</b><span>See you on the pitch.</span></div></aside></section><footer className="event-footer">FUN GAME MINI SOCCER <span>BUILT FOR THE COMMUNITY</span></footer></main>
+
+  const [event, setEvent] = useState<EventData | null>(null);
+  const [people, setPeople] = useState<Participant[]>([]);
+  const [name, setName] = useState('');
+  const [role, setRole] = useState<'player' | 'goalkeeper'>('player');
+  const [loading, setLoading] = useState(true);
+  const [sending, setSending] = useState(false);
+  const [notice, setNotice] = useState('');
+
+  async function refresh() {
+    const r = await fetch(`/api/events/${slug}`, { cache: 'no-store' });
+    const d = await r.json();
+
+    if (r.ok) {
+      setEvent(d.event);
+      setPeople(d.participants || []);
+    } else {
+      setNotice(d.error || 'Event tidak ditemukan.');
+    }
+
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    refresh();
+    const t = setInterval(refresh, 5000);
+    return () => clearInterval(t);
+  }, [slug]);
+
+  async function join(e: React.FormEvent) {
+    e.preventDefault();
+    setSending(true);
+    setNotice('');
+
+    const r = await fetch(`/api/events/${slug}/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, role }),
+    });
+    const d = await r.json();
+
+    setSending(false);
+
+    if (!r.ok) {
+      setNotice(d.error || 'Gagal mendaftar.');
+      return;
+    }
+
+    setName('');
+    setNotice('Nama berhasil ditambahkan!');
+    refresh();
+  }
+
+  if (loading) {
+    return (
+      <main className="shell">
+        <div className="loading">Memuat event...</div>
+      </main>
+    );
+  }
+
+  if (!event) {
+    return (
+      <main className="shell">
+        <div className="loading">{notice || 'Event tidak ditemukan.'}</div>
+      </main>
+    );
+  }
+
+  const players = people.filter((p) => (p.role || 'player') === 'player');
+  const keepers = people.filter((p) => p.role === 'goalkeeper');
+  const playerLimit = event.player_capacity ?? event.capacity;
+  const keeperLimit = event.goalkeeper_capacity ?? 0;
+  const selectedFull =
+    role === 'player'
+      ? players.length >= playerLimit
+      : keepers.length >= keeperLimit;
+
+  const date = new Date(`${event.event_date}T00:00:00`).toLocaleDateString(
+    'id-ID',
+    {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    },
+  );
+
+  // Event description contains the registration notes / terms.
+  // Split separate dash-led instructions into readable list items.
+  const registrationNotes = (event.description || '')
+    .split(/\s+-\s+|\r?\n/)
+    .map((item) => item.replace(/^\s*[-•]\s*/, '').trim())
+    .filter(Boolean);
+
+  return (
+    <main className="event-shell">
+      <header className="event-hero">
+        <div className="topline">
+          <span className="brand-mark">FG / MATCHDAY</span>
+          <span className="status">
+            ● {event.status === 'open' ? 'PENDAFTARAN DIBUKA' : 'PENDAFTARAN DITUTUP'}
+          </span>
+        </div>
+
+        <div className="hero-copy">
+          <span className="eyebrow">LET'S PLAY TOGETHER</span>
+          <h1>{event.title}</h1>
+        </div>
+
+        {/* Match information is now directly below the event title, without a card. */}
+        <div className="hero-match-info">
+          <div className="hero-match-row">
+            <span className="hero-match-icon" aria-hidden="true">▦</span>
+            <div>
+              <span className="hero-match-label">TANGGAL PERTANDINGAN</span>
+              <strong>{date}</strong>
+            </div>
+          </div>
+
+          <div className="hero-match-row">
+            <span className="hero-match-icon" aria-hidden="true">◷</span>
+            <div>
+              <span className="hero-match-label">WAKTU KICK-OFF</span>
+              <strong>
+                {event.start_time.slice(0, 5)} WIB
+                {event.end_time ? ` – ${event.end_time.slice(0, 5)} WIB` : ''}
+              </strong>
+            </div>
+          </div>
+
+          <div className="hero-match-row">
+            <span className="hero-match-icon" aria-hidden="true">⌖</span>
+            <div className="hero-match-location">
+              <span className="hero-match-label">LOKASI PERTANDINGAN</span>
+              <strong>{event.venue_name}</strong>
+              <span className="hero-match-address">{event.venue_address}</span>
+              {event.maps_url && (
+                <a
+                  className="hero-match-link"
+                  href={event.maps_url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Buka petunjuk arah ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <div className="hero-stats">
+          <div>
+            <b>
+              {people.length}
+              <small>/{event.capacity}</small>
+            </b>
+            <span>PESERTA TERDAFTAR</span>
+          </div>
+          <div>
+            <b>{event.fee || '—'}</b>
+            <span>HTM / PEMAIN</span>
+          </div>
+        </div>
+      </header>
+
+      <section className="content-grid">
+        <div className="main-column">
+          <article className="panel">
+            <div className="section-heading">
+              <span className="number">01</span>
+              <h2>Fasilitas</h2>
+            </div>
+            {event.facilities?.length ? (
+              <div className="facility-list">
+                {event.facilities.map((f, i) => (
+                  <span className="facility" key={i}>
+                    <i>✓</i>
+                    {f}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="muted">Informasi fasilitas belum ditambahkan.</p>
+            )}
+          </article>
+
+          <article className="panel">
+            <div className="section-heading">
+              <span className="number">02</span>
+              <h2>Daftar peserta</h2>
+              <span className="count-pill">
+                {people.length} / {event.capacity}
+              </span>
+            </div>
+
+            <div className="role-summary">
+              <b>Pemain {players.length}/{playerLimit}</b>
+              <b>Kiper {keepers.length}/{keeperLimit}</b>
+            </div>
+
+            <div className="progress">
+              <span
+                style={{
+                  width: `${Math.min(
+                    100,
+                    event.capacity ? (people.length / event.capacity) * 100 : 0,
+                  )}%`,
+                }}
+              />
+            </div>
+
+            <h3 className="list-subtitle">
+              PEMAIN ({players.length}/{playerLimit})
+            </h3>
+            {players.length ? (
+              <ol className="players">
+                {players.map((p, i) => (
+                  <li key={p.id}>
+                    <span className="player-no">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <strong>{p.name}</strong>
+                    <span
+                      className={`payment-public ${
+                        p.paid ? 'is-paid' : 'is-unpaid'
+                      }`}
+                    >
+                      {p.paid ? 'SUDAH BAYAR' : 'BELUM BAYAR'}
+                    </span>
+                    <span className="joined">PLAYER</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <div className="empty">Belum ada pemain.</div>
+            )}
+
+            <h3 className="list-subtitle">
+              KIPER ({keepers.length}/{keeperLimit})
+            </h3>
+            {keepers.length ? (
+              <ol className="players">
+                {keepers.map((p, i) => (
+                  <li key={p.id}>
+                    <span className="player-no">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <strong>{p.name}</strong>
+                    <span
+                      className={`payment-public ${
+                        p.paid ? 'is-paid' : 'is-unpaid'
+                      }`}
+                    >
+                      {p.paid ? 'SUDAH BAYAR' : 'BELUM BAYAR'}
+                    </span>
+                    <span className="joined">KEEPER</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <div className="empty">Belum ada kiper.</div>
+            )}
+          </article>
+        </div>
+
+        <aside className="side-column">
+          <article className="join-card">
+            <span className="eyebrow">SECURE YOUR SPOT</span>
+            <h2>
+              Join the
+              <br />
+              <em>game.</em>
+            </h2>
+            <p>Masukkan nama lo untuk masuk ke daftar pemain.</p>
+
+            <form onSubmit={join}>
+              <label htmlFor="player-role">POSISI</label>
+              <select
+                id="player-role"
+                value={role}
+                onChange={(e) =>
+                  setRole(e.target.value as 'player' | 'goalkeeper')
+                }
+                disabled={event.status !== 'open'}
+              >
+                <option value="player" disabled={players.length >= playerLimit}>
+                  Pemain ({players.length}/{playerLimit})
+                </option>
+                <option
+                  value="goalkeeper"
+                  disabled={keepers.length >= keeperLimit}
+                >
+                  Kiper ({keepers.length}/{keeperLimit})
+                </option>
+              </select>
+
+              <label htmlFor="player-name">NAMA PESERTA</label>
+              <input
+                id="player-name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Contoh: Arkan"
+                minLength={2}
+                maxLength={50}
+                required
+                disabled={event.status !== 'open' || selectedFull}
+              />
+
+              <button
+                className="button dark"
+                disabled={
+                  sending || event.status !== 'open' || selectedFull
+                }
+              >
+                {sending
+                  ? 'MENDAFTARKAN...'
+                  : selectedFull
+                    ? 'KUOTA POSISI PENUH'
+                    : 'GABUNG SEKARANG  →'}
+              </button>
+            </form>
+
+            {notice && <p className="notice">{notice}</p>}
+
+            {/* Registration notes are intentionally placed below the CTA. */}
+            {registrationNotes.length > 0 && (
+              <div className="registration-notes">
+                <span className="registration-notes-title">
+                  CATATAN PENDAFTARAN
+                </span>
+                <ul>
+                  {registrationNotes.map((note, index) => (
+                    <li key={index}>{note}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="privacy">
+              🔒 Peserta tidak bisa mengedit atau menghapus nama yang sudah
+              terdaftar.
+            </div>
+          </article>
+
+          <div className="side-note">
+            <b>PLAY FAIR. HAVE FUN.</b>
+            <span>See you on the pitch.</span>
+          </div>
+        </aside>
+      </section>
+
+      <footer className="event-footer">
+        FUN GAME MINI SOCCER <span>BUILT FOR THE COMMUNITY</span>
+      </footer>
+    </main>
+  );
 }
