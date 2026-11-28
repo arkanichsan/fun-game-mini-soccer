@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
 
 type Participant = {
@@ -27,20 +27,16 @@ type EventData = {
 };
 
 type Props = {
-  events: EventData[];
+  event: EventData;
 };
 
-export default function SlotUpdateGenerator({ events }: Props) {
-  const [selectedId, setSelectedId] = useState('');
+export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
   const [downloading, setDownloading] = useState(false);
   const posterRef = useRef<HTMLDivElement>(null);
 
-  const selectedEvent = useMemo(
-    () => events.find((event) => event.id === selectedId) ?? events[0],
-    [events, selectedId]
-  );
 
-  if (!events?.length || !selectedEvent) {
+
+  if (!selectedEvent) {
     return (
       <section style={styles.wrapper}>
         <span style={styles.eyebrow}>05 / EVENT MANAGEMENT</span>
@@ -181,21 +177,6 @@ export default function SlotUpdateGenerator({ events }: Props) {
       </div>
 
       <div style={styles.controls}>
-        <label style={styles.label}>
-          PILIH EVENT
-          <select
-            value={selectedEvent.id}
-            onChange={(event) => setSelectedId(event.target.value)}
-            style={styles.select}
-          >
-            {events.map((event) => (
-              <option key={event.id} value={event.id}>
-                {event.title}
-              </option>
-            ))}
-          </select>
-        </label>
-
         <div style={styles.buttonRow}>
           <button type="button" onClick={copyWhatsApp} style={styles.secondaryButton}>
             COPY WHATSAPP

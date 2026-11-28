@@ -132,3 +132,19 @@ export async function PATCH(req: Request, { params }: Params) {
 
   return NextResponse.json({ ok: true, event: data });
 }
+
+
+export async function DELETE(_: Request, { params }: Params) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: 'Akses admin diperlukan.' }, { status: 401 });
+  }
+
+  const { id } = await params;
+  const { error } = await db().from('events').delete().eq('id', id);
+
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+
+  return NextResponse.json({ ok: true });
+}

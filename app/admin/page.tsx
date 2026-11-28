@@ -2,7 +2,21 @@
 'use client';
 
 import SlotUpdateGenerator from './SlotUpdateGenerator';
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
+
+function AdminActionIcon({ name }: { name: string }) {
+  const common = { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const };
+  const paths: Record<string, ReactNode> = {
+    visitor: <><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></>,
+    edit: <><path d="m16 4 4 4"/><path d="M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/></>,
+    quota: <><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></>,
+    image: <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></>,
+    delete: <><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></>,
+    players: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>,
+    close: <><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M9 14h6"/></>,
+  };
+  return <svg {...common}>{paths[name] || <circle cx="12" cy="12" r="8"/>}</svg>;
+}
 
 export default function AdminPage() {
   const [pin, setPin] = useState('');
@@ -26,6 +40,9 @@ export default function AdminPage() {
   });
 
   const [created, setCreated] = useState('');
+  const [showCreateForm, setShowCreateForm] = useState(false);
+  const [expandedParticipants, setExpandedParticipants] = useState<string[]>([]);
+  const [expandedGenerator, setExpandedGenerator] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [events, setEvents] = useState<any[]>([]);
   const [busyParticipantId, setBusyParticipantId] = useState<string | null>(null);
@@ -290,6 +307,24 @@ export default function AdminPage() {
     }
   }
 
+  async function deleteEvent(eventId: string, title: string) {
+    if (!confirm(`Hapus event "${title}" beserta seluruh data pesertanya? Tindakan ini tidak bisa dibatalkan.`)) return;
+
+    const r = await fetch(`/api/admin/events/${eventId}`, { method: 'DELETE' });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) {
+      setEvents((current) => current.filter((event) => event.id !== eventId));
+      setExpandedParticipants((current) => current.filter((id) => id !== eventId));
+      setExpandedGenerator((current) => current.filter((id) => id !== eventId));
+    } else {
+      setError(d.error || 'Gagal menghapus event.');
+    }
+  }
+
+  function toggleExpanded(list: string[], setter: (value: string[]) => void, id: string) {
+    setter(list.includes(id) ? list.filter((item) => item !== id) : [...list, id]);
+  }
+
   // ADMIN LOGIN
   async function login(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -349,6 +384,7 @@ export default function AdminPage() {
       }
 
       setCreated(`${location.origin}/event/${d.slug}`);
+      setShowCreateForm(false);
       await loadEvents();
     } catch {
       setError('Gagal menghubungi server.');
@@ -416,15 +452,27 @@ export default function AdminPage() {
           <span className="eyebrow">EVENT MANAGEMENT</span>
 
           <h1>
-            Create a
+            Manage your
             <br />
             <em>matchday.</em>
           </h1>
 
           <p className="muted">
-            Isi detail pertandingan. Link event akan dibuat otomatis setelah disimpan.
+            Kelola event, peserta, pembayaran, dan materi update dari satu tempat.
           </p>
 
+          <button
+            type="button"
+            className="admin-action-button create-event-trigger action-create"
+            onClick={() => {
+              setShowCreateForm((value) => !value);
+              setCreated('');
+            }}
+          >
+            {showCreateForm ? 'Tutup form ×' : '+ Buat Event'}
+          </button>
+
+          {showCreateForm && (
           <form className="admin-form" onSubmit={create}>
             <div className="form-section-title">
               01 / INFORMASI EVENT
@@ -585,6 +633,7 @@ export default function AdminPage() {
               {busy ? 'MENYIMPAN...' : 'BUAT EVENT →'}
             </button>
           </form>
+          )}
 
           {error && <p className="notice">{error}</p>}
 
@@ -611,13 +660,11 @@ export default function AdminPage() {
 
           <button
             type="button"
-            className="copy"
+            className="copy admin-refresh"
             onClick={loadEvents}
           >
             Refresh daftar event
           </button>
-    <SlotUpdateGenerator events={events} />
-    
           {events.map((ev) => (
             <div className="event-admin-card" key={ev.id}>
               <div className="event-admin-top">
@@ -631,7 +678,7 @@ export default function AdminPage() {
                   </small>
                 </div>
 
-                <span className="admin-status">
+                <span className={`admin-status ${ev.status === 'closed' ? 'is-closed' : 'is-open'}`}>
                   {ev.status}
                 </span>
               </div>
@@ -784,31 +831,81 @@ export default function AdminPage() {
 
               <div className="event-admin-actions">
                 <a
-                  className="admin-action-link"
+                  className="admin-action-link admin-card-action action-visitor"
                   href={`/event/${ev.slug}`}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Buka halaman peserta ↗
+                  <AdminActionIcon name="visitor" />
+                  <span>Buka halaman peserta</span>
                 </a>
 
                 <button
                   type="button"
-                  className="admin-action-button"
+                  className="admin-action-button admin-card-action action-edit"
                   onClick={() => startEditEvent(ev)}
                 >
-                  Edit detail event
+                  <AdminActionIcon name="edit" />
+                  <span>Edit detail event</span>
                 </button>
 
                 <button
                   type="button"
-                  className="admin-action-button"
+                  className="admin-action-button admin-card-action action-quota"
                   onClick={() => editQuota(ev)}
                 >
-                  Ubah kuota pemain / kiper
+                  <AdminActionIcon name="quota" />
+                  <span>Ubah kuota pemain / kiper</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="admin-action-button admin-card-action action-generator"
+                  onClick={() => toggleExpanded(expandedGenerator, setExpandedGenerator, ev.id)}
+                >
+                  <AdminActionIcon name="image" />
+                  <span>{expandedGenerator.includes(ev.id) ? 'Tutup Image Generator' : 'Image Generator'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="admin-action-button admin-card-action action-delete danger-action"
+                  onClick={() => deleteEvent(ev.id, ev.title)}
+                >
+                  <AdminActionIcon name="delete" />
+                  <span>Hapus Event</span>
                 </button>
               </div>
 
+              {expandedGenerator.includes(ev.id) && (
+                <SlotUpdateGenerator event={ev} />
+              )}
+
+              <div className="event-admin-secondary-actions">
+                <button
+                  type="button"
+                  className="admin-action-button admin-card-action participant-toggle action-participants"
+                  onClick={() => toggleExpanded(expandedParticipants, setExpandedParticipants, ev.id)}
+                  aria-expanded={expandedParticipants.includes(ev.id)}
+                >
+                  <AdminActionIcon name="players" />
+                  <span>{expandedParticipants.includes(ev.id) ? 'Sembunyikan Peserta' : `Lihat Peserta (${ev.participants?.length || 0})`}</span>
+                  <span className="action-chevron">{expandedParticipants.includes(ev.id) ? '↑' : '↓'}</span>
+                </button>
+
+                {ev.status === 'open' && (
+                  <button
+                    type="button"
+                    className="admin-action-button admin-card-action close-event action-close"
+                    onClick={() => closeEvent(ev.id)}
+                  >
+                    <AdminActionIcon name="close" />
+                    <span>Tutup pendaftaran</span>
+                  </button>
+                )}
+              </div>
+
+              {expandedParticipants.includes(ev.id) && (
               <div className="admin-people">
                 {(ev.participants || []).map((p: any, i: number) => (
                   <div className="admin-person" key={p.id}>
@@ -865,16 +962,8 @@ export default function AdminPage() {
                   </div>
                 ))}
               </div>
-
-              {ev.status === 'open' && (
-                <button
-                  type="button"
-                  className="close-event"
-                  onClick={() => closeEvent(ev.id)}
-                >
-                  Tutup pendaftaran
-                </button>
               )}
+
             </div>
           ))}
 
