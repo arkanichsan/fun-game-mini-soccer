@@ -60,6 +60,10 @@ export async function PATCH(req: Request, { params }: Params) {
   }
 
   if ('maps_url' in body) updates.maps_url = body.maps_url || null;
+  if ('event_images' in body) {
+    if (!Array.isArray(body.event_images) || body.event_images.length > 3 || body.event_images.some((url: unknown) => typeof url !== 'string')) return NextResponse.json({ error: 'Maksimal 3 foto event.' }, { status: 400 });
+    updates.event_images = body.event_images;
+  }
   if ('fee' in body) updates.fee = body.fee || null;
   if ('description' in body) updates.description = body.description || null;
 

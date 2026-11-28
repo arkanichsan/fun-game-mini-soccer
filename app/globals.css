@@ -658,3 +658,27 @@
 .event-admin-card-archived { background:#fbfcfa; }
 .event-admin-card-archived .event-admin-top > div > b { color:#647168; }
 @media(max-width:560px) { .archived-event-expand { align-items:flex-start; flex-direction:column; gap:8px; } }
+
+
+/* Event field photo gallery */
+.event-photo-gallery { width:100%; margin:18px 0 20px; }
+.event-photo-main { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:18px; background:#0d211a; }
+.event-photo-main img { display:block; width:100%; height:100%; object-fit:cover; }
+.event-photo-counter { position:absolute; top:14px; right:14px; padding:8px 12px; border-radius:99px; background:rgba(20,38,31,.72); color:#fff; font-size:11px; font-weight:800; backdrop-filter:blur(8px); }
+.event-photo-nav { position:absolute; top:50%; transform:translateY(-50%); width:38px; height:38px; display:grid; place-items:center; border:0; border-radius:50%; background:rgba(255,255,255,.94); color:#172d25; font-size:25px; line-height:1; cursor:pointer; }
+.event-photo-nav.prev { left:12px; }.event-photo-nav.next { right:12px; }
+.event-photo-thumbs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:10px 0 0; }
+.event-photo-thumbs button { height:auto; aspect-ratio:16/9; overflow:hidden; padding:0; border:2px solid transparent; border-radius:11px; background:#0d211a; cursor:pointer; opacity:.78; }
+.event-photo-thumbs button.active { border-color:#b8f36a; opacity:1; }
+.event-photo-thumbs img { width:100%; height:100%; display:block; object-fit:cover; }
+.admin-gallery-preview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:10px 0 18px; }
+.admin-gallery-preview>div { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.admin-gallery-preview img { width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:9px; border:1px solid var(--line); }
+.admin-gallery-preview button { border:0; border-radius:7px; padding:7px; background:#fff0ed; color:#a4493c; font-size:10px; font-weight:800; cursor:pointer; }
+.admin-gallery-preview small { color:#648c3e; font-size:9px; font-weight:800; }
+@media(max-width:760px) {
+  .event-photo-gallery { margin:14px 0 18px; }
+  .event-photo-main { border-radius:14px; }
+  .event-photo-nav { width:34px; height:34px; }
+  .event-photo-thumbs { gap:8px; }
+}

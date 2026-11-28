@@ -40,6 +40,8 @@ export default function AdminPage() {
   });
 
   const [created, setCreated] = useState('');
+  const [createEventImages, setCreateEventImages] = useState<string[]>([]);
+  const [uploadingImages, setUploadingImages] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [expandedParticipants, setExpandedParticipants] = useState<string[]>([]);
   const [expandedGenerator, setExpandedGenerator] = useState<string[]>([]);
@@ -265,11 +267,28 @@ export default function AdminPage() {
       goalkeeper_capacity: String(ev.goalkeeper_capacity ?? 0),
       fee: ev.fee || '',
       description: ev.description || '',
+      event_images: Array.isArray(ev.event_images) ? ev.event_images.slice(0, 3) : [],
     });
   }
 
   function updateEditForm(key: string, value: string) {
     setEditForm((current: any) => ({ ...current, [key]: value }));
+  }
+
+  async function uploadEventPhotos(files: FileList | null, current: string[], onChange: (urls: string[]) => void) {
+    if (!files?.length) return;
+    const selected = Array.from(files);
+    if (current.length + selected.length > 3) { setError('Maksimal 3 foto untuk satu event.'); return; }
+    const body = new FormData();
+    selected.forEach((file) => body.append('files', file));
+    setUploadingImages(true); setError('');
+    try {
+      const response = await fetch('/api/admin/event-images', { method: 'POST', body });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Gagal mengunggah foto.');
+      onChange([...current, ...(result.urls || [])].slice(0, 3));
+    } catch (err) { setError(err instanceof Error ? err.message : 'Gagal mengunggah foto.'); }
+    finally { setUploadingImages(false); }
   }
 
   async function saveEditEvent(e: FormEvent<HTMLFormElement>) {
@@ -313,6 +332,7 @@ export default function AdminPage() {
           goalkeeper_capacity: goalkeeperCapacity,
           fee: editForm.fee,
           description: editForm.description,
+          event_images: editForm.event_images || [],
         }),
       });
 
@@ -444,6 +464,7 @@ export default function AdminPage() {
       player_capacity: playerCapacity,
       goalkeeper_capacity: goalkeeperCapacity,
       capacity: playerCapacity + goalkeeperCapacity,
+      event_images: createEventImages,
     };
 
     try {
@@ -728,7 +749,13 @@ export default function AdminPage() {
               />
             </label>
 
-            <button className="button dark" disabled={busy}>
+            <div className="form-section-title">04 / FOTO LAPANGAN</div>
+            <label>Foto lapangan (maksimal 3, JPG/PNG/WebP)
+              <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploadingImages || createEventImages.length >= 3} onChange={(e) => { uploadEventPhotos(e.target.files, createEventImages, setCreateEventImages); e.currentTarget.value = ''; }} />
+              <small>{uploadingImages ? 'Mengunggah foto...' : `${createEventImages.length}/3 foto terpilih · Maksimal 8 MB per foto.`}</small>
+            </label>
+            {!!createEventImages.length && <div className="admin-gallery-preview">{createEventImages.map((url, i) => <div key={url}><img src={url} alt={`Foto lapangan ${i + 1}`} /><button type="button" onClick={() => setCreateEventImages(createEventImages.filter((_, index) => index !== i))}>Hapus</button>{i === 0 && <small>Foto utama</small>}</div>)}</div>}
+            <button className="button dark" disabled={busy || uploadingImages}>
               {busy ? 'MENYIMPAN...' : 'BUAT EVENT →'}
             </button>
           </form>
@@ -918,6 +945,13 @@ export default function AdminPage() {
                       onChange={(e) => updateEditForm('description', e.target.value)}
                     />
                   </label>
+
+                  <div className="form-section-title">FOTO LAPANGAN</div>
+                  <label>Tambah foto (maksimal 3 total, JPG/PNG/WebP)
+                    <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploadingImages || (editForm.event_images || []).length >= 3} onChange={(e) => { uploadEventPhotos(e.target.files, editForm.event_images || [], (urls) => updateEditForm('event_images', urls as any)); e.currentTarget.value = ''; }} />
+                    <small>{uploadingImages ? 'Mengunggah foto...' : `${(editForm.event_images || []).length}/3 foto tersimpan · Maksimal 8 MB per foto.`}</small>
+                  </label>
+                  {!!(editForm.event_images || []).length && <div className="admin-gallery-preview">{editForm.event_images.map((url: string, i: number) => <div key={url}><img src={url} alt={`Foto lapangan ${i + 1}`} /><button type="button" onClick={() => updateEditForm('event_images', editForm.event_images.filter((_: string, index: number) => index !== i) as any)}>Hapus</button>{i === 0 && <small>Foto utama</small>}</div>)}</div>}
 
                   <div className="event-admin-actions">
                     <button className="admin-action-button" type="submit" disabled={savingEdit}>

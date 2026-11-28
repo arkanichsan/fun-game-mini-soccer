@@ -15,6 +15,7 @@ type EventData = {
   venue_address: string;
   maps_url?: string;
   facilities: string[];
+  event_images?: string[];
   capacity: number;
   player_capacity: number;
   goalkeeper_capacity: number;
@@ -45,6 +46,7 @@ export default function EventPage() {
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState('');
+  const [activeGalleryImage, setActiveGalleryImage] = useState(0);
 
   async function refresh() {
     const r = await fetch(`/api/events/${slug}`, { cache: 'no-store' });
@@ -169,6 +171,20 @@ export default function EventPage() {
               <strong>{date}</strong>
             </div>
           </div>
+
+          {!!event.event_images?.length && (
+            <div className="event-photo-gallery" aria-label="Galeri foto lapangan">
+              <div className="event-photo-main">
+                <img src={event.event_images[Math.min(activeGalleryImage, event.event_images.length - 1)]} alt={`Foto lapangan ${activeGalleryImage + 1}`} />
+                <span className="event-photo-counter">{activeGalleryImage + 1} / {event.event_images.length}</span>
+                {event.event_images.length > 1 && <>
+                  <button type="button" className="event-photo-nav prev" aria-label="Foto sebelumnya" onClick={() => setActiveGalleryImage((activeGalleryImage - 1 + event.event_images!.length) % event.event_images!.length)}>‹</button>
+                  <button type="button" className="event-photo-nav next" aria-label="Foto berikutnya" onClick={() => setActiveGalleryImage((activeGalleryImage + 1) % event.event_images!.length)}>›</button>
+                </>}
+              </div>
+              {event.event_images.length > 1 && <div className="event-photo-thumbs">{event.event_images.map((url, index) => <button type="button" key={url} className={activeGalleryImage === index ? 'active' : ''} onClick={() => setActiveGalleryImage(index)} aria-label={`Lihat foto ${index + 1}`}><img src={url} alt={`Thumbnail lapangan ${index + 1}`} /></button>)}</div>}
+            </div>
+          )}
 
           <div className="hero-match-row">
             <span className="hero-match-icon" aria-hidden="true">◷</span>
