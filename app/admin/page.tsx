@@ -43,6 +43,7 @@ export default function AdminPage() {
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [expandedParticipants, setExpandedParticipants] = useState<string[]>([]);
   const [expandedGenerator, setExpandedGenerator] = useState<string[]>([]);
+  const [expandedArchivedEvents, setExpandedArchivedEvents] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [events, setEvents] = useState<any[]>([]);
   const [busyParticipantId, setBusyParticipantId] = useState<string | null>(null);
@@ -763,8 +764,13 @@ export default function AdminPage() {
           >
             Refresh daftar event
           </button>
-          {events.map((ev) => (
-            <div className="event-admin-card" key={ev.id}>
+          {events.map((ev) => {
+            const today = new Date().toLocaleDateString('en-CA');
+            const isOngoing = ev.status === 'open' && String(ev.event_date || '') >= today;
+            const isArchivedExpanded = expandedArchivedEvents.includes(ev.id);
+            const showEventControls = isOngoing || isArchivedExpanded;
+            return (
+            <div className={`event-admin-card ${!isOngoing ? 'event-admin-card-archived' : ''}`} key={ev.id}>
               <div className="event-admin-top">
                 <div>
                   <b>{ev.title}</b>
@@ -781,6 +787,12 @@ export default function AdminPage() {
                 </span>
               </div>
 
+              {!showEventControls ? (
+                <button type="button" className="archived-event-expand" onClick={() => toggleExpanded(expandedArchivedEvents, setExpandedArchivedEvents, ev.id)}>
+                  <span>Event selesai · Preview arsip</span><b>Lihat detail event <span aria-hidden="true">↓</span></b>
+                </button>
+              ) : (
+                <>
               {editingEventId === ev.id && editForm && (
                 <form className="admin-form" onSubmit={saveEditEvent} style={{ marginTop: 20 }}>
                   <div className="form-section-title">EDIT INFORMASI EVENT</div>
@@ -1074,6 +1086,7 @@ export default function AdminPage() {
               </div>
               )}
 
+              {expandedParticipants.includes(ev.id) && (
               <section className="admin-waiting-list">
                 <div className="admin-waiting-head">
                   <div><b>Waiting List</b><small>{ev.event_waiting_list?.length || 0} orang dalam antrean</small></div>
@@ -1096,9 +1109,13 @@ export default function AdminPage() {
                   </ol>
                 ) : <p className="muted">Belum ada peserta waiting list.</p>}
               </section>
+              )}
+                </>
+              )}
 
             </div>
-          ))}
+            );
+          })}
 
         </section>
       )}
