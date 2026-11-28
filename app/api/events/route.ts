@@ -1,8 +1,23 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/supabase';
+
 export const dynamic = 'force-dynamic';
+
 export async function GET() {
-  const { data, error } = await db().from('events').select('id,slug,title,event_date,start_time,end_time,venue_name,venue_address,maps_url,facilities,capacity,fee,status,description').eq('status','open').order('event_date',{ascending:true});
+  const { data, error } = await db()
+    .from('events')
+    .select('id,slug,title,event_date,start_time,end_time,venue_name,venue_address,maps_url,facilities,capacity,player_capacity,goalkeeper_capacity,fee,status,description,participants(id,role),event_waiting_list(id)')
+    .order('event_date', { ascending: false });
+
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json(data);
+
+  const events = (data || []).map((event: any) => ({
+    ...event,
+    participant_count: event.participants?.length || 0,
+    waiting_count: event.event_waiting_list?.length || 0,
+    player_count: event.participants?.filter((p: any) => (p.role || 'player') === 'player').length || 0,
+    goalkeeper_count: event.participants?.filter((p: any) => p.role === 'goalkeeper').length || 0,
+  }));
+
+  return NextResponse.json(events);
 }
