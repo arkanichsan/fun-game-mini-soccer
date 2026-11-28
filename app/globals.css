@@ -621,3 +621,6 @@
 
 .directory-footer strong em { color: inherit; }
 
+
+@media(max-width:640px) { .directory-footer { align-items:center; text-align:center; } .directory-footer strong,.directory-footer span { text-align:center; } }
+
