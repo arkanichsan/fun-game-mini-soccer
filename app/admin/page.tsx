@@ -30,6 +30,10 @@ export default function AdminPage() {
   const [events, setEvents] = useState<any[]>([]);
   const [busyParticipantId, setBusyParticipantId] = useState<string | null>(null);
 
+  const [editingEventId, setEditingEventId] = useState<string | null>(null);
+  const [editForm, setEditForm] = useState<any>(null);
+  const [savingEdit, setSavingEdit] = useState(false);
+
   // LOAD EVENTS
   async function loadEvents() {
     try {
@@ -145,6 +149,93 @@ export default function AdminPage() {
       setError('Gagal menghubungi server.');
     } finally {
       setBusyParticipantId(null);
+    }
+  }
+
+  // EDIT EVENT
+  function startEditEvent(ev: any) {
+    setError('');
+    setEditingEventId(ev.id);
+    setEditForm({
+      title: ev.title || '',
+      event_date: ev.event_date || '',
+      start_time: ev.start_time || '18:00',
+      end_time: ev.end_time || '20:00',
+      venue_name: ev.venue_name || '',
+      venue_address: ev.venue_address || '',
+      maps_url: ev.maps_url || '',
+      facilities: Array.isArray(ev.facilities)
+        ? ev.facilities.join(', ')
+        : ev.facilities || '',
+      player_capacity: String(ev.player_capacity ?? ev.capacity ?? 0),
+      goalkeeper_capacity: String(ev.goalkeeper_capacity ?? 0),
+      fee: ev.fee || '',
+      description: ev.description || '',
+    });
+  }
+
+  function updateEditForm(key: string, value: string) {
+    setEditForm((current: any) => ({ ...current, [key]: value }));
+  }
+
+  async function saveEditEvent(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!editingEventId || !editForm || savingEdit) return;
+
+    const playerCapacity = Number(editForm.player_capacity);
+    const goalkeeperCapacity = Number(editForm.goalkeeper_capacity);
+
+    if (
+      !Number.isInteger(playerCapacity) ||
+      !Number.isInteger(goalkeeperCapacity) ||
+      playerCapacity < 0 ||
+      goalkeeperCapacity < 0 ||
+      playerCapacity + goalkeeperCapacity < 1
+    ) {
+      setError('Kuota pemain dan kiper tidak valid.');
+      return;
+    }
+
+    setSavingEdit(true);
+    setError('');
+
+    try {
+      const r = await fetch(`/api/admin/events/${editingEventId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: editForm.title,
+          event_date: editForm.event_date,
+          start_time: editForm.start_time,
+          end_time: editForm.end_time,
+          venue_name: editForm.venue_name,
+          venue_address: editForm.venue_address,
+          maps_url: editForm.maps_url,
+          facilities: editForm.facilities
+            .split(',')
+            .map((item: string) => item.trim())
+            .filter(Boolean),
+          player_capacity: playerCapacity,
+          goalkeeper_capacity: goalkeeperCapacity,
+          fee: editForm.fee,
+          description: editForm.description,
+        }),
+      });
+
+      const data = await r.json().catch(() => ({}));
+
+      if (!r.ok) {
+        setError(data.error || 'Gagal menyimpan perubahan event.');
+        return;
+      }
+
+      setEditingEventId(null);
+      setEditForm(null);
+      await loadEvents();
+    } catch {
+      setError('Gagal menghubungi server saat menyimpan event.');
+    } finally {
+      setSavingEdit(false);
     }
   }
 
@@ -545,6 +636,152 @@ export default function AdminPage() {
                 </span>
               </div>
 
+              {editingEventId === ev.id && editForm && (
+                <form className="admin-form" onSubmit={saveEditEvent} style={{ marginTop: 20 }}>
+                  <div className="form-section-title">EDIT INFORMASI EVENT</div>
+
+                  <label>
+                    Nama event
+                    <input
+                      required
+                      value={editForm.title}
+                      onChange={(e) => updateEditForm('title', e.target.value)}
+                    />
+                  </label>
+
+                  <label>
+                    Tanggal
+                    <input
+                      type="date"
+                      required
+                      value={editForm.event_date}
+                      onChange={(e) => updateEditForm('event_date', e.target.value)}
+                    />
+                  </label>
+
+                  <div className="two-fields">
+                    <label>
+                      Jam mulai
+                      <input
+                        type="time"
+                        required
+                        value={editForm.start_time}
+                        onChange={(e) => updateEditForm('start_time', e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Jam selesai
+                      <input
+                        type="time"
+                        value={editForm.end_time}
+                        onChange={(e) => updateEditForm('end_time', e.target.value)}
+                      />
+                    </label>
+                  </div>
+
+                  <div className="two-fields">
+                    <label>
+                      Kuota pemain
+                      <input
+                        type="number"
+                        min="0"
+                        required
+                        value={editForm.player_capacity}
+                        onChange={(e) => updateEditForm('player_capacity', e.target.value)}
+                      />
+                    </label>
+                    <label>
+                      Kuota kiper
+                      <input
+                        type="number"
+                        min="0"
+                        required
+                        value={editForm.goalkeeper_capacity}
+                        onChange={(e) => updateEditForm('goalkeeper_capacity', e.target.value)}
+                      />
+                    </label>
+                  </div>
+
+                  <label>
+                    HTM
+                    <input
+                      value={editForm.fee}
+                      onChange={(e) => updateEditForm('fee', e.target.value)}
+                    />
+                  </label>
+
+                  <div className="form-section-title">LOKASI</div>
+
+                  <label>
+                    Nama venue
+                    <input
+                      required
+                      value={editForm.venue_name}
+                      onChange={(e) => updateEditForm('venue_name', e.target.value)}
+                    />
+                  </label>
+
+                  <label>
+                    Alamat lengkap
+                    <textarea
+                      rows={3}
+                      required
+                      value={editForm.venue_address}
+                      onChange={(e) => updateEditForm('venue_address', e.target.value)}
+                    />
+                  </label>
+
+                  <label>
+                    Link Google Maps
+                    <input
+                      type="url"
+                      value={editForm.maps_url}
+                      onChange={(e) => updateEditForm('maps_url', e.target.value)}
+                      placeholder="https://maps.app.goo.gl/..."
+                    />
+                  </label>
+
+                  <div className="form-section-title">FASILITAS & CATATAN</div>
+
+                  <label>
+                    Fasilitas
+                    <input
+                      value={editForm.facilities}
+                      onChange={(e) => updateEditForm('facilities', e.target.value)}
+                      placeholder="Air mineral, Fotografer, Videografer"
+                    />
+                    <small>Pisahkan setiap fasilitas dengan koma.</small>
+                  </label>
+
+                  <label>
+                    Deskripsi tambahan
+                    <textarea
+                      rows={3}
+                      value={editForm.description}
+                      onChange={(e) => updateEditForm('description', e.target.value)}
+                    />
+                  </label>
+
+                  <div className="event-admin-actions">
+                    <button className="admin-action-button" type="submit" disabled={savingEdit}>
+                      {savingEdit ? 'MENYIMPAN...' : 'SIMPAN PERUBAHAN'}
+                    </button>
+                    <button
+                      className="admin-action-button"
+                      type="button"
+                      onClick={() => {
+                        setEditingEventId(null);
+                        setEditForm(null);
+                      }}
+                      disabled={savingEdit}
+                    >
+                      BATAL
+                    </button>
+                  </div>
+                  <small>Link event tidak diubah. Data peserta dan status pembayaran tetap.</small>
+                </form>
+              )}
+
               <div className="event-admin-actions">
                 <a
                   className="admin-action-link"
@@ -554,6 +791,14 @@ export default function AdminPage() {
                 >
                   Buka halaman peserta ↗
                 </a>
+
+                <button
+                  type="button"
+                  className="admin-action-button"
+                  onClick={() => startEditEvent(ev)}
+                >
+                  Edit detail event
+                </button>
 
                 <button
                   type="button"
@@ -633,7 +878,6 @@ export default function AdminPage() {
             </div>
           ))}
 
-          <SlotUpdateGenerator events={events} />
         </section>
       )}
 
