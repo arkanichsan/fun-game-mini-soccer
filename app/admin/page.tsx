@@ -782,8 +782,8 @@ export default function AdminPage() {
                   </small>
                 </div>
 
-                <span className={`admin-status ${ev.status === 'closed' ? 'is-closed' : 'is-open'}`}>
-                  {ev.status}
+                <span className={`admin-status ${!isOngoing ? 'is-closed' : 'is-open'}`}>
+                  {!isOngoing ? 'CLOSED' : 'OPEN'}
                 </span>
               </div>
 
@@ -793,7 +793,7 @@ export default function AdminPage() {
                 </button>
               ) : (
                 <>
-              {editingEventId === ev.id && editForm && (
+              {isOngoing && editingEventId === ev.id && editForm && (
                 <form className="admin-form" onSubmit={saveEditEvent} style={{ marginTop: 20 }}>
                   <div className="form-section-title">EDIT INFORMASI EVENT</div>
 
@@ -940,6 +940,8 @@ export default function AdminPage() {
               )}
 
               <div className="event-admin-actions">
+                {isOngoing && (
+                <>
                 <a
                   className="admin-action-link admin-card-action action-visitor"
                   href={`/event/${ev.slug}`}
@@ -976,6 +978,8 @@ export default function AdminPage() {
                   <AdminActionIcon name="image" />
                   <span>{expandedGenerator.includes(ev.id) ? 'Tutup Image Generator' : 'Image Generator'}</span>
                 </button>
+                </>
+                )}
 
                 <button
                   type="button"
@@ -987,7 +991,7 @@ export default function AdminPage() {
                 </button>
               </div>
 
-              {expandedGenerator.includes(ev.id) && (
+              {isOngoing && expandedGenerator.includes(ev.id) && (
                 <SlotUpdateGenerator event={ev} />
               )}
 
@@ -1003,7 +1007,7 @@ export default function AdminPage() {
                   <span className="action-chevron">{expandedParticipants.includes(ev.id) ? '↑' : '↓'}</span>
                 </button>
 
-                {ev.status === 'open' && (
+                {isOngoing && ev.status === 'open' && (
                   <button
                     type="button"
                     className="admin-action-button admin-card-action close-event action-close"
