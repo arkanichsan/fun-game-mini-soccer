@@ -51,8 +51,6 @@ export default function AdminPage() {
   const [events, setEvents] = useState<any[]>([]);
   const [busyParticipantId, setBusyParticipantId] = useState<string | null>(null);
   const [busyWaitingId, setBusyWaitingId] = useState<string | null>(null);
-  const [movementHistory, setMovementHistory] = useState<Record<string, any[]>>({});
-  const [expandedMovementHistory, setExpandedMovementHistory] = useState<string[]>([]);
   const [analyticsOpen, setAnalyticsOpen] = useState(false);
   const [financialOverviewOpen, setFinancialOverviewOpen] = useState(false);
   const [expandedFinancial, setExpandedFinancial] = useState<string[]>([]);
@@ -149,7 +147,7 @@ export default function AdminPage() {
   }
 
   async function promoteWaitingEntry(eventId: string, waitingId: string, name: string) {
-    if (!confirm(`Promosikan ${name} ke daftar peserta resmi? Status pembayaran yang sudah tercatat akan tetap dipertahankan.`)) return;
+    if (!confirm(`Promosikan ${name} ke daftar peserta resmi? Status awalnya Belum Bayar.`)) return;
     setBusyWaitingId(waitingId);
     const r = await fetch(`/api/admin/events/${eventId}/waiting-list`, {
       method: 'PATCH',
@@ -160,24 +158,6 @@ export default function AdminPage() {
     if (!r.ok) setError(d.error || 'Gagal mempromosikan peserta.');
     else await loadEvents();
     setBusyWaitingId(null);
-  }
-
-  async function payAndPromoteWaitingEntry(eventId: string, waitingId: string, name: string, role: string) {
-    if (!confirm('Konfirmasi pelunasan ' + name + '? Peserta ini langsung naik menggantikan peserta resmi terakhir pada posisi yang sama. Peserta yang tergantikan masuk Waiting List dan status bayarnya tetap dipertahankan.')) return;
-    setBusyWaitingId(waitingId); setError('');
-    try {
-      const r = await fetch('/api/admin/events/' + eventId + '/waiting-list', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'pay_and_promote', waiting_id: waitingId }) });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || 'Gagal memproses pelunasan dan promosi WL.');
-      await loadEvents(); await loadMovementHistory(eventId);
-    } catch (err) { setError(err instanceof Error ? err.message : 'Gagal memproses Waiting List.'); }
-    finally { setBusyWaitingId(null); }
-  }
-  async function loadMovementHistory(eventId: string) {
-    const r = await fetch('/api/admin/events/' + eventId + '/waiting-list', { cache: 'no-store' });
-    const d = await r.json().catch(() => []);
-    if (!r.ok) { setError(d.error || 'Gagal memuat riwayat perpindahan.'); return; }
-    setMovementHistory((current) => ({ ...current, [eventId]: Array.isArray(d) ? d : [] }));
   }
 
   async function removeWaitingEntry(eventId: string, waitingId: string, name: string) {
@@ -1173,17 +1153,14 @@ export default function AdminPage() {
                           <small>{entry.role === 'goalkeeper' ? 'Kiper' : 'Pemain'} · {entry.paid ? 'Sudah bayar' : 'Belum bayar'}{entry.whatsapp ? ` · WA: ${entry.whatsapp}` : ''}</small>
                         </div>
                         <div className="admin-waiting-actions">
-                          <button type="button" className="waiting-pay-promote" disabled={busyWaitingId === entry.id || !!entry.paid} onClick={() => payAndPromoteWaitingEntry(ev.id, entry.id, entry.name, entry.role)}>{busyWaitingId === entry.id ? 'Memproses...' : entry.paid ? 'Sudah lunas' : 'Bayar & Naik'}</button><button type="button" disabled={busyWaitingId === entry.id} onClick={() => promoteWaitingEntry(ev.id, entry.id, entry.name)}>Promosikan manual</button>
+                          <button type="button" disabled={busyWaitingId === entry.id} onClick={() => promoteWaitingEntry(ev.id, entry.id, entry.name)}>{busyWaitingId === entry.id ? 'Memproses...' : 'Promosikan'}</button>
                           <button type="button" onClick={() => removeWaitingEntry(ev.id, entry.id, entry.name)}>Hapus</button>
                         </div>
                       </li>
                     ))}
                   </ol>
                 ) : <p className="muted">Belum ada peserta waiting list.</p>}
-                              <div className="movement-history">
-                  <button type="button" onClick={() => { const opening = !expandedMovementHistory.includes(ev.id); toggleExpanded(expandedMovementHistory, setExpandedMovementHistory, ev.id); if (opening) loadMovementHistory(ev.id); }}>{expandedMovementHistory.includes(ev.id) ? 'Tutup riwayat perpindahan ↑' : 'Riwayat perpindahan peserta ↓'}</button>
-                  {expandedMovementHistory.includes(ev.id) && <div className="movement-history-list">{(movementHistory[ev.id] || []).length ? (movementHistory[ev.id] || []).map((move: any) => <article key={move.id}><b>{move.movement_type === 'paid_promotion' ? 'Naik setelah pelunasan' : move.movement_type === 'promoted' ? 'Dipromosikan ke daftar resmi' : 'Dipindahkan ke Waiting List'}</b><span>{move.participant_name} · {move.role === 'goalkeeper' ? 'Kiper' : 'Pemain'} · {move.paid ? 'Sudah bayar' : 'Belum bayar'}</span>{move.counterpart_name && <small>Berpasangan dengan: {move.counterpart_name}</small>}<time>{new Date(move.created_at).toLocaleString('id-ID')}</time></article>) : <p className="muted">Belum ada riwayat perpindahan.</p>}</div>}
-                </div></section>
+              </section>
               )}
                 </>
               )}
