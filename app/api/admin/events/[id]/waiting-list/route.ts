@@ -4,6 +4,13 @@ import { db } from '@/lib/supabase';
 
 type Params = { params: Promise<{ id: string }> };
 
+export async function GET(_: Request, { params }: Params) {
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Akses admin diperlukan.' }, { status: 401 });
+  const { id } = await params;
+  const { data, error } = await db().from('event_participant_movements').select('*').eq('event_id', id).order('created_at', { ascending: false }).limit(200);
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  return NextResponse.json(data || []);
+}
 export async function POST(req: Request, { params }: Params) {
   if (!(await isAdmin())) return NextResponse.json({ error: 'Akses admin diperlukan.' }, { status: 401 });
   const { id } = await params;
@@ -25,6 +32,13 @@ export async function PATCH(req: Request, { params }: Params) {
   const body = await req.json().catch(() => ({}));
   const client = db();
 
+  if (body.action === 'pay_and_promote') {
+    const waitingId = typeof body.waiting_id === 'string' ? body.waiting_id : '';
+    if (!waitingId) return NextResponse.json({ error: 'ID waiting list wajib diisi.' }, { status: 400 });
+    const { data, error } = await client.rpc('promote_paid_waiting_list', { p_event_id: id, p_waiting_id: waitingId });
+    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    return NextResponse.json(data);
+  }
   if (body.action === 'demote') {
     const participantId = typeof body.participant_id === 'string' ? body.participant_id : '';
     if (!participantId) return NextResponse.json({ error: 'ID peserta wajib diisi.' }, { status: 400 });
@@ -41,6 +55,7 @@ export async function PATCH(req: Request, { params }: Params) {
       await client.from('event_waiting_list').delete().eq('id', entry.id);
       return NextResponse.json({ error: deleteError.message }, { status: 500 });
     }
+    await client.from('event_participant_movements').insert({ event_id: id, movement_type: 'demoted', participant_name: person.name, role: person.role || 'player', paid: !!person.paid });
     return NextResponse.json({ ok: true, entry });
   }
 
@@ -66,6 +81,7 @@ export async function PATCH(req: Request, { params }: Params) {
     await client.from('participants').delete().eq('id', participant.id);
     return NextResponse.json({ error: deleteError.message }, { status: 500 });
   }
+  await client.from('event_participant_movements').insert({ event_id: id, movement_type: 'promoted', participant_name: entry.name, role: entry.role, paid: !!entry.paid });
   return NextResponse.json({ ok: true, participant });
 }
 
