@@ -585,7 +585,7 @@ export default function AdminPage() {
           )}
           <div className="analytics-entry-row financial-overview-entry">
             <div><b>FINANCIAL OVERVIEW</b><small>Pantau pemasukan, pengeluaran, dan saldo seluruh event.</small></div>
-            <button type="button" className="admin-action-button analytics-trigger" onClick={() => setFinancialOverviewOpen((value) => !value)}>{financialOverviewOpen ? "TUTUP FINANCIAL" : "Rp FINANCIAL OVERVIEW"}</button>
+            <button type="button" className="admin-action-button analytics-trigger" onClick={() => setFinancialOverviewOpen((value) => !value)}>{financialOverviewOpen ? "TUTUP FINANCIAL" : "FINANCIAL OVERVIEW"}</button>
           </div>
           {financialOverviewOpen && <FinancialPanel />}
 
