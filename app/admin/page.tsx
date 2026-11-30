@@ -2,6 +2,7 @@
 'use client';
 
 import SlotUpdateGenerator from './SlotUpdateGenerator';
+import FinancialPanel from './FinancialPanel';
 import { useState, type FormEvent, type ReactNode } from 'react';
 
 function AdminActionIcon({ name }: { name: string }) {
@@ -51,6 +52,8 @@ export default function AdminPage() {
   const [busyParticipantId, setBusyParticipantId] = useState<string | null>(null);
   const [busyWaitingId, setBusyWaitingId] = useState<string | null>(null);
   const [analyticsOpen, setAnalyticsOpen] = useState(false);
+  const [financialOverviewOpen, setFinancialOverviewOpen] = useState(false);
+  const [expandedFinancial, setExpandedFinancial] = useState<string[]>([]);
   const [analyticsPeriod, setAnalyticsPeriod] = useState('7d');
   const [analyticsEventId, setAnalyticsEventId] = useState('all');
   const [analyticsData, setAnalyticsData] = useState<any>(null);
@@ -580,6 +583,12 @@ export default function AdminPage() {
               </>}
             </section>
           )}
+          <div className="analytics-entry-row financial-overview-entry">
+            <div><b>FINANCIAL OVERVIEW</b><small>Pantau pemasukan, pengeluaran, dan saldo seluruh event.</small></div>
+            <button type="button" className="admin-action-button analytics-trigger" onClick={() => setFinancialOverviewOpen((value) => !value)}>{financialOverviewOpen ? "TUTUP FINANCIAL" : "Rp FINANCIAL OVERVIEW"}</button>
+          </div>
+          {financialOverviewOpen && <FinancialPanel />}
+
 
           <button
             type="button"
@@ -813,6 +822,11 @@ export default function AdminPage() {
                   {!isOngoing ? 'CLOSED' : 'OPEN'}
                 </span>
               </div>
+
+              <button type="button" className="event-financial-toggle" onClick={() => toggleExpanded(expandedFinancial, setExpandedFinancial, ev.id)}>
+                <span>Rp Financial Event</span><b>{expandedFinancial.includes(ev.id) ? "Tutup" : "Kelola transaksi"}</b>
+              </button>
+              {expandedFinancial.includes(ev.id) && <FinancialPanel eventId={ev.id} eventTitle={ev.title} />}
 
               {!showEventControls ? (
                 <button type="button" className="archived-event-expand" onClick={() => toggleExpanded(expandedArchivedEvents, setExpandedArchivedEvents, ev.id)}>
