@@ -715,3 +715,21 @@
   .admin-waiting-actions { width:100%; justify-content:flex-start; }
   .admin-waiting-actions button { flex:0 1 auto; }
 }
+/* Match WL typography and action controls exactly to active participant rows. */
+.admin-waiting-person > b {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.admin-waiting-actions button {
+  min-height: 34px;
+  padding: 7px 9px;
+  font: 800 10px/1.2 'DM Sans', sans-serif;
+  letter-spacing: 0;
+}
+@media (max-width: 560px) {
+  .admin-waiting-actions button {
+    min-height: 38px;
+    padding: 9px 12px;
+  }
+}
