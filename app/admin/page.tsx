@@ -824,7 +824,7 @@ export default function AdminPage() {
               </div>
 
               <button type="button" className="event-financial-toggle" onClick={() => toggleExpanded(expandedFinancial, setExpandedFinancial, ev.id)}>
-                <span>Rp Financial Event</span><b>{expandedFinancial.includes(ev.id) ? "Tutup" : "Kelola transaksi"}</b>
+                <span>Financial Event</span><b>{expandedFinancial.includes(ev.id) ? "Tutup" : "Kelola transaksi"}</b>
               </button>
               {expandedFinancial.includes(ev.id) && <FinancialPanel eventId={ev.id} eventTitle={ev.title} />}
 
