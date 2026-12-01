@@ -32,6 +32,7 @@ type Props = {
 
 export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
   const [downloading, setDownloading] = useState(false);
+  const [posterDataUrl, setPosterDataUrl] = useState<string | null>(null);
   const posterRef = useRef<HTMLDivElement>(null);
 
 
@@ -87,7 +88,26 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
   }
 
   async function downloadPoster() {
-    if (!posterRef.current || downloading) return;
+    if (downloading) return;
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    // iOS Safari may ignore synthetic downloads after async canvas rendering.
+    // Use a second, direct tap to open the generated image; users can then
+    // long-press it or use Share > Save Image.
+    if (isIOS && posterDataUrl) {
+      const imageWindow = window.open('', '_blank');
+      if (imageWindow) {
+        imageWindow.document.write(`<html><head><title>Slot Update</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh"><img src="${posterDataUrl}" alt="Slot Update Poster" style="display:block;max-width:100%;height:auto;object-fit:contain"></body></html>`);
+        imageWindow.document.close();
+      } else {
+        alert('Popup diblokir. Izinkan pop-up untuk membuka poster, lalu simpan melalui Share > Save Image.');
+      }
+      return;
+    }
+
+    if (!posterRef.current) return;
 
     try {
       setDownloading(true);
@@ -96,11 +116,16 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
         backgroundColor: '#ffffff',
         cacheBust: true,
       });
+      setPosterDataUrl(dataUrl);
+
+      if (isIOS) return;
 
       const link = document.createElement('a');
       link.download = `slot-update-${selectedEvent.id}.png`;
       link.href = dataUrl;
+      document.body.appendChild(link);
       link.click();
+      link.remove();
     } catch (error) {
       console.error('Gagal membuat poster:', error);
       alert('Gagal membuat poster. Coba lagi.');
@@ -191,7 +216,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
               cursor: downloading ? 'wait' : 'pointer',
             }}
           >
-            {downloading ? 'MEMBUAT PNG...' : 'DOWNLOAD POSTER ↓'}
+            {downloading ? 'MEMBUAT PNG...' : posterDataUrl ? 'BUKA / SIMPAN POSTER ↗' : 'DOWNLOAD POSTER ↓'}
           </button>
         </div>
       </div>
