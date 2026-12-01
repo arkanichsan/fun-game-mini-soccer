@@ -193,7 +193,7 @@ export default function AdminPage() {
   }
 
   async function promoteWaitingEntry(eventId: string, waitingId: string, name: string) {
-    if (!confirm(`Tandai ${name} sudah bayar dan promosikan ke peserta aktif? Peserta terakhir yang belum bayar pada posisi yang sama akan dipindahkan ke Waiting List.`)) return;
+    if (!confirm(`Promosikan ${name} ke daftar peserta aktif? Jika slot posisinya masih tersedia, peserta langsung masuk tanpa menurunkan siapa pun. Jika kuota penuh, peserta aktif terakhir yang belum bayar pada posisi sama akan dipindahkan ke Waiting List.`)) return;
     setBusyWaitingId(waitingId);
     setError('');
     try {
@@ -1186,10 +1186,10 @@ export default function AdminPage() {
                       <li key={entry.id}>
                         <div className="admin-waiting-person">
                           <b>{index + 1}. {entry.name}</b>
-                          <small>{entry.role === 'goalkeeper' ? 'Kiper' : 'Pemain'} · {entry.paid ? 'Sudah bayar' : 'Belum bayar'}{entry.whatsapp ? ` · WA: ${entry.whatsapp}` : ''}</small>
+                          <small>{entry.role === 'goalkeeper' ? 'Kiper' : 'Pemain'}{entry.whatsapp ? ` · WA: ${entry.whatsapp}` : ''}</small>
                         </div>
                         <div className="admin-waiting-actions">
-                          <button type="button" disabled={busyWaitingId === entry.id} onClick={() => promoteWaitingEntry(ev.id, entry.id, entry.name)}>{busyWaitingId === entry.id ? 'Memproses...' : 'Bayar & Promosikan'}</button>
+                          <button type="button" disabled={busyWaitingId === entry.id} onClick={() => promoteWaitingEntry(ev.id, entry.id, entry.name)}>{busyWaitingId === entry.id ? 'Memproses...' : 'Promosikan'}</button>
                           <button type="button" onClick={() => removeWaitingEntry(ev.id, entry.id, entry.name)}>Hapus</button>
                         </div>
                       </li>

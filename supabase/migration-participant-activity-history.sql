@@ -232,3 +232,97 @@ end;
 $$;
 grant execute on function public.promote_waiting_list_with_swap(uuid, uuid) to authenticated, service_role;
 notify pgrst, 'reload schema';
+
+-- Correct promotion rules:
+-- If the role has an empty active slot, promote without demoting anyone.
+-- Only swap when that role's active quota is already full.
+create or replace function public.promote_waiting_list_with_swap(p_event_id uuid, p_waiting_id uuid)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_waiting public.event_waiting_list%rowtype;
+  v_active public.participants%rowtype;
+  v_event public.events%rowtype;
+  v_active_count integer;
+  v_capacity integer;
+  v_new_active_id uuid;
+  v_new_waiting_id uuid;
+  v_title text;
+  v_slug text;
+  v_paid_at timestamptz := now();
+begin
+  select * into v_event from public.events where id = p_event_id for update;
+  if not found or v_event.status <> 'open' then raise exception 'Event tidak ditemukan atau pendaftaran sudah ditutup.'; end if;
+
+  select * into v_waiting from public.event_waiting_list
+  where id = p_waiting_id and event_id = p_event_id for update;
+  if not found then raise exception 'Peserta waiting list tidak ditemukan.'; end if;
+
+  v_capacity := case when coalesce(v_waiting.role,'player') = 'goalkeeper'
+    then coalesce(v_event.goalkeeper_capacity,0) else coalesce(v_event.player_capacity,v_event.capacity,0) end;
+
+  select count(*) into v_active_count from public.participants
+  where event_id = p_event_id and coalesce(role,'player') = coalesce(v_waiting.role,'player');
+
+  if v_active_count < v_capacity then
+    -- A free slot exists: promote WL as-is, no one is demoted.
+    perform set_config('app.participant_move','true',true);
+    insert into public.participants(event_id,name,role,paid,payment_ref,paid_at)
+    values(p_event_id,v_waiting.name,coalesce(v_waiting.role,'player'),false,v_waiting.payment_ref,null)
+    returning id into v_new_active_id;
+    delete from public.event_waiting_list where id = p_waiting_id and event_id = p_event_id;
+    select title,slug into v_title,v_slug from public.events where id = p_event_id;
+    insert into public.participant_activity_history(event_id,event_title,event_slug,participant_name,role,source_list,target_list,action,before_data,after_data)
+    values(p_event_id,coalesce(v_title,'Event dihapus / tidak tersedia'),v_slug,v_waiting.name,v_waiting.role,'event_waiting_list','participants','moved',to_jsonb(v_waiting),jsonb_build_object('id',v_new_active_id,'paid',false));
+    return jsonb_build_object('ok',true,'mode','open_slot','promoted_id',v_new_active_id,'demoted_id',null);
+  end if;
+
+  -- Full capacity: replace only the last unpaid active participant of same role.
+  select * into v_active from public.participants
+  where event_id = p_event_id
+    and coalesce(role,'player') = coalesce(v_waiting.role,'player')
+    and coalesce(paid,false) = false
+  order by created_at desc,id desc limit 1 for update;
+  if not found then
+    if coalesce(v_waiting.role,'player') = 'goalkeeper' then
+      raise exception 'Kuota keeper penuh dan seluruh keeper aktif sudah bayar.';
+    else
+      raise exception 'Kuota pemain penuh dan seluruh pemain aktif sudah bayar.';
+    end if;
+  end if;
+
+  perform set_config('app.participant_move','true',true);
+  insert into public.participants(event_id,name,role,paid,payment_ref,paid_at)
+  values(p_event_id,v_waiting.name,coalesce(v_waiting.role,'player'),false,v_waiting.payment_ref,null)
+  returning id into v_new_active_id;
+
+  insert into public.event_waiting_list(event_id,name,role,whatsapp,paid,payment_ref,paid_at)
+  values(p_event_id,v_active.name,coalesce(v_active.role,'player'),null,false,v_active.payment_ref,null)
+  returning id into v_new_waiting_id;
+
+  delete from public.event_waiting_list where id=p_waiting_id and event_id=p_event_id;
+  delete from public.participants where id=v_active.id and event_id=p_event_id;
+
+  select title,slug into v_title,v_slug from public.events where id=p_event_id;
+  insert into public.participant_activity_history(event_id,event_title,event_slug,participant_name,role,source_list,target_list,action,before_data,after_data)
+  values
+   (p_event_id,coalesce(v_title,'Event dihapus / tidak tersedia'),v_slug,v_waiting.name,v_waiting.role,'event_waiting_list','participants','moved',to_jsonb(v_waiting),jsonb_build_object('id',v_new_active_id,'paid',false)),
+   (p_event_id,coalesce(v_title,'Event dihapus / tidak tersedia'),v_slug,v_active.name,v_active.role,'participants','event_waiting_list','moved',to_jsonb(v_active),jsonb_build_object('id',v_new_waiting_id,'paid',false));
+  return jsonb_build_object('ok',true,'mode','swap','promoted_id',v_new_active_id,'demoted_id',v_new_waiting_id);
+end;
+$$;
+grant execute on function public.promote_waiting_list_with_swap(uuid,uuid) to authenticated,service_role;
+
+-- Participant removal must also remove only its automatically generated HTM row.
+create or replace function public.remove_participant_htm_income()
+returns trigger language plpgsql security definer set search_path=public as $$
+begin
+  delete from public.event_financial_transactions where source_ref = old.payment_ref;
+  return old;
+end;
+$$;
+drop trigger if exists participants_delete_htm_income on public.participants;
+create trigger participants_delete_htm_income
+after delete on public.participants
+for each row execute function public.remove_participant_htm_income();
+
+notify pgrst, 'reload schema';
