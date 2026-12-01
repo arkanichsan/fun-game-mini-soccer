@@ -111,8 +111,18 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
 
     try {
       setDownloading(true);
-      const dataUrl = await toPng(posterRef.current, {
-        pixelRatio: 2,
+      const poster = posterRef.current;
+      const posterWidth = poster.scrollWidth;
+      const posterHeight = poster.scrollHeight;
+      const dataUrl = await toPng(poster, {
+        // Keep the exported bitmap at the poster's actual CSS dimensions.
+        // A 2x bitmap is unnecessarily wide and often opens zoomed/cropped
+        // in mobile image viewers.
+        width: posterWidth,
+        height: posterHeight,
+        canvasWidth: posterWidth,
+        canvasHeight: posterHeight,
+        pixelRatio: 1,
         backgroundColor: '#ffffff',
         cacheBust: true,
       });
