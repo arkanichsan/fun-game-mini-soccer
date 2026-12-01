@@ -195,9 +195,15 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
               {String(index + 1).padStart(2, '0')}
             </span>
             <span style={styles.rosterName}>{person.name}</span>
-            <span style={{ ...styles.paymentBadge, ...(person.paid ? styles.paidBadge : styles.unpaidBadge) }}>
-              {person.paid ? 'LUNAS' : 'BELUM BAYAR'}
-            </span>
+            {person.paid ? (
+              <span
+                title="Sudah melakukan pembayaran"
+                aria-label="Sudah melakukan pembayaran"
+                style={styles.paymentCheck}
+              >
+                ✓
+              </span>
+            ) : null}
           </div>
         ))}
 
@@ -297,6 +303,11 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
               {renderRoster(keepers, keeperCapacity, 'keeper')}
             </div>
           </section>
+
+          <div style={styles.paymentLegend}>
+            <span style={styles.paymentCheck}>✓</span>
+            <span>Sudah melakukan pembayaran</span>
+          </div>
 
           <section style={styles.waitingSection}>
             <div style={styles.waitingHeader}>
@@ -522,16 +533,29 @@ const styles: Record<string, React.CSSProperties> = {
     borderBottom: '1px solid #edf0ec',
     fontSize: 10,
   },
-  paymentBadge: {
+  paymentCheck: {
+    width: 14,
+    height: 14,
     flexShrink: 0,
-    borderRadius: 10,
-    padding: '3px 6px',
-    fontSize: 7,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: '50%',
+    background: '#d8f58a',
+    color: '#24451f',
+    fontSize: 10,
     fontWeight: 900,
-    letterSpacing: 0.3,
+    lineHeight: 1,
   },
-  paidBadge: { background: '#d8f58a', color: '#24451f' },
-  unpaidBadge: { background: '#f1e8d1', color: '#755b22' },
+  paymentLegend: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 6,
+    padding: '0 0 10px',
+    color: '#758178',
+    fontSize: 9,
+    fontWeight: 600,
+  },
   emptyWaiting: { color: '#89948d', fontSize: 10, padding: '5px 0' },
   rosterHeading: {
     display: 'flex',
