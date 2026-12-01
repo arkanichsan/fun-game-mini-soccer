@@ -118,3 +118,55 @@ begin
   return jsonb_build_object('id',v_new_id,'event_id',p_event_id,'name',v_person->>'name','role',v_person->>'role','paid',v_person->>'paid');
 end;
 $$;
+
+-- Track the actual moment a participant is marked as paid.
+alter table public.participants add column if not exists paid_at timestamptz;
+alter table public.event_waiting_list add column if not exists paid_at timestamptz;
+
+-- Preserve paid_at when moving between lists.
+create or replace function public.move_participant_between_lists(p_event_id uuid, p_source_id uuid, p_direction text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_source text;
+  v_target text;
+  v_person jsonb;
+  v_new_id uuid;
+  v_title text;
+  v_slug text;
+begin
+  if p_direction = 'demote' then
+    v_source := 'participants'; v_target := 'event_waiting_list';
+  elsif p_direction = 'promote' then
+    v_source := 'event_waiting_list'; v_target := 'participants';
+  else
+    raise exception 'Invalid move direction';
+  end if;
+
+  if v_source = 'participants' then
+    select to_jsonb(p) into v_person from public.participants p where p.id = p_source_id and p.event_id = p_event_id for update;
+  else
+    select to_jsonb(w) into v_person from public.event_waiting_list w where w.id = p_source_id and w.event_id = p_event_id for update;
+  end if;
+  if v_person is null then raise exception 'Participant not found'; end if;
+
+  perform set_config('app.participant_move', 'true', true);
+  if v_target = 'event_waiting_list' then
+    insert into public.event_waiting_list(event_id,name,role,whatsapp,paid,payment_ref,paid_at)
+    values (p_event_id,v_person->>'name',coalesce(v_person->>'role','player'),v_person->>'whatsapp',coalesce((v_person->>'paid')::boolean,false),v_person->>'payment_ref',nullif(v_person->>'paid_at','')::timestamptz)
+    returning id into v_new_id;
+    delete from public.participants where id = p_source_id and event_id = p_event_id;
+  else
+    insert into public.participants(event_id,name,role,paid,payment_ref,paid_at)
+    values (p_event_id,v_person->>'name',coalesce(v_person->>'role','player'),coalesce((v_person->>'paid')::boolean,false),v_person->>'payment_ref',nullif(v_person->>'paid_at','')::timestamptz)
+    returning id into v_new_id;
+    delete from public.event_waiting_list where id = p_source_id and event_id = p_event_id;
+  end if;
+
+  select title,slug into v_title,v_slug from public.events where id = p_event_id;
+  insert into public.participant_activity_history(event_id,event_title,event_slug,participant_name,role,source_list,target_list,action,before_data,after_data)
+  values (p_event_id,coalesce(v_title,'Event dihapus / tidak tersedia'),v_slug,coalesce(v_person->>'name','(nama kosong)'),v_person->>'role',v_source,v_target,'moved',v_person,jsonb_build_object('id',v_new_id,'event_id',p_event_id,'name',v_person->>'name','role',v_person->>'role','paid',v_person->>'paid','paid_at',v_person->>'paid_at'));
+  return jsonb_build_object('id',v_new_id,'event_id',p_event_id,'name',v_person->>'name','role',v_person->>'role','paid',v_person->>'paid','paid_at',v_person->>'paid_at');
+end;
+$$;
+grant execute on function public.move_participant_between_lists(uuid, uuid, text) to authenticated, service_role;
+notify pgrst, 'reload schema';

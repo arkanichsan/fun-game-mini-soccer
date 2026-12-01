@@ -31,6 +31,7 @@ export async function PATCH(
     const updates: {
       name?: string;
       paid?: boolean;
+      paid_at?: string | null;
     } = {};
 
     // Validate name
@@ -59,6 +60,7 @@ export async function PATCH(
       }
 
       updates.paid = body.paid;
+      updates.paid_at = body.paid ? new Date().toISOString() : null;
     }
 
     // Check empty update

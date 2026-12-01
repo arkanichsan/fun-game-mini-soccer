@@ -1120,7 +1120,9 @@ export default function AdminPage() {
                 {[...(ev.participants || [])]
                   .sort((a: any, b: any) => {
                     if (!!a.paid !== !!b.paid) return a.paid ? -1 : 1;
-                    return new Date(a.created_at).getTime() - new Date(b.created_at).getTime();
+                    const aPaidAt = new Date(a.paid_at || a.created_at || 0).getTime();
+                    const bPaidAt = new Date(b.paid_at || b.created_at || 0).getTime();
+                    return aPaidAt - bPaidAt;
                   })
                   .map((p: any, i: number) => (
                   <div className="admin-person" key={p.id}>
