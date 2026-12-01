@@ -195,6 +195,9 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
               {String(index + 1).padStart(2, '0')}
             </span>
             <span style={styles.rosterName}>{person.name}</span>
+            <span style={{ ...styles.paymentBadge, ...(person.paid ? styles.paidBadge : styles.unpaidBadge) }}>
+              {person.paid ? 'LUNAS' : 'BELUM BAYAR'}
+            </span>
           </div>
         ))}
 
@@ -308,7 +311,6 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
                     <div style={styles.waitingRow} key={person.id}>
                       <span style={styles.rosterNumber}>{String(index + 1).padStart(2, '0')}</span>
                       <span style={styles.rosterName}>{person.name}</span>
-                      <span style={{ ...styles.paymentBadge, ...(person.paid ? styles.paidBadge : styles.unpaidBadge) }}>{person.paid ? 'LUNAS' : 'BELUM BAYAR'}</span>
                     </div>
                   )) : <span style={styles.emptyWaiting}>Belum ada</span>}
                 </div>
@@ -318,7 +320,6 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
                     <div style={styles.waitingRow} key={person.id}>
                       <span style={styles.rosterNumber}>{String(index + 1).padStart(2, '0')}</span>
                       <span style={styles.rosterName}>{person.name}</span>
-                      <span style={{ ...styles.paymentBadge, ...(person.paid ? styles.paidBadge : styles.unpaidBadge) }}>{person.paid ? 'LUNAS' : 'BELUM BAYAR'}</span>
                     </div>
                   )) : <span style={styles.emptyWaiting}>Belum ada</span>}
                 </div>
