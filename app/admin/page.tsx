@@ -50,6 +50,7 @@ export default function AdminPage() {
   const [busy, setBusy] = useState(false);
   const [events, setEvents] = useState<any[]>([]);
   const [busyParticipantId, setBusyParticipantId] = useState<string | null>(null);
+  const [busyDemoteId, setBusyDemoteId] = useState<string | null>(null);
   const [busyWaitingId, setBusyWaitingId] = useState<string | null>(null);
   const [analyticsOpen, setAnalyticsOpen] = useState(false);
   const [financialOverviewOpen, setFinancialOverviewOpen] = useState(false);
@@ -155,16 +156,22 @@ export default function AdminPage() {
 
   async function demotePerson(eventId: string, personId: string, name: string) {
     if (!confirm(`Turunkan ${name} ke Waiting List? Status pembayaran akan tetap disimpan.`)) return;
-    setBusyParticipantId(personId);
-    const r = await fetch(`/api/admin/events/${eventId}/waiting-list`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'demote', participant_id: personId }),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) setError(d.error || 'Gagal memindahkan peserta ke Waiting List.');
-    else await loadEvents();
-    setBusyParticipantId(null);
+    setBusyDemoteId(personId);
+    setError('');
+    try {
+      const r = await fetch(`/api/admin/events/${eventId}/waiting-list`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'demote', participant_id: personId }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Gagal memindahkan peserta ke Waiting List.');
+      await loadEvents();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menghubungi server saat memindahkan peserta.');
+    } finally {
+      setBusyDemoteId(null);
+    }
   }
 
   // WAITING LIST: add, promote, or remove entries.
@@ -188,15 +195,21 @@ export default function AdminPage() {
   async function promoteWaitingEntry(eventId: string, waitingId: string, name: string) {
     if (!confirm(`Promosikan ${name} ke daftar peserta resmi? Status awalnya Belum Bayar.`)) return;
     setBusyWaitingId(waitingId);
-    const r = await fetch(`/api/admin/events/${eventId}/waiting-list`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'promote', waiting_id: waitingId }),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) setError(d.error || 'Gagal mempromosikan peserta.');
-    else await loadEvents();
-    setBusyWaitingId(null);
+    setError('');
+    try {
+      const r = await fetch(`/api/admin/events/${eventId}/waiting-list`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'promote', waiting_id: waitingId }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Gagal mempromosikan peserta.');
+      await loadEvents();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menghubungi server saat mempromosikan peserta.');
+    } finally {
+      setBusyWaitingId(null);
+    }
   }
 
   async function removeWaitingEntry(eventId: string, waitingId: string, name: string) {
@@ -277,7 +290,7 @@ export default function AdminPage() {
                 ...ev,
                 participants: (ev.participants || []).map((p: any) =>
                   p.id === personId
-                    ? { ...p, paid: updatedPaid }
+                    ? { ...p, paid: updatedPaid, paid_at: updatedPaid ? new Date().toISOString() : null }
                     : p
                 ),
               }
@@ -1171,10 +1184,10 @@ export default function AdminPage() {
 
                       <button
                         type="button"
-                        disabled={busyParticipantId === p.id}
+                        disabled={busyDemoteId === p.id}
                         onClick={() => demotePerson(ev.id, p.id, p.name)}
                       >
-                        {busyParticipantId === p.id ? 'Memproses...' : 'Turunkan ke WL'}
+                        {busyDemoteId === p.id ? 'Memindahkan...' : 'Turunkan ke WL'}
                       </button>
                       <button
                         type="button"

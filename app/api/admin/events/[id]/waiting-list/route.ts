@@ -28,12 +28,23 @@ export async function PATCH(req: Request, { params }: Params) {
   if (body.action === 'demote') {
     const participantId = typeof body.participant_id === 'string' ? body.participant_id : '';
     if (!participantId) return NextResponse.json({ error: 'ID peserta wajib diisi.' }, { status: 400 });
-    const { data: person, error: personError } = await client.from('participants').select('id,name,role,paid,payment_ref').eq('id', participantId).eq('event_id', id).single();
+    const { data: person, error: personError } = await client.from('participants').select('id,name,role,paid,payment_ref,whatsapp').eq('id', participantId).eq('event_id', id).single();
     if (personError || !person) return NextResponse.json({ error: 'Peserta tidak ditemukan.' }, { status: 404 });
 
     const { data: entry, error: moveError } = await client.rpc('move_participant_between_lists', { p_event_id: id, p_source_id: participantId, p_direction: 'demote' });
-    if (moveError) return NextResponse.json({ error: moveError.message }, { status: 500 });
-    return NextResponse.json({ ok: true, entry });
+    if (!moveError) return NextResponse.json({ ok: true, entry });
+
+    // Fallback for projects where the optional RPC migration has not been applied yet.
+    const { data: fallbackEntry, error: insertError } = await client.from('event_waiting_list')
+      .insert({ event_id: id, name: person.name, role: person.role || 'player', whatsapp: person.whatsapp || null, paid: !!person.paid, payment_ref: person.payment_ref || null })
+      .select().single();
+    if (insertError) return NextResponse.json({ error: `RPC: ${moveError.message}. Fallback: ${insertError.message}` }, { status: 500 });
+    const { error: deleteError } = await client.from('participants').delete().eq('id', participantId).eq('event_id', id);
+    if (deleteError) {
+      await client.from('event_waiting_list').delete().eq('id', fallbackEntry.id).eq('event_id', id);
+      return NextResponse.json({ error: deleteError.message }, { status: 500 });
+    }
+    return NextResponse.json({ ok: true, entry: fallbackEntry });
   }
 
   const waitingId = typeof body.waiting_id === 'string' ? body.waiting_id : '';
@@ -50,8 +61,19 @@ export async function PATCH(req: Request, { params }: Params) {
   if (roleCount >= limit) return NextResponse.json({ error: entry.role === 'goalkeeper' ? 'Slot kiper masih penuh.' : 'Slot pemain masih penuh.' }, { status: 409 });
 
   const { data: participant, error: promoteError } = await client.rpc('move_participant_between_lists', { p_event_id: id, p_source_id: waitingId, p_direction: 'promote' });
-  if (promoteError) return NextResponse.json({ error: promoteError.message }, { status: 500 });
-  return NextResponse.json({ ok: true, participant });
+  if (!promoteError) return NextResponse.json({ ok: true, participant });
+
+  // Fallback keeps the move working even before the RPC migration is installed.
+  const { data: fallbackParticipant, error: insertError } = await client.from('participants')
+    .insert({ event_id: id, name: entry.name, role: entry.role || 'player', paid: !!entry.paid, payment_ref: entry.payment_ref || null })
+    .select().single();
+  if (insertError) return NextResponse.json({ error: `RPC: ${promoteError.message}. Fallback: ${insertError.message}` }, { status: 500 });
+  const { error: deleteError } = await client.from('event_waiting_list').delete().eq('id', waitingId).eq('event_id', id);
+  if (deleteError) {
+    await client.from('participants').delete().eq('id', fallbackParticipant.id).eq('event_id', id);
+    return NextResponse.json({ error: deleteError.message }, { status: 500 });
+  }
+  return NextResponse.json({ ok: true, participant: fallbackParticipant });
 }
 
 export async function DELETE(req: Request, { params }: Params) {
