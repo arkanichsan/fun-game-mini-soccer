@@ -31,16 +31,8 @@ export async function PATCH(req: Request, { params }: Params) {
     const { data: person, error: personError } = await client.from('participants').select('id,name,role,paid,payment_ref').eq('id', participantId).eq('event_id', id).single();
     if (personError || !person) return NextResponse.json({ error: 'Peserta tidak ditemukan.' }, { status: 404 });
 
-    const { data: entry, error: insertError } = await client.from('event_waiting_list')
-      .insert({ event_id: id, name: person.name, role: person.role || 'player', paid: !!person.paid, payment_ref: person.payment_ref })
-      .select().single();
-    if (insertError) return NextResponse.json({ error: insertError.message }, { status: 500 });
-
-    const { error: deleteError } = await client.from('participants').delete().eq('id', participantId).eq('event_id', id);
-    if (deleteError) {
-      await client.from('event_waiting_list').delete().eq('id', entry.id);
-      return NextResponse.json({ error: deleteError.message }, { status: 500 });
-    }
+    const { data: entry, error: moveError } = await client.rpc('move_participant_between_lists', { p_event_id: id, p_source_id: participantId, p_direction: 'demote' });
+    if (moveError) return NextResponse.json({ error: moveError.message }, { status: 500 });
     return NextResponse.json({ ok: true, entry });
   }
 
@@ -57,15 +49,8 @@ export async function PATCH(req: Request, { params }: Params) {
   const limit = entry.role === 'goalkeeper' ? event.goalkeeper_capacity : event.player_capacity;
   if (roleCount >= limit) return NextResponse.json({ error: entry.role === 'goalkeeper' ? 'Slot kiper masih penuh.' : 'Slot pemain masih penuh.' }, { status: 409 });
 
-  const { data: participant, error: promoteError } = await client.from('participants')
-    .insert({ event_id: id, name: entry.name, role: entry.role, paid: !!entry.paid, payment_ref: entry.payment_ref })
-    .select().single();
+  const { data: participant, error: promoteError } = await client.rpc('move_participant_between_lists', { p_event_id: id, p_source_id: waitingId, p_direction: 'promote' });
   if (promoteError) return NextResponse.json({ error: promoteError.message }, { status: 500 });
-  const { error: deleteError } = await client.from('event_waiting_list').delete().eq('id', waitingId).eq('event_id', id);
-  if (deleteError) {
-    await client.from('participants').delete().eq('id', participant.id);
-    return NextResponse.json({ error: deleteError.message }, { status: 500 });
-  }
   return NextResponse.json({ ok: true, participant });
 }
 
