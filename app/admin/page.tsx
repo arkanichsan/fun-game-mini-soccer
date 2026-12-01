@@ -193,7 +193,7 @@ export default function AdminPage() {
   }
 
   async function promoteWaitingEntry(eventId: string, waitingId: string, name: string) {
-    if (!confirm(`Promosikan ${name} ke daftar peserta resmi? Status awalnya Belum Bayar.`)) return;
+    if (!confirm(`Tandai ${name} sudah bayar dan promosikan ke peserta aktif? Peserta terakhir yang belum bayar pada posisi yang sama akan dipindahkan ke Waiting List.`)) return;
     setBusyWaitingId(waitingId);
     setError('');
     try {
@@ -1130,74 +1130,47 @@ export default function AdminPage() {
               </div>
               {expandedParticipants.includes(ev.id) && (
               <div className="admin-people">
-                {[...(ev.participants || [])]
-                  .sort((a: any, b: any) => {
-                    if (!!a.paid !== !!b.paid) return a.paid ? -1 : 1;
-                    const aPaidAt = new Date(a.paid_at || a.created_at || 0).getTime();
-                    const bPaidAt = new Date(b.paid_at || b.created_at || 0).getTime();
-                    return aPaidAt - bPaidAt;
-                  })
-                  .map((p: any, i: number) => (
-                  <div className="admin-person" key={p.id}>
-                    <div className="admin-person-info">
-                      <span>
-                        {i + 1}. {p.name}{' '}
-                        <small>
-                          ({p.role === 'goalkeeper' ? 'Kiper' : 'Pemain'})
-                        </small>
-                      </span>
-
-                      <span
-                        className={`payment-state ${
-                          p.paid ? 'is-paid' : 'is-unpaid'
-                        }`}
-                      >
-                        {p.paid ? 'Sudah bayar' : 'Belum bayar'}
-                      </span>
-                    </div>
-
-                    <div className="admin-person-actions">
-                      <button
-                        type="button"
-                        className={`payment-toggle ${
-                          p.paid ? 'active' : ''
-                        }`}
-                        aria-pressed={!!p.paid}
-                        disabled={busyParticipantId === p.id}
-                        onClick={() =>
-                          togglePaid(ev.id, p.id, !!p.paid)
-                        }
-                      >
-                        {busyParticipantId === p.id
-                          ? 'Memproses...'
-                          : p.paid
-                            ? 'Bayar: ON'
-                            : 'Bayar: OFF'}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => editPerson(ev.id, p.id, p.name)}
-                      >
-                        Edit
-                      </button>
-
-                      <button
-                        type="button"
-                        disabled={busyDemoteId === p.id}
-                        onClick={() => demotePerson(ev.id, p.id, p.name)}
-                      >
-                        {busyDemoteId === p.id ? 'Memindahkan...' : 'Turunkan ke WL'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => removePerson(ev.id, p.id)}
-                      >
-                        Hapus
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                {[
+                  { role: 'player', title: 'PEMAIN AKTIF', subtitle: 'Peserta dengan posisi pemain' },
+                  { role: 'goalkeeper', title: 'KEEPER AKTIF', subtitle: 'Peserta dengan posisi kiper' },
+                ].map((group) => {
+                  const groupPeople = [...(ev.participants || [])]
+                    .filter((person: any) => (person.role || 'player') === group.role)
+                    .sort((a: any, b: any) => {
+                      if (!!a.paid !== !!b.paid) return a.paid ? -1 : 1;
+                      const aPaidAt = new Date(a.paid_at || a.created_at || 0).getTime();
+                      const bPaidAt = new Date(b.paid_at || b.created_at || 0).getTime();
+                      return aPaidAt - bPaidAt;
+                    });
+                  return (
+                    <section className="admin-active-group" key={group.role}>
+                      <div className="admin-active-group-head">
+                        <div><b>{group.title}</b><small>{group.subtitle}</small></div>
+                        <span>{groupPeople.length} orang</span>
+                      </div>
+                      {groupPeople.length ? groupPeople.map((p: any, i: number) => (
+                        <div className="admin-person" key={p.id}>
+                          <div className="admin-person-info">
+                            <span>{i + 1}. {p.name}</span>
+                            <span className={`payment-state ${p.paid ? 'is-paid' : 'is-unpaid'}`}>
+                              {p.paid ? 'Sudah bayar' : 'Belum bayar'}
+                            </span>
+                          </div>
+                          <div className="admin-person-actions">
+                            <button type="button" className={`payment-toggle ${p.paid ? 'active' : ''}`} aria-pressed={!!p.paid} disabled={busyParticipantId === p.id} onClick={() => togglePaid(ev.id, p.id, !!p.paid)}>
+                              {busyParticipantId === p.id ? 'Memproses...' : p.paid ? 'Bayar: ON' : 'Bayar: OFF'}
+                            </button>
+                            <button type="button" onClick={() => editPerson(ev.id, p.id, p.name)}>Edit</button>
+                            <button type="button" disabled={busyDemoteId === p.id} onClick={() => demotePerson(ev.id, p.id, p.name)}>
+                              {busyDemoteId === p.id ? 'Memindahkan...' : 'Turunkan ke WL'}
+                            </button>
+                            <button type="button" onClick={() => removePerson(ev.id, p.id)}>Hapus</button>
+                          </div>
+                        </div>
+                      )) : <p className="muted admin-empty-group">Belum ada {group.role === 'player' ? 'pemain' : 'keeper'} aktif.</p>}
+                    </section>
+                  );
+                })}
               </div>
               )}
 
@@ -1216,7 +1189,7 @@ export default function AdminPage() {
                           <small>{entry.role === 'goalkeeper' ? 'Kiper' : 'Pemain'} · {entry.paid ? 'Sudah bayar' : 'Belum bayar'}{entry.whatsapp ? ` · WA: ${entry.whatsapp}` : ''}</small>
                         </div>
                         <div className="admin-waiting-actions">
-                          <button type="button" disabled={busyWaitingId === entry.id} onClick={() => promoteWaitingEntry(ev.id, entry.id, entry.name)}>{busyWaitingId === entry.id ? 'Memproses...' : 'Promosikan'}</button>
+                          <button type="button" disabled={busyWaitingId === entry.id} onClick={() => promoteWaitingEntry(ev.id, entry.id, entry.name)}>{busyWaitingId === entry.id ? 'Memproses...' : 'Bayar & Promosikan'}</button>
                           <button type="button" onClick={() => removeWaitingEntry(ev.id, entry.id, entry.name)}>Hapus</button>
                         </div>
                       </li>

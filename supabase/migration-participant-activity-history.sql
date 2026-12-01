@@ -170,3 +170,65 @@ end;
 $$;
 grant execute on function public.move_participant_between_lists(uuid, uuid, text) to authenticated, service_role;
 notify pgrst, 'reload schema';
+
+-- Promote a paid waiting-list entry by swapping with the last unpaid active
+-- participant of the exact same role. Entire operation is atomic.
+create or replace function public.promote_waiting_list_with_swap(p_event_id uuid, p_waiting_id uuid)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare
+  v_waiting public.event_waiting_list%rowtype;
+  v_active public.participants%rowtype;
+  v_new_active_id uuid;
+  v_new_waiting_id uuid;
+  v_title text;
+  v_slug text;
+  v_paid_at timestamptz := now();
+begin
+  select * into v_waiting
+  from public.event_waiting_list
+  where id = p_waiting_id and event_id = p_event_id
+  for update;
+  if not found then raise exception 'Peserta waiting list tidak ditemukan.'; end if;
+
+  select * into v_active
+  from public.participants
+  where event_id = p_event_id
+    and coalesce(role, 'player') = coalesce(v_waiting.role, 'player')
+    and coalesce(paid, false) = false
+  order by created_at desc
+  limit 1
+  for update;
+
+  if not found then
+    if coalesce(v_waiting.role, 'player') = 'goalkeeper' then
+      raise exception 'Tidak ada keeper aktif yang belum bayar. Pembayaran WL keeper belum bisa diterima.';
+    else
+      raise exception 'Tidak ada pemain aktif yang belum bayar. Pembayaran WL pemain belum bisa diterima.';
+    end if;
+  end if;
+
+  perform set_config('app.participant_move', 'true', true);
+
+  insert into public.participants(event_id, name, role, paid, payment_ref, paid_at)
+  values (p_event_id, v_waiting.name, coalesce(v_waiting.role,'player'), true, v_waiting.payment_ref, v_paid_at)
+  returning id into v_new_active_id;
+
+  insert into public.event_waiting_list(event_id, name, role, whatsapp, paid, payment_ref, paid_at)
+  values (p_event_id, v_active.name, coalesce(v_active.role,'player'), null, coalesce(v_active.paid,false), v_active.payment_ref, v_active.paid_at)
+  returning id into v_new_waiting_id;
+
+  delete from public.event_waiting_list where id = p_waiting_id and event_id = p_event_id;
+  delete from public.participants where id = v_active.id and event_id = p_event_id;
+
+  select title, slug into v_title, v_slug from public.events where id = p_event_id;
+
+  insert into public.participant_activity_history(event_id,event_title,event_slug,participant_name,role,source_list,target_list,action,before_data,after_data)
+  values
+    (p_event_id,coalesce(v_title,'Event dihapus / tidak tersedia'),v_slug,v_waiting.name,v_waiting.role,'event_waiting_list','participants','moved',to_jsonb(v_waiting),jsonb_build_object('id',v_new_active_id,'paid',true,'paid_at',v_paid_at)),
+    (p_event_id,coalesce(v_title,'Event dihapus / tidak tersedia'),v_slug,v_active.name,v_active.role,'participants','event_waiting_list','moved',to_jsonb(v_active),jsonb_build_object('id',v_new_waiting_id,'paid',v_active.paid,'paid_at',v_active.paid_at));
+
+  return jsonb_build_object('ok',true,'promoted_id',v_new_active_id,'demoted_id',v_new_waiting_id,'role',v_waiting.role);
+end;
+$$;
+grant execute on function public.promote_waiting_list_with_swap(uuid, uuid) to authenticated, service_role;
+notify pgrst, 'reload schema';

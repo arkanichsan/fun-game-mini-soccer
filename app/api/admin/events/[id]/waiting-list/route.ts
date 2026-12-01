@@ -49,31 +49,23 @@ export async function PATCH(req: Request, { params }: Params) {
 
   const waitingId = typeof body.waiting_id === 'string' ? body.waiting_id : '';
   if (!waitingId || body.action !== 'promote') return NextResponse.json({ error: 'Aksi tidak valid.' }, { status: 400 });
-  const { data: entry, error: entryError } = await client.from('event_waiting_list').select('*').eq('id', waitingId).eq('event_id', id).single();
-  if (entryError || !entry) return NextResponse.json({ error: 'Peserta waiting list tidak ditemukan.' }, { status: 404 });
-  const { data: event, error: eventError } = await client.from('events').select('player_capacity,goalkeeper_capacity,status').eq('id', id).single();
+
+  const { data: event, error: eventError } = await client.from('events').select('status').eq('id', id).single();
   if (eventError || !event) return NextResponse.json({ error: 'Event tidak ditemukan.' }, { status: 404 });
   if (event.status !== 'open') return NextResponse.json({ error: 'Pendaftaran event sudah ditutup.' }, { status: 400 });
-  const { data: participants, error: peopleError } = await client.from('participants').select('id,role').eq('event_id', id);
-  if (peopleError) return NextResponse.json({ error: peopleError.message }, { status: 500 });
-  const roleCount = (participants || []).filter((p: any) => (p.role || 'player') === entry.role).length;
-  const limit = entry.role === 'goalkeeper' ? event.goalkeeper_capacity : event.player_capacity;
-  if (roleCount >= limit) return NextResponse.json({ error: entry.role === 'goalkeeper' ? 'Slot kiper masih penuh.' : 'Slot pemain masih penuh.' }, { status: 409 });
 
-  const { data: participant, error: promoteError } = await client.rpc('move_participant_between_lists', { p_event_id: id, p_source_id: waitingId, p_direction: 'promote' });
-  if (!promoteError) return NextResponse.json({ ok: true, participant });
-
-  // Fallback keeps the move working even before the RPC migration is installed.
-  const { data: fallbackParticipant, error: insertError } = await client.from('participants')
-    .insert({ event_id: id, name: entry.name, role: entry.role || 'player', paid: !!entry.paid, payment_ref: entry.payment_ref || null })
-    .select().single();
-  if (insertError) return NextResponse.json({ error: `RPC: ${promoteError.message}. Fallback: ${insertError.message}` }, { status: 500 });
-  const { error: deleteError } = await client.from('event_waiting_list').delete().eq('id', waitingId).eq('event_id', id);
-  if (deleteError) {
-    await client.from('participants').delete().eq('id', fallbackParticipant.id).eq('event_id', id);
-    return NextResponse.json({ error: deleteError.message }, { status: 500 });
+  // Atomic paid promotion: the WL entry replaces the last unpaid active entry
+  // with the same role. Never fall back to a cross-role or non-atomic move.
+  const { data: result, error: promoteError } = await client.rpc('promote_waiting_list_with_swap', {
+    p_event_id: id,
+    p_waiting_id: waitingId,
+  });
+  if (promoteError) {
+    const message = promoteError.message || 'Gagal mempromosikan peserta.';
+    const status = /Tidak ada .*aktif yang belum bayar|tidak ditemukan/i.test(message) ? 409 : 500;
+    return NextResponse.json({ error: message }, { status });
   }
-  return NextResponse.json({ ok: true, participant: fallbackParticipant });
+  return NextResponse.json({ ok: true, result });
 }
 
 export async function DELETE(req: Request, { params }: Params) {

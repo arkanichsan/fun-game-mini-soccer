@@ -819,3 +819,14 @@
   .event-admin-bottom-actions { grid-template-columns:1fr; gap:9px; }
   .event-admin-bottom-actions .admin-card-action { min-height:48px; }
 }
+
+/* Admin active roster split by role */
+.admin-active-group { margin: 0 0 20px; padding: 14px; border: 1px solid #e2e9df; border-radius: 14px; background: #fbfcf9; }
+.admin-active-group:last-child { margin-bottom: 0; }
+.admin-active-group-head { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:10px; margin-bottom:4px; border-bottom:1px solid #e8ede5; }
+.admin-active-group-head > div { display:flex; flex-direction:column; gap:4px; }
+.admin-active-group-head b { color:#20382a; font-size:12px; letter-spacing:.7px; }
+.admin-active-group-head small,.admin-active-group-head > span { color:#879188; font-size:10px; }
+.admin-empty-group { padding:14px 2px 4px; font-size:12px; }
+.admin-active-group .admin-person:first-of-type { border-top:0; }
+@media(max-width:600px) { .admin-active-group { padding:11px; border-radius:12px; } }
