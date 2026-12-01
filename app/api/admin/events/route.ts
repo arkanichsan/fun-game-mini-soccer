@@ -23,7 +23,7 @@ export async function POST(req: Request) {
 }
 export async function GET() {
   if (!(await isAdmin())) return NextResponse.json({ error: 'Akses admin diperlukan.' }, { status: 401 });
-  const { data, error } = await db().from('events').select('*,participants(id,name,role,paid,created_at),event_waiting_list(id,name,role,whatsapp,created_at)').order('created_at',{ascending:false});
+  const { data, error } = await db().from('events').select('*,participants(id,name,role,paid,created_at),event_waiting_list(id,name,role,paid,whatsapp,created_at)').order('created_at',{ascending:false});
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json(data);
 }

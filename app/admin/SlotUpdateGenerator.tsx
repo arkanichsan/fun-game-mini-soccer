@@ -10,6 +10,13 @@ type Participant = {
   paid?: boolean;
 };
 
+type WaitingEntry = {
+  id: string;
+  name: string;
+  role?: string;
+  paid?: boolean;
+};
+
 type EventData = {
   id: string;
   title: string;
@@ -24,6 +31,7 @@ type EventData = {
   goalkeeper_capacity?: number;
   capacity?: number;
   participants?: Participant[];
+  event_waiting_list?: WaitingEntry[];
 };
 
 type Props = {
@@ -50,6 +58,9 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
   const participants = selectedEvent.participants ?? [];
   const players = participants.filter((person) => person.role !== 'goalkeeper');
   const keepers = participants.filter((person) => person.role === 'goalkeeper');
+  const waitingEntries = selectedEvent.event_waiting_list ?? [];
+  const waitingPlayers = waitingEntries.filter((person) => person.role !== 'goalkeeper');
+  const waitingKeepers = waitingEntries.filter((person) => person.role === 'goalkeeper');
 
   const playerCapacity = selectedEvent.player_capacity ?? 28;
   const keeperCapacity = selectedEvent.goalkeeper_capacity ?? 4;
@@ -284,6 +295,37 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             </div>
           </section>
 
+          <section style={styles.waitingSection}>
+            <div style={styles.waitingHeader}>
+              <strong>WAITING LIST</strong>
+              <span>{waitingEntries.length} PESERTA</span>
+            </div>
+            {waitingEntries.length > 0 ? (
+              <div style={styles.waitingColumns}>
+                <div style={styles.waitingColumn}>
+                  <b>PEMAIN ({waitingPlayers.length})</b>
+                  {waitingPlayers.length > 0 ? waitingPlayers.map((person, index) => (
+                    <div style={styles.waitingRow} key={person.id}>
+                      <span style={styles.rosterNumber}>{String(index + 1).padStart(2, '0')}</span>
+                      <span style={styles.rosterName}>{person.name}</span>
+                      <span style={{ ...styles.paymentBadge, ...(person.paid ? styles.paidBadge : styles.unpaidBadge) }}>{person.paid ? 'LUNAS' : 'BELUM BAYAR'}</span>
+                    </div>
+                  )) : <span style={styles.emptyWaiting}>Belum ada</span>}
+                </div>
+                <div style={styles.waitingColumn}>
+                  <b>KIPER ({waitingKeepers.length})</b>
+                  {waitingKeepers.length > 0 ? waitingKeepers.map((person, index) => (
+                    <div style={styles.waitingRow} key={person.id}>
+                      <span style={styles.rosterNumber}>{String(index + 1).padStart(2, '0')}</span>
+                      <span style={styles.rosterName}>{person.name}</span>
+                      <span style={{ ...styles.paymentBadge, ...(person.paid ? styles.paidBadge : styles.unpaidBadge) }}>{person.paid ? 'LUNAS' : 'BELUM BAYAR'}</span>
+                    </div>
+                  )) : <span style={styles.emptyWaiting}>Belum ada</span>}
+                </div>
+              </div>
+            ) : <span style={styles.emptyWaiting}>Belum ada peserta waiting list</span>}
+          </section>
+
           <section style={styles.eventInfo}>
             <div style={styles.infoItem}>
               <span style={styles.infoIcon}>◷</span>
@@ -316,16 +358,6 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             </div>
           </section>
 
-          <div style={styles.facilityBar}>
-            <strong>FASILITAS</strong>
-            {facilities.length > 0 ? (
-              facilities.map((facility, index) => <span key={`${facility}-${index}`}>{facility}</span>)
-            ) : (
-              <span>-</span>
-            )}
-          </div>
-
-          <footer style={styles.posterFooter}>FUN GAME MINI SOCCER</footer>
         </div>
       </div>
     </section>
@@ -459,6 +491,47 @@ const styles: Record<string, React.CSSProperties> = {
   },
   playerColumn: { paddingRight: 16, borderRight: '1px solid #b7c5bd', minWidth: 0 },
   keeperColumn: { minWidth: 0 },
+  waitingSection: {
+    padding: '16px 0',
+    borderBottom: '1px solid #b7c5bd',
+  },
+  waitingHeader: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 12,
+    paddingBottom: 9,
+    marginBottom: 10,
+    borderBottom: '1px solid #b7c5bd',
+    fontSize: 12,
+    letterSpacing: 1,
+  },
+  waitingColumns: {
+    display: 'grid',
+    gridTemplateColumns: '1fr 1fr',
+    gap: 18,
+  },
+  waitingColumn: { display: 'grid', alignContent: 'start', gap: 5, minWidth: 0, fontSize: 10 },
+  waitingRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: 7,
+    minWidth: 0,
+    minHeight: 23,
+    borderBottom: '1px solid #edf0ec',
+    fontSize: 10,
+  },
+  paymentBadge: {
+    flexShrink: 0,
+    borderRadius: 10,
+    padding: '3px 6px',
+    fontSize: 7,
+    fontWeight: 900,
+    letterSpacing: 0.3,
+  },
+  paidBadge: { background: '#d8f58a', color: '#24451f' },
+  unpaidBadge: { background: '#f1e8d1', color: '#755b22' },
+  emptyWaiting: { color: '#89948d', fontSize: 10, padding: '5px 0' },
   rosterHeading: {
     display: 'flex',
     flexWrap: 'wrap',
