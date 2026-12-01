@@ -1103,10 +1103,7 @@ export default function AdminPage() {
                 <SlotUpdateGenerator event={ev} />
               )}
 
-              <div className="event-admin-secondary-actions">
-                <button type="button" className="admin-action-button admin-card-action event-history-trigger" onClick={() => openEventHistory(ev.id)}>
-                  ◷ History Event
-                </button>
+              <div className="event-admin-secondary-actions event-admin-participant-toggle-row">
                 <button
                   type="button"
                   className="admin-action-button admin-card-action participant-toggle action-participants"
@@ -1117,33 +1114,7 @@ export default function AdminPage() {
                   <span>{expandedParticipants.includes(ev.id) ? 'Sembunyikan Peserta' : `Lihat Peserta (${ev.participants?.length || 0})`}</span>
                   <span className="action-chevron">{expandedParticipants.includes(ev.id) ? '↑' : '↓'}</span>
                 </button>
-
-                {isOngoing && ev.status === 'open' && (
-                  <button
-                    type="button"
-                    className="admin-action-button admin-card-action close-event action-close"
-                    onClick={() => closeEvent(ev.id)}
-                  >
-                    <AdminActionIcon name="close" />
-                    <span>Tutup pendaftaran</span>
-                  </button>
-                )}
               </div>
-
-              {historyInlineEventId === ev.id && (
-                <section className="event-inline-history">
-                  <div className="event-inline-history-head"><b>HISTORY EVENT</b><button type="button" onClick={() => loadParticipantHistory(1, ev.id)}>↻ Refresh</button></div>
-                  {historyError && <p className="notice">{historyError}</p>}
-                  {historyLoading ? <p className="muted">Memuat history...</p> : historyItems.length ? historyItems.map((item) => (
-                    <article className="participant-history-item" key={item.id}>
-                      <div className="participant-history-main"><b>{item.participant_name}</b><small>{item.role === 'goalkeeper' ? 'Kiper' : 'Pemain'} · {item.source_list === 'event_waiting_list' ? 'Waiting List' : 'Peserta'}{item.target_list ? ` → ${item.target_list === 'event_waiting_list' ? 'Waiting List' : 'Peserta'}` : ''}</small></div>
-                      <div className="participant-history-meta"><span className={`history-action history-${item.action}`}>{item.action === 'added' ? 'DITAMBAHKAN' : item.action === 'deleted' ? 'DIHAPUS' : item.action === 'moved' ? 'DIPINDAHKAN' : 'DIUBAH'}</span><time>{new Date(item.occurred_at).toLocaleString('id-ID')}</time></div>
-                    </article>
-                  )) : <p className="muted">Belum ada aktivitas untuk event ini.</p>}
-                  <div className="history-pagination"><button type="button" disabled={historyPage <= 1 || historyLoading} onClick={() => loadParticipantHistory(historyPage - 1, ev.id)}>← Sebelumnya</button><span>{historyTotal} aktivitas · Halaman {historyPage}</span><button type="button" disabled={historyPage * 50 >= historyTotal || historyLoading} onClick={() => loadParticipantHistory(historyPage + 1, ev.id)}>Berikutnya →</button></div>
-                </section>
-              )}
-
               {expandedParticipants.includes(ev.id) && (
               <div className="admin-people">
                 {[...(ev.participants || [])]
@@ -1238,6 +1209,31 @@ export default function AdminPage() {
                   </ol>
                 ) : <p className="muted">Belum ada peserta waiting list.</p>}
               </section>
+              )}
+
+              <div className="event-admin-secondary-actions event-admin-bottom-actions">
+                {isOngoing && ev.status === 'open' && (
+                  <button type="button" className="admin-action-button admin-card-action close-event action-close" onClick={() => closeEvent(ev.id)}>
+                    <AdminActionIcon name="close" /><span>Tutup pendaftaran</span>
+                  </button>
+                )}
+                <button type="button" className="admin-action-button admin-card-action event-history-trigger" onClick={() => openEventHistory(ev.id)}>
+                  <span>◷</span><span>History Event</span>
+                </button>
+              </div>
+
+              {historyInlineEventId === ev.id && (
+                <section className="event-inline-history">
+                  <div className="event-inline-history-head"><b>HISTORY EVENT</b><button type="button" onClick={() => loadParticipantHistory(1, ev.id)}>↻ Refresh</button></div>
+                  {historyError && <p className="notice">{historyError}</p>}
+                  {historyLoading ? <p className="muted">Memuat history...</p> : historyItems.length ? historyItems.map((item) => (
+                    <article className="participant-history-item" key={item.id}>
+                      <div className="participant-history-main"><b>{item.participant_name}</b><small>{item.role === 'goalkeeper' ? 'Kiper' : 'Pemain'} · {item.source_list === 'event_waiting_list' ? 'Waiting List' : 'Peserta'}{item.target_list ? ` → ${item.target_list === 'event_waiting_list' ? 'Waiting List' : 'Peserta'}` : ''}</small></div>
+                      <div className="participant-history-meta"><span className={`history-action history-${item.action}`}>{item.action === 'added' ? 'DITAMBAHKAN' : item.action === 'deleted' ? 'DIHAPUS' : item.action === 'moved' ? 'DIPINDAHKAN' : 'DIUBAH'}</span><time>{new Date(item.occurred_at).toLocaleString('id-ID')}</time></div>
+                    </article>
+                  )) : <p className="muted">Belum ada aktivitas untuk event ini.</p>}
+                  <div className="history-pagination"><button type="button" disabled={historyPage <= 1 || historyLoading} onClick={() => loadParticipantHistory(historyPage - 1, ev.id)}>← Sebelumnya</button><span>{historyTotal} aktivitas · Halaman {historyPage}</span><button type="button" disabled={historyPage * 50 >= historyTotal || historyLoading} onClick={() => loadParticipantHistory(historyPage + 1, ev.id)}>Berikutnya →</button></div>
+                </section>
               )}
                 </>
               )}

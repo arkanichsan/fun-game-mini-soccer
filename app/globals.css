@@ -752,3 +752,70 @@
 .admin-action-button.analytics-trigger{background:#e4eee3;color:#466b4d}
 .admin-action-button.create-event-trigger{background:#dcebe2;color:#28674d}
 @media(max-width:560px){.history-pagination{gap:7px}.event-inline-history{padding:12px}.event-inline-history .participant-history-item{gap:8px}}
+
+/* Admin layout refinement: compact create action and consistent event footer controls. */
+.admin-form-wrap > .create-event-trigger,
+.admin-form-wrap > .create-event-trigger.admin-action-button {
+  display:flex;
+  width:fit-content;
+  min-width:190px;
+  max-width:220px;
+  margin:18px auto 12px;
+  padding:12px 24px;
+  justify-content:center;
+  border-radius:12px;
+}
+.event-admin-participant-toggle-row {
+  margin-top:18px;
+  padding-top:16px;
+}
+.event-admin-participant-toggle-row .participant-toggle {
+  width:100%;
+  min-height:50px;
+  margin:0;
+}
+.event-admin-bottom-actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid #edf0e9;
+}
+.event-admin-bottom-actions .admin-card-action {
+  width:100%;
+  min-width:0;
+  min-height:48px;
+  margin:0;
+  border-radius:12px;
+}
+.event-admin-bottom-actions .event-history-trigger {
+  background:#edf3e9!important;
+  border:1px solid #dce7d8!important;
+  color:#567052!important;
+  box-shadow:0 4px 12px rgba(22,35,30,.07);
+}
+.event-admin-bottom-actions .event-history-trigger:hover {
+  background:#e5eee1!important;
+}
+.event-admin-bottom-actions .action-close {
+  background:#f0e2d8!important;
+  border:1px solid #e7d2c5!important;
+  color:#986044!important;
+  box-shadow:0 4px 12px rgba(22,35,30,.07);
+}
+.event-admin-bottom-actions .event-history-trigger span,
+.event-admin-bottom-actions .action-close span { color:inherit!important; }
+.event-inline-history {
+  margin:12px 0 4px;
+}
+@media(max-width:600px) {
+  .admin-form-wrap > .create-event-trigger,
+  .admin-form-wrap > .create-event-trigger.admin-action-button {
+    width: min(100%, 210px);
+    min-width:0;
+    margin:18px auto 12px;
+  }
+  .event-admin-bottom-actions { grid-template-columns:1fr; gap:9px; }
+  .event-admin-bottom-actions .admin-card-action { min-height:48px; }
+}
