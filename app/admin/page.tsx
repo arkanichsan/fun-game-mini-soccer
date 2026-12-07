@@ -129,17 +129,21 @@ export default function AdminPage() {
   async function checkPublicDocumentation(eventId: string) {
     setDocumentationPublicCheck((current) => ({ ...current, [eventId]: 'Memeriksa data yang dibaca halaman publik...' }));
     try {
-      const response = await fetch(`/api/events?verify=${Date.now()}`, { cache: 'no-store' });
-      const events = await response.json();
-      if (!response.ok || !Array.isArray(events)) throw new Error('Gagal membaca API publik.');
-      const publicEvent = events.find((item: any) => item.id === eventId);
-      if (!publicEvent) throw new Error('ID event ini tidak ditemukan di API publik.');
-
-      const publicPhoto = Boolean(publicEvent.photo_documentation_url?.trim());
-      const publicVideo = Boolean(publicEvent.video_documentation_url?.trim());
+      const [publicResponse, adminResponse] = await Promise.all([
+        fetch(`/api/events?verify=${Date.now()}`, { cache: 'no-store' }),
+        fetch(`/api/admin/events?verify=${Date.now()}`, { cache: 'no-store' }),
+      ]);
+      const [publicEvents, adminEvents] = await Promise.all([publicResponse.json(), adminResponse.json()]);
+      if (!publicResponse.ok || !Array.isArray(publicEvents)) throw new Error('Gagal membaca API publik.');
+      if (!adminResponse.ok || !Array.isArray(adminEvents)) throw new Error(adminEvents.error || 'Gagal membaca API Admin.');
+      const publicEvent = publicEvents.find((item: any) => item.id === eventId);
+      const adminEvent = adminEvents.find((item: any) => item.id === eventId);
+      if (!publicEvent || !adminEvent) throw new Error('ID event tidak ditemukan pada salah satu API.');
+      const [photo, video] = [publicEvent.photo_documentation_url, publicEvent.video_documentation_url];
+      const [adminPhoto, adminVideo] = [adminEvent.photo_documentation_url, adminEvent.video_documentation_url];
       setDocumentationPublicCheck((current) => ({
         ...current,
-        [eventId]: `API publik: Foto ${publicPhoto ? 'ADA' : 'KOSONG'}, Video ${publicVideo ? 'ADA' : 'KOSONG'} · Slug: ${publicEvent.slug}`,
+        [eventId]: `ID cocok · Admin: Foto ${adminPhoto ? 'ADA' : 'KOSONG'}, Video ${adminVideo ? 'ADA' : 'KOSONG'} · Publik: Foto ${photo ? 'ADA' : 'KOSONG'}, Video ${video ? 'ADA' : 'KOSONG'} · Slug: ${publicEvent.slug}`,
       }));
     } catch (err) {
       setDocumentationPublicCheck((current) => ({ ...current, [eventId]: err instanceof Error ? err.message : 'Pemeriksaan gagal.' }));
