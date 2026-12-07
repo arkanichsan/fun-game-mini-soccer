@@ -704,10 +704,22 @@ export default function AdminPage() {
         </section>
       ) : (
         <section className="admin-form-wrap">
-          <div className="admin-dashboard-heading">
-            <span className="eyebrow">EVENT MANAGEMENT</span>
-            <h1>Kelola Event</h1>
-            <p className="muted">Kelola event, peserta, dan kebutuhan matchday dari satu tempat.</p>
+          <div className="admin-dashboard-toolbar">
+            <div className="admin-dashboard-heading">
+              <span className="eyebrow">EVENT MANAGEMENT</span>
+              <h1>Kelola Event</h1>
+              <p className="muted">Kelola event, peserta, dan kebutuhan matchday dari satu tempat.</p>
+            </div>
+            <button
+              type="button"
+              className="admin-action-button analytics-trigger create-event-trigger"
+              onClick={() => {
+                setShowCreateForm((value) => !value);
+                setCreated('');
+              }}
+            >
+              {showCreateForm ? 'Tutup form ×' : '+ Buat Event'}
+            </button>
           </div>
           {analyticsOpen && (
             <section className="analytics-panel">
@@ -745,17 +757,6 @@ export default function AdminPage() {
               <div className="history-pagination"><button type="button" disabled={historyPage <= 1 || historyLoading} onClick={() => loadParticipantHistory(historyPage - 1)}>← Sebelumnya</button><span>Halaman {historyPage} · {historyTotal} aktivitas</span><button type="button" disabled={historyPage * 50 >= historyTotal || historyLoading} onClick={() => loadParticipantHistory(historyPage + 1)}>Berikutnya →</button></div>
             </section>
           )}
-
-          <button
-            type="button"
-            className="admin-action-button analytics-trigger create-event-trigger"
-            onClick={() => {
-              setShowCreateForm((value) => !value);
-              setCreated('');
-            }}
-          >
-            {showCreateForm ? 'Tutup form ×' : '+ Buat Event'}
-          </button>
 
           {showCreateForm && (
           <form className="admin-form" onSubmit={create}>
