@@ -17,6 +17,7 @@ function AdminActionIcon({ name }: { name: string }) {
     close: <><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M9 14h6"/></>,
     calendar: <><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></>,
     history: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+    clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
     wallet: <><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 14h2"/></>,
     analytics: <><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-6"/></>,
   };
@@ -956,31 +957,45 @@ export default function AdminPage() {
             const isArchivedExpanded = expandedArchivedEvents.includes(ev.id);
             const showEventControls = isOngoing || isArchivedExpanded;
             return (
-            <div className={`event-admin-card ${!isOngoing ? 'event-admin-card-archived' : ''}`} key={ev.id}>
-              <div className="event-admin-top">
-                <div>
-                  <b>{ev.title}</b>
-                  <small>
-                    {ev.event_date}  |  {ev.venue_name}  | {' '}
-                    {ev.participants?.length || 0}/{ev.capacity} participants |
-                    Players {ev.player_capacity ?? ev.capacity} |
-                    Goalkeepers {ev.goalkeeper_capacity ?? 0}
-                  </small>
+            <div className={`event-admin-card event-admin-card-premium ${!isOngoing ? 'event-admin-card-archived' : ''}`} key={ev.id}>
+              <div className="event-card-hero">
+                {!!ev.event_images?.[0] && <img className="event-card-cover" src={ev.event_images[0]} alt="" />}
+                <div className="event-card-hero-shade" />
+                <div className="event-card-hero-content">
+                  <span className="event-card-kicker">FUN GAME</span>
+                  <div className="event-card-hero-title">{ev.title}</div>
+                  <span className={`event-card-status ${!isOngoing ? 'is-closed' : 'is-open'}`}>
+                    <i />{!isOngoing ? 'CLOSED' : 'OPEN'}
+                  </span>
                 </div>
-
-                <span className={`admin-status ${!isOngoing ? 'is-closed' : 'is-open'}`}>
-                  {!isOngoing ? 'CLOSED' : 'OPEN'}
-                </span>
+                <span className="event-card-stripes" aria-hidden="true"><i /><i /><i /></span>
               </div>
 
-              <button type="button" className="event-financial-toggle" onClick={() => toggleExpanded(expandedFinancial, setExpandedFinancial, ev.id)}>
-                <span>Event Finance</span><b>{expandedFinancial.includes(ev.id) ? "Close" : "Manage transactions"}</b>
-              </button>
-              {expandedFinancial.includes(ev.id) && <FinancialPanel eventId={ev.id} eventTitle={ev.title} />}
+              <div className="event-card-meta">
+                <span><AdminActionIcon name="calendar" />{ev.event_date || 'Date not set'}</span>
+                <span><AdminActionIcon name="visitor" />{ev.venue_name || 'Venue not set'}</span>
+                {(ev.start_time || ev.end_time) && <span><AdminActionIcon name="clock" />{[ev.start_time, ev.end_time].filter(Boolean).join(' – ')}</span>}
+              </div>
 
-              <button type="button" className="event-financial-toggle event-documentation-admin-toggle" onClick={() => toggleDocumentationEditor(ev)}>
-                <span>Event Media</span><b>{expandedDocumentation.includes(ev.id) ? 'Close' : 'Set photo & video links'}</b>
-              </button>
+              <div className="event-card-stats">
+                <div><AdminActionIcon name="players" /><strong>{ev.participants?.length || 0}<small> / {ev.capacity || 0}</small></strong><span>Participants</span></div>
+                <div><AdminActionIcon name="quota" /><strong>{ev.player_capacity ?? ev.capacity ?? 0}</strong><span>Players</span></div>
+                <div><AdminActionIcon name="players" /><strong>{ev.goalkeeper_capacity ?? 0}</strong><span>Goalkeepers</span></div>
+              </div>
+
+              <div className="event-admin-management-grid">
+                <div>
+                  <button type="button" className="event-financial-toggle" onClick={() => toggleExpanded(expandedFinancial, setExpandedFinancial, ev.id)}>
+                    <AdminActionIcon name="wallet" /><span><strong>Event Finance</strong><small>{expandedFinancial.includes(ev.id) ? "Close panel" : "Manage transactions"}</small></span><b>›</b>
+                  </button>
+                  {expandedFinancial.includes(ev.id) && <FinancialPanel eventId={ev.id} eventTitle={ev.title} />}
+                </div>
+                <div>
+                  <button type="button" className="event-financial-toggle event-documentation-admin-toggle" onClick={() => toggleDocumentationEditor(ev)}>
+                    <AdminActionIcon name="image" /><span><strong>Event Media</strong><small>{expandedDocumentation.includes(ev.id) ? 'Close panel' : 'Set photo & video links'}</small></span><b>›</b>
+                  </button>
+                </div>
+              </div>
               {expandedDocumentation.includes(ev.id) && (
                 <div className="event-documentation-admin">
                   <label>Photo documentation URL<input type="url" value={documentationDrafts[ev.id]?.photo ?? ''} onChange={(e) => setDocumentationDrafts((current) => ({ ...current, [ev.id]: { ...(current[ev.id] || { photo: '', video: '' }), photo: e.target.value } }))} placeholder="https://drive.google.com/..." /></label>
