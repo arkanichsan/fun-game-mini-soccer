@@ -15,6 +15,10 @@ function AdminActionIcon({ name }: { name: string }) {
     delete: <><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></>,
     players: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>,
     close: <><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M9 14h6"/></>,
+    calendar: <><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></>,
+    history: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+    wallet: <><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 14h2"/></>,
+    analytics: <><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-6"/></>,
   };
   return <svg {...common}>{paths[name] || <circle cx="12" cy="12" r="8"/>}</svg>;
 }
@@ -25,7 +29,8 @@ export default function AdminPage() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [error, setError] = useState('');
   const [adminMenuOpen, setAdminMenuOpen] = useState(false);
-  const [showArchivedEvents, setShowArchivedEvents] = useState(false);
+  const [activeSection, setActiveSection] = useState<'events' | 'history' | 'create' | 'financial' | 'participants' | 'analytics'>('events');
+  const showArchivedEvents = activeSection === 'history';
 
   const [form, setForm] = useState({
     title: 'FUN GAME MINI SOCCER',
@@ -36,7 +41,7 @@ export default function AdminPage() {
     venue_name: '',
     venue_address: '',
     maps_url: '',
-    facilities: 'Air mineral, Fotografer',
+    facilities: 'Drinking water, Photographer',
     player_capacity: '28',
     goalkeeper_capacity: '4',
     fee: 'Rp60.000',
@@ -55,8 +60,6 @@ export default function AdminPage() {
   const [busyParticipantId, setBusyParticipantId] = useState<string | null>(null);
   const [busyDemoteId, setBusyDemoteId] = useState<string | null>(null);
   const [busyWaitingId, setBusyWaitingId] = useState<string | null>(null);
-  const [analyticsOpen, setAnalyticsOpen] = useState(false);
-  const [financialOverviewOpen, setFinancialOverviewOpen] = useState(false);
   const [expandedFinancial, setExpandedFinancial] = useState<string[]>([]);
   const [expandedDocumentation, setExpandedDocumentation] = useState<string[]>([]);
   const [documentationDrafts, setDocumentationDrafts] = useState<Record<string, { photo: string; video: string }>>({});
@@ -68,7 +71,6 @@ export default function AdminPage() {
   const [analyticsData, setAnalyticsData] = useState<any>(null);
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const [analyticsError, setAnalyticsError] = useState('');
-  const [historyOpen, setHistoryOpen] = useState(false);
   const [historyInlineEventId, setHistoryInlineEventId] = useState<string | null>(null);
   const [historyItems, setHistoryItems] = useState<any[]>([]);
   const [historySearch, setHistorySearch] = useState('');
@@ -91,14 +93,14 @@ export default function AdminPage() {
       });
 
       if (!r.ok) {
-        setError('Gagal memuat daftar event.');
+        setError('Failed to load events.');
         return;
       }
 
       const data = await r.json();
       setEvents(data);
     } catch {
-      setError('Gagal menghubungi server.');
+      setError('Unable to reach the server.');
     }
   }
 
@@ -129,26 +131,26 @@ export default function AdminPage() {
   }
 
   async function checkPublicDocumentation(eventId: string) {
-    setDocumentationPublicCheck((current) => ({ ...current, [eventId]: 'Memeriksa data yang dibaca halaman publik...' }));
+    setDocumentationPublicCheck((current) => ({ ...current, [eventId]: 'Checking data displayed on the public page...' }));
     try {
       const [publicResponse, adminResponse] = await Promise.all([
         fetch(`/api/events?verify=${Date.now()}`, { cache: 'no-store' }),
         fetch(`/api/admin/events?verify=${Date.now()}`, { cache: 'no-store' }),
       ]);
       const [publicEvents, adminEvents] = await Promise.all([publicResponse.json(), adminResponse.json()]);
-      if (!publicResponse.ok || !Array.isArray(publicEvents)) throw new Error('Gagal membaca API publik.');
-      if (!adminResponse.ok || !Array.isArray(adminEvents)) throw new Error(adminEvents.error || 'Gagal membaca API Admin.');
+      if (!publicResponse.ok || !Array.isArray(publicEvents)) throw new Error('Failed to read the public API.');
+      if (!adminResponse.ok || !Array.isArray(adminEvents)) throw new Error(adminEvents.error || 'Failed to read the Admin API.');
       const publicEvent = publicEvents.find((item: any) => item.id === eventId);
       const adminEvent = adminEvents.find((item: any) => item.id === eventId);
-      if (!publicEvent || !adminEvent) throw new Error('ID event tidak ditemukan pada salah satu API.');
+      if (!publicEvent || !adminEvent) throw new Error('The event ID could not be found in one of the APIs.');
       const [photo, video] = [publicEvent.photo_documentation_url, publicEvent.video_documentation_url];
       const [adminPhoto, adminVideo] = [adminEvent.photo_documentation_url, adminEvent.video_documentation_url];
       setDocumentationPublicCheck((current) => ({
         ...current,
-        [eventId]: `ID cocok · Admin: Foto ${adminPhoto ? 'ADA' : 'KOSONG'}, Video ${adminVideo ? 'ADA' : 'KOSONG'} · Publik: Foto ${photo ? 'ADA' : 'KOSONG'}, Video ${video ? 'ADA' : 'KOSONG'} · Slug: ${publicEvent.slug}`,
+        [eventId]: `Event ID match  | Admin: Photo ${adminPhoto ? 'SET' : 'EMPTY'}, Video ${adminVideo ? 'SET' : 'EMPTY'}  | Public: Photo ${photo ? 'SET' : 'EMPTY'}, Video ${video ? 'SET' : 'EMPTY'}  | Slug: ${publicEvent.slug}`,
       }));
     } catch (err) {
-      setDocumentationPublicCheck((current) => ({ ...current, [eventId]: err instanceof Error ? err.message : 'Pemeriksaan gagal.' }));
+      setDocumentationPublicCheck((current) => ({ ...current, [eventId]: err instanceof Error ? err.message : 'Verification failed.' }));
     }
   }
 
@@ -156,8 +158,8 @@ export default function AdminPage() {
     const draft = documentationDrafts[eventId] || { photo: '', video: '' };
     const photo = draft.photo.trim();
     const video = draft.video.trim();
-    if (photo && !/^https?:\/\//i.test(photo)) { setDocumentationSaveMessage((current) => ({ ...current, [eventId]: 'Link foto harus diawali http:// atau https://.' })); return; }
-    if (video && !/^https?:\/\//i.test(video)) { setDocumentationSaveMessage((current) => ({ ...current, [eventId]: 'Link video harus diawali http:// atau https://.' })); return; }
+    if (photo && !/^https?:\/\//i.test(photo)) { setDocumentationSaveMessage((current) => ({ ...current, [eventId]: 'Photo URL must start with http:// or https://.' })); return; }
+    if (video && !/^https?:\/\//i.test(video)) { setDocumentationSaveMessage((current) => ({ ...current, [eventId]: 'Video URL must start with http:// or https://.' })); return; }
     setSavingDocumentationId(eventId);
     setDocumentationSaveMessage((current) => ({ ...current, [eventId]: '' }));
     setError('');
@@ -167,16 +169,16 @@ export default function AdminPage() {
         body: JSON.stringify({ photo_documentation_url: photo || null, video_documentation_url: video || null }),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'Gagal menyimpan link dokumentasi.');
+      if (!response.ok) throw new Error(result.error || 'Failed to save documentation links.');
       const saved = result.event;
       if ((saved?.photo_documentation_url || '') !== (photo || '') || (saved?.video_documentation_url || '') !== (video || '')) {
-        throw new Error('Server belum mengonfirmasi kedua link tersimpan. Coba simpan ulang.');
+        throw new Error('The server has not confirmed that both links were saved. Please try again.');
       }
       await loadEvents();
       setDocumentationDrafts((current) => ({ ...current, [eventId]: { photo, video } }));
-      setDocumentationSaveMessage((current) => ({ ...current, [eventId]: 'Link dokumentasi berhasil disimpan.' }));
+      setDocumentationSaveMessage((current) => ({ ...current, [eventId]: 'Documentation links saved successfully.' }));
     } catch (err) {
-      setDocumentationSaveMessage((current) => ({ ...current, [eventId]: err instanceof Error ? err.message : 'Gagal menyimpan link dokumentasi.' }));
+      setDocumentationSaveMessage((current) => ({ ...current, [eventId]: err instanceof Error ? err.message : 'Failed to save documentation links.' }));
     } finally { setSavingDocumentationId(null); }
   }
 
@@ -187,10 +189,10 @@ export default function AdminPage() {
       const params = new URLSearchParams({ event_id: eventId, period });
       const response = await fetch(`/api/admin/analytics?${params.toString()}`, { cache: 'no-store' });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || 'Gagal memuat analytics.');
+      if (!response.ok) throw new Error(data.error || 'Failed to load analytics.');
       setAnalyticsData(data);
     } catch (err) {
-      setAnalyticsError(err instanceof Error ? err.message : 'Gagal memuat analytics.');
+      setAnalyticsError(err instanceof Error ? err.message : 'Failed to load analytics.');
     } finally {
       setAnalyticsLoading(false);
     }
@@ -202,12 +204,12 @@ export default function AdminPage() {
       const params = new URLSearchParams({ page: String(page), search: historySearch, action: historyAction, event_id: eventId });
       const response = await fetch(`/api/admin/participant-history?${params.toString()}`, { cache: 'no-store' });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || 'Gagal memuat history peserta.');
+      if (!response.ok) throw new Error(data.error || 'Failed to load participant history.');
       setHistoryItems(data.items || []);
       setHistoryTotal(data.total || 0);
       setHistoryPage(page);
     } catch (err) {
-      setHistoryError(err instanceof Error ? err.message : 'Gagal memuat history.');
+      setHistoryError(err instanceof Error ? err.message : 'Failed to load history.');
     } finally {
       setHistoryLoading(false);
     }
@@ -215,7 +217,6 @@ export default function AdminPage() {
 
   function openEventHistory(eventId: string) {
     const next = historyInlineEventId === eventId ? null : eventId;
-    setHistoryOpen(false);
     setHistoryInlineEventId(next);
     setHistoryEvent(eventId);
     setHistoryAction('all');
@@ -226,7 +227,7 @@ export default function AdminPage() {
 
   // DELETE PARTICIPANT
   async function removePerson(eventId: string, personId: string) {
-    if (!confirm('Hapus peserta ini?')) return;
+    if (!confirm('Remove this participant?')) return;
 
     const r = await fetch(
       `/api/admin/events/${eventId}/participants/${personId}`,
@@ -236,12 +237,12 @@ export default function AdminPage() {
     if (r.ok) {
       await loadEvents();
     } else {
-      setError('Gagal menghapus peserta.');
+      setError('Failed to remove participant.');
     }
   }
 
   async function demotePerson(eventId: string, personId: string, name: string) {
-    if (!confirm(`Turunkan ${name} ke Waiting List? Status pembayaran akan tetap disimpan.`)) return;
+    if (!confirm(`Move ${name} to the waiting list? Payment status will be preserved.`)) return;
     setBusyDemoteId(personId);
     setError('');
     try {
@@ -251,10 +252,10 @@ export default function AdminPage() {
         body: JSON.stringify({ action: 'demote', participant_id: personId }),
       });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || 'Gagal memindahkan peserta ke Waiting List.');
+      if (!r.ok) throw new Error(d.error || 'Failed to move participant to the waiting list.');
       await loadEvents();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Gagal menghubungi server saat memindahkan peserta.');
+      setError(err instanceof Error ? err.message : 'Unable to reach the server while moving the participant.');
     } finally {
       setBusyDemoteId(null);
     }
@@ -262,24 +263,24 @@ export default function AdminPage() {
 
   // WAITING LIST: add, promote, or remove entries.
   async function addWaitingEntry(eventId: string) {
-    const name = prompt('Nama peserta waiting list:');
+    const name = prompt('Waiting list participant name:');
     if (!name?.trim()) return;
-    const roleAnswer = prompt('Posisi: ketik P untuk Pemain atau K untuk Kiper', 'P');
+    const roleAnswer = prompt('Position: enter P for Player or K for Goalkeeper', 'P');
     if (!roleAnswer) return;
     const role = roleAnswer.trim().toLowerCase().startsWith('k') ? 'goalkeeper' : 'player';
-    const whatsapp = prompt('Nomor WhatsApp (opsional):', '') || '';
+    const whatsapp = prompt('WhatsApp number (optional):', '') || '';
     const r = await fetch(`/api/admin/events/${eventId}/waiting-list`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: name.trim(), role, whatsapp }),
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) setError(d.error || 'Gagal menambahkan waiting list.');
+    if (!r.ok) setError(d.error || 'Failed to add waiting list entry.');
     else await loadEvents();
   }
 
   async function promoteWaitingEntry(eventId: string, waitingId: string, name: string) {
-    if (!confirm(`Promosikan ${name} ke daftar peserta aktif? Jika slot posisinya masih tersedia, peserta langsung masuk tanpa menurunkan siapa pun. Jika kuota penuh, peserta aktif terakhir yang belum bayar pada posisi sama akan dipindahkan ke Waiting List.`)) return;
+    if (!confirm(`Promote ${name} to the active participant list? If a position slot is available, they will be added without moving anyone. If capacity is full, the last unpaid active participant in the same position will be moved to the waiting list.`)) return;
     setBusyWaitingId(waitingId);
     setError('');
     try {
@@ -289,20 +290,20 @@ export default function AdminPage() {
         body: JSON.stringify({ action: 'promote', waiting_id: waitingId }),
       });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || 'Gagal mempromosikan peserta.');
+      if (!r.ok) throw new Error(d.error || 'Failed to promote participant.');
       await loadEvents();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Gagal menghubungi server saat mempromosikan peserta.');
+      setError(err instanceof Error ? err.message : 'Unable to reach the server while promoting the participant.');
     } finally {
       setBusyWaitingId(null);
     }
   }
 
   async function removeWaitingEntry(eventId: string, waitingId: string, name: string) {
-    if (!confirm(`Hapus ${name} dari waiting list?`)) return;
+    if (!confirm(`Remove ${name} from the waiting list?`)) return;
     const r = await fetch(`/api/admin/events/${eventId}/waiting-list?waiting_id=${waitingId}`, { method: 'DELETE' });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) setError(d.error || 'Gagal menghapus waiting list.');
+    if (!r.ok) setError(d.error || 'Failed to remove waiting list entry.');
     else await loadEvents();
   }
 
@@ -312,7 +313,7 @@ export default function AdminPage() {
     personId: string,
     oldName: string
   ) {
-    const next = prompt('Edit nama peserta:', oldName);
+    const next = prompt('Edit participant name:', oldName);
 
     if (!next || next.trim() === oldName) return;
 
@@ -328,7 +329,7 @@ export default function AdminPage() {
     if (r.ok) {
       await loadEvents();
     } else {
-      setError('Gagal mengubah nama peserta.');
+      setError('Failed to update participant name.');
     }
   }
 
@@ -356,7 +357,7 @@ export default function AdminPage() {
       const d = await r.json().catch(() => ({}));
 
       if (!r.ok) {
-        setError(d.error || 'Gagal mengubah status pembayaran.');
+        setError(d.error || 'Failed to update payment status.');
         return;
       }
 
@@ -383,7 +384,7 @@ export default function AdminPage() {
         )
       );
     } catch {
-      setError('Gagal menghubungi server.');
+      setError('Unable to reach the server.');
     } finally {
       setBusyParticipantId(null);
     }
@@ -419,16 +420,16 @@ export default function AdminPage() {
   async function uploadEventPhotos(files: FileList | null, current: string[], onChange: (urls: string[]) => void) {
     if (!files?.length) return;
     const selected = Array.from(files);
-    if (current.length + selected.length > 3) { setError('Maksimal 3 foto untuk satu event.'); return; }
+    if (current.length + selected.length > 3) { setError('Maximum 3 photos per event.'); return; }
     const body = new FormData();
     selected.forEach((file) => body.append('files', file));
     setUploadingImages(true); setError('');
     try {
       const response = await fetch('/api/admin/event-images', { method: 'POST', body });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'Gagal mengunggah foto.');
+      if (!response.ok) throw new Error(result.error || 'Failed to upload photo.');
       onChange([...current, ...(result.urls || [])].slice(0, 3));
-    } catch (err) { setError(err instanceof Error ? err.message : 'Gagal mengunggah foto.'); }
+    } catch (err) { setError(err instanceof Error ? err.message : 'Failed to upload photo.'); }
     finally { setUploadingImages(false); }
   }
 
@@ -446,7 +447,7 @@ export default function AdminPage() {
       goalkeeperCapacity < 0 ||
       playerCapacity + goalkeeperCapacity < 1
     ) {
-      setError('Kuota pemain dan kiper tidak valid.');
+      setError('Player and goalkeeper capacity values are invalid.');
       return;
     }
 
@@ -480,7 +481,7 @@ export default function AdminPage() {
       const data = await r.json().catch(() => ({}));
 
       if (!r.ok) {
-        setError(data.error || 'Gagal menyimpan perubahan event.');
+        setError(data.error || 'Failed to save event changes.');
         return;
       }
 
@@ -488,7 +489,7 @@ export default function AdminPage() {
       setEditForm(null);
       await loadEvents();
     } catch {
-      setError('Gagal menghubungi server saat menyimpan event.');
+      setError('Unable to reach the server while saving the event.');
     } finally {
       setSavingEdit(false);
     }
@@ -497,14 +498,14 @@ export default function AdminPage() {
   // EDIT EVENT QUOTA
   async function editQuota(ev: any) {
     const player = prompt(
-      'Kuota pemain:',
+      'Player capacity:',
       String(ev.player_capacity ?? ev.capacity)
     );
 
     if (player === null) return;
 
     const keeper = prompt(
-      'Kuota kiper:',
+      'Goalkeeper capacity:',
       String(ev.goalkeeper_capacity ?? 0)
     );
 
@@ -524,13 +525,13 @@ export default function AdminPage() {
     if (r.ok) {
       await loadEvents();
     } else {
-      setError(d.error || 'Gagal mengubah kuota.');
+      setError(d.error || 'Failed to update capacity.');
     }
   }
 
   // CLOSE EVENT
   async function closeEvent(eventId: string) {
-    if (!confirm('Tutup pendaftaran event ini?')) return;
+    if (!confirm('Close registration for this event?')) return;
 
     const r = await fetch(`/api/admin/events/${eventId}`, {
       method: 'PATCH',
@@ -541,12 +542,12 @@ export default function AdminPage() {
     if (r.ok) {
       await loadEvents();
     } else {
-      setError('Gagal menutup event.');
+      setError('Failed to close event.');
     }
   }
 
   async function deleteEvent(eventId: string, title: string) {
-    if (!confirm(`Hapus event "${title}" beserta seluruh data pesertanya? Tindakan ini tidak bisa dibatalkan.`)) return;
+    if (!confirm(`Delete event "${title}" and all of its participant data? This action cannot be undone.`)) return;
 
     const r = await fetch(`/api/admin/events/${eventId}`, { method: 'DELETE' });
     const d = await r.json().catch(() => ({}));
@@ -555,7 +556,7 @@ export default function AdminPage() {
       setExpandedParticipants((current) => current.filter((id) => id !== eventId));
       setExpandedGenerator((current) => current.filter((id) => id !== eventId));
     } else {
-      setError(d.error || 'Gagal menghapus event.');
+      setError(d.error || 'Failed to delete event.');
     }
   }
 
@@ -575,11 +576,11 @@ export default function AdminPage() {
     });
 
     const d = await r.json().catch(() => ({
-      error: 'Server gagal mengirim respons JSON. Cek terminal VS Code.',
+      error: 'The server returned an invalid JSON response. Check the VS Code terminal.',
     }));
 
     if (!r.ok) {
-      setError(d.error || 'Login gagal.');
+      setError(d.error || 'Login failed.');
       return;
     }
 
@@ -618,7 +619,7 @@ export default function AdminPage() {
       const d = await r.json();
 
       if (!r.ok) {
-        setError(d.error || 'Gagal membuat event.');
+        setError(d.error || 'Failed to create event.');
         return;
       }
 
@@ -626,7 +627,7 @@ export default function AdminPage() {
       setShowCreateForm(false);
       await loadEvents();
     } catch {
-      setError('Gagal menghubungi server.');
+      setError('Unable to reach the server.');
     } finally {
       setBusy(false);
     }
@@ -647,7 +648,7 @@ export default function AdminPage() {
   return (
     <main className="admin-shell">
       <header className="admin-head">
-        <button type="button" className="admin-menu-trigger" aria-label="Buka menu admin" aria-expanded={adminMenuOpen} onClick={() => setAdminMenuOpen((value) => !value)}>
+        <button type="button" className="admin-menu-trigger" aria-label="Open admin menu" aria-expanded={adminMenuOpen} onClick={() => setAdminMenuOpen((value) => !value)}>
           <span></span><span></span><span></span>
         </button>
         <a href="/" className="brand-mark"><strong>Fun Game</strong><span>Mini Soccer</span></a>
@@ -655,15 +656,15 @@ export default function AdminPage() {
       </header>
       {logged && adminMenuOpen && (
         <div className="admin-menu-backdrop" onClick={() => setAdminMenuOpen(false)}>
-          <nav className="admin-side-menu" aria-label="Menu admin" onClick={(event) => event.stopPropagation()}>
+          <nav className="admin-side-menu" aria-label="Admin menu" onClick={(event) => event.stopPropagation()}>
             <div className="admin-side-brand"><strong>Fun Game</strong><span>Mini Soccer</span></div>
-            <button type="button" className="admin-side-create" onClick={() => { setShowCreateForm(true); setCreated(''); setShowArchivedEvents(false); setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(false); setAdminMenuOpen(false); }}>＋ <span>Buat Event</span></button>
-            <div className="admin-side-caption">MENU ADMIN</div>
-            <button type="button" className={!showArchivedEvents && !analyticsOpen && !financialOverviewOpen && !historyOpen ? "active" : ""} onClick={() => { setShowArchivedEvents(false); setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(false); setAdminMenuOpen(false); }}> <span className="admin-nav-icon">▣</span> Event Aktif</button>
-            <button type="button" className={showArchivedEvents ? "active" : ""} onClick={() => { setShowArchivedEvents(true); setShowCreateForm(false); setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(false); setAdminMenuOpen(false); }}><span className="admin-nav-icon">◷</span> History Event</button>
-            <button type="button" onClick={() => { setShowArchivedEvents(false); setAnalyticsOpen(false); setFinancialOverviewOpen(true); setHistoryOpen(false); setAdminMenuOpen(false); }}><span className="admin-nav-icon">▥</span> Financial Overview</button>
-            <button type="button" onClick={() => { setShowArchivedEvents(false); setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(true); setHistoryEvent('all'); loadParticipantHistory(1, 'all'); setAdminMenuOpen(false); }}><span className="admin-nav-icon">♧</span> History Peserta</button>
-            <button type="button" onClick={() => { setShowArchivedEvents(false); setAnalyticsOpen(true); setFinancialOverviewOpen(false); setHistoryOpen(false); loadAnalytics(); setAdminMenuOpen(false); }}><span className="admin-nav-icon">⌁</span> Analytics</button>
+            <button type="button" className="admin-side-create" onClick={() => { setActiveSection('create'); setShowCreateForm(true); setCreated(''); setAdminMenuOpen(false); }}>+ <span>Create Event</span></button>
+            <div className="admin-side-caption">ADMIN MENU</div>
+            <button type="button" className={activeSection === 'events' ? "active" : ""} onClick={() => { setActiveSection('events'); setShowCreateForm(false); setAdminMenuOpen(false); }}> <span className="admin-nav-icon"><AdminActionIcon name="calendar" /></span> Active Events</button>
+            <button type="button" className={activeSection === 'history' ? "active" : ""} onClick={() => { setActiveSection('history'); setShowCreateForm(false); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="history" /></span> Event History</button>
+            <button type="button" className={activeSection === 'financial' ? "active" : ""} onClick={() => { setActiveSection('financial'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="wallet" /></span> Financial Overview</button>
+            <button type="button" className={activeSection === 'participants' ? "active" : ""} onClick={() => { setActiveSection('participants'); setHistoryEvent('all'); loadParticipantHistory(1, 'all'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="players" /></span> Participant History</button>
+            <button type="button" className={activeSection === 'analytics' ? "active" : ""} onClick={() => { setActiveSection('analytics'); loadAnalytics(); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="analytics" /></span> Website Analytics</button>
             <div className="admin-side-spacer"></div>
             <div className="admin-side-footnote">ADMIN CONTROL</div>
           </nav>
@@ -671,7 +672,7 @@ export default function AdminPage() {
       )}
 
       {checkingSession ? (
-        <section className="admin-login"><p>Memeriksa sesi admin...</p></section>
+        <section className="admin-login"><p>Checking admin session...</p></section>
       ) : !logged ? (
         <section className="admin-login">
           <span className="eyebrow">RESTRICTED ACCESS</span>
@@ -682,7 +683,7 @@ export default function AdminPage() {
           </h1>
 
           <p>
-            Masukkan PIN 6 digit untuk mengelola pertandingan.
+            Enter your 6-digit PIN to manage events.
           </p>
 
           <form onSubmit={login}>
@@ -698,12 +699,12 @@ export default function AdminPage() {
               onChange={(e) =>
                 setPin(e.target.value.replace(/\D/g, '').slice(0, 6))
               }
-              placeholder="••••••"
+              placeholder="******"
               required
             />
 
             <button className="button dark">
-              MASUK →
+              SIGN IN
             </button>
           </form>
 
@@ -713,56 +714,56 @@ export default function AdminPage() {
         <section className="admin-form-wrap">
           <div className="admin-dashboard-toolbar">
             <div className="admin-dashboard-heading">
-              <span className="eyebrow">EVENT MANAGEMENT</span>
-              <h1>{showArchivedEvents ? 'History Event' : 'Event Aktif'}</h1>
-              <p className="muted">{showArchivedEvents ? 'Arsip event yang sudah selesai.' : 'Kelola event yang sedang berlangsung dan akan datang.'}</p>
+              <span className="eyebrow">{activeSection === 'history' ? 'EVENT ARCHIVE' : activeSection === 'create' ? 'NEW MATCHDAY' : activeSection === 'financial' ? 'FINANCE & REPORTING' : activeSection === 'participants' ? 'PARTICIPANT RECORDS' : activeSection === 'analytics' ? 'TRAFFIC & PERFORMANCE' : 'EVENT MANAGEMENT'}</span>
+              <h1>{activeSection === 'history' ? 'Event History' : activeSection === 'create' ? 'Create Event' : activeSection === 'financial' ? 'Financial Overview' : activeSection === 'participants' ? 'Participant History' : activeSection === 'analytics' ? 'Website Analytics' : 'Active Events'}</h1>
+              <p className="muted">{activeSection === 'history' ? 'Browse completed events and revisit their records.' : activeSection === 'create' ? 'Set up a new event and prepare your matchday.' : activeSection === 'financial' ? 'Track income, expenses, and balances across all events.' : activeSection === 'participants' ? 'Review participant activity across every event.' : activeSection === 'analytics' ? 'Monitor website visits and event engagement.' : 'Manage your upcoming events, participants, and matchday operations.'}</p>
             </div>
           </div>
-          {analyticsOpen && (
-            <section className="analytics-panel">
-              <div className="analytics-panel-head"><div><span className="eyebrow">TRAFFIC OVERVIEW</span><h2>Website Analytics</h2><p>Data kunjungan mulai dihitung setelah fitur ini aktif.</p></div><button type="button" className="section-close-button" onClick={() => setAnalyticsOpen(false)}>Tutup ×</button></div>
+          {activeSection === 'analytics' && (
+            <section className="admin-content-panel analytics-panel">
+              <div className="analytics-panel-head"><div><span className="eyebrow">TRAFFIC OVERVIEW</span><h2>Website Analytics</h2><p>Website traffic and event engagement.</p></div></div>
               <div className="analytics-filters">
-                <label>EVENT<select value={analyticsEventId} onChange={(e) => { setAnalyticsEventId(e.target.value); loadAnalytics(e.target.value, analyticsPeriod); }}><option value="all">Semua Event & Halaman</option>{events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title}</option>)}</select></label>
-                <label>PERIODE<select value={analyticsPeriod} onChange={(e) => { setAnalyticsPeriod(e.target.value); loadAnalytics(analyticsEventId, e.target.value); }}><option value="7d">7 Hari Terakhir</option><option value="30d">30 Hari Terakhir</option><option value="all">Semua Waktu</option></select></label>
+                <label>EVENT<select value={analyticsEventId} onChange={(e) => { setAnalyticsEventId(e.target.value); loadAnalytics(e.target.value, analyticsPeriod); }}><option value="all">All Events & Pages</option>{events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title}</option>)}</select></label>
+                <label>PERIOD<select value={analyticsPeriod} onChange={(e) => { setAnalyticsPeriod(e.target.value); loadAnalytics(analyticsEventId, e.target.value); }}><option value="7d">Last 7 Days</option><option value="30d">Last 30 Days</option><option value="all">All Time</option></select></label>
               </div>
-              {analyticsError ? <p className="notice">{analyticsError}</p> : analyticsLoading && !analyticsData ? <p className="muted">Memuat data analytics...</p> : analyticsData && <>
-                <div className="analytics-kpis"><div><small>PAGE VIEWS</small><strong>{analyticsData.total_views.toLocaleString('id-ID')}</strong></div><div><small>UNIQUE VISITORS</small><strong>{analyticsData.unique_visitors.toLocaleString('id-ID')}</strong></div></div>
-                <div className="analytics-breakdown"><h3>TRAFFIC HALAMAN</h3><div><span>Landing page /event</span><b>{analyticsData.by_page.directory || 0}</b></div><div><span>Tab Ongoing Event</span><b>{analyticsData.by_page.ongoing_tab || 0}</b></div><div><span>Tab History Event</span><b>{analyticsData.by_page.history_tab || 0}</b></div><div><span>Detail halaman event</span><b>{analyticsData.by_page.event_detail || 0}</b></div></div>
-                <div className="analytics-breakdown"><h3>PERFORMA PER EVENT</h3>{(analyticsData.events || []).filter((ev: any) => analyticsEventId === 'all' || ev.id === analyticsEventId).map((ev: any) => { const stat = analyticsData.by_event?.[ev.id] || { views: 0, unique_visitors: 0 }; return <div key={ev.id}><span>{ev.title}</span><b>{stat.views} views · {stat.unique_visitors} visitors</b></div>; })}</div>
-                {analyticsData.truncated && <p className="muted">Data dibatasi 10.000 kunjungan terbaru untuk satu permintaan.</p>}
-                {analyticsData.total_views === 0 && <p className="muted">Belum ada data kunjungan pada periode ini. Traffic mulai tercatat setelah migration dijalankan dan versi terbaru ter-deploy.</p>}
+              {analyticsError ? <p className="notice">{analyticsError}</p> : analyticsLoading && !analyticsData ? <p className="muted">Loading analytics data...</p> : analyticsData && <>
+                <div className="analytics-kpis"><div><small>PAGE VIEWS</small><strong>{analyticsData.total_views.toLocaleString('en-US')}</strong></div><div><small>UNIQUE VISITORS</small><strong>{analyticsData.unique_visitors.toLocaleString('en-US')}</strong></div></div>
+                <div className="analytics-breakdown"><h3>PAGE TRAFFIC</h3><div><span>Landing page /event</span><b>{analyticsData.by_page.directory || 0}</b></div><div><span>Active Events tab</span><b>{analyticsData.by_page.ongoing_tab || 0}</b></div><div><span>Event History tab</span><b>{analyticsData.by_page.history_tab || 0}</b></div><div><span>Event detail page</span><b>{analyticsData.by_page.event_detail || 0}</b></div></div>
+                <div className="analytics-breakdown"><h3>EVENT PERFORMANCE</h3>{(analyticsData.events || []).filter((ev: any) => analyticsEventId === 'all' || ev.id === analyticsEventId).map((ev: any) => { const stat = analyticsData.by_event?.[ev.id] || { views: 0, unique_visitors: 0 }; return <div key={ev.id}><span>{ev.title}</span><b>{stat.views} views | {stat.unique_visitors} visitors</b></div>; })}</div>
+                {analyticsData.truncated && <p className="muted">Data is limited to the 10,000 most recent visits per request.</p>}
+                {analyticsData.total_views === 0 && <p className="muted">No visits recorded for this period. Traffic tracking starts after the migration is applied and the latest version is deployed.</p>}
               </>}
             </section>
           )}
-          {financialOverviewOpen && <FinancialPanel onClose={() => setFinancialOverviewOpen(false)} />}
+          {activeSection === 'financial' && <FinancialPanel />}
 
           
-          {historyOpen && (
-            <section className="analytics-panel participant-history-panel">
-              <div className="analytics-panel-head"><div><span className="eyebrow">PARTICIPANT ARCHIVE</span><h2>History Peserta</h2><p>{historyTotal.toLocaleString('id-ID')} aktivitas tercatat</p></div><button type="button" className="section-close-button" onClick={() => setHistoryOpen(false)}>Tutup ×</button></div>
+          {activeSection === 'participants' && (
+            <section className="admin-content-panel participant-history-panel">
+              <div className="analytics-panel-head"><div><span className="eyebrow">PARTICIPANT ARCHIVE</span><h2>Participant History</h2><p>{historyTotal.toLocaleString('en-US')} recorded activities</p></div></div>
               <div className="analytics-filters history-filters">
-                <label>CARI NAMA<input value={historySearch} onChange={(e) => setHistorySearch(e.target.value)} placeholder="Ketik nama peserta..." /></label>
-                <label>EVENT<select value={historyEvent} onChange={(e) => setHistoryEvent(e.target.value)}><option value="all">Semua Event</option>{events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title}</option>)}</select></label>
-                <label>AKTIVITAS<select value={historyAction} onChange={(e) => setHistoryAction(e.target.value)}><option value="all">Semua Aktivitas</option><option value="added">Ditambahkan</option><option value="deleted">Dihapus</option><option value="updated">Diubah</option><option value="moved">Dipindahkan</option></select></label>
-                <button type="button" className="admin-action-button" onClick={() => loadParticipantHistory(1)} disabled={historyLoading}>Terapkan Filter</button>
+                <label>SEARCH NAME<input value={historySearch} onChange={(e) => setHistorySearch(e.target.value)} placeholder="Enter a participant name..." /></label>
+                <label>EVENT<select value={historyEvent} onChange={(e) => setHistoryEvent(e.target.value)}><option value="all">All Events</option>{events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title}</option>)}</select></label>
+                <label>ACTIVITY<select value={historyAction} onChange={(e) => setHistoryAction(e.target.value)}><option value="all">All Activities</option><option value="added">Added</option><option value="deleted">Deleted</option><option value="updated">Updated</option><option value="moved">Moved</option></select></label>
+                <button type="button" className="admin-action-button" onClick={() => loadParticipantHistory(1)} disabled={historyLoading}>Apply Filters</button>
               </div>
               {historyError && <p className="notice">{historyError}</p>}
-              {historyLoading ? <p className="muted">Memuat history...</p> : historyItems.length ? <div className="participant-history-list">{historyItems.map((item) => <article className="participant-history-item" key={item.id}>
-                <div className="participant-history-main"><b>{item.participant_name}</b><small>{item.event_title} · {item.role === 'goalkeeper' ? 'Kiper' : 'Pemain'} · {item.source_list === 'event_waiting_list' ? 'Waiting List' : 'Peserta'}{item.target_list ? ` → ${item.target_list === 'event_waiting_list' ? 'Waiting List' : 'Peserta'}` : ''}</small></div>
-                <div className="participant-history-meta"><span className={`history-action history-${item.action}`}>{item.action === 'added' ? 'DITAMBAHKAN' : item.action === 'deleted' ? 'DIHAPUS' : item.action === 'moved' ? 'DIPINDAHKAN' : 'DIUBAH'}</span><time>{new Date(item.occurred_at).toLocaleString('id-ID')}</time></div>
-              </article>)}</div> : <p className="muted">Belum ada aktivitas. Pastikan migration history sudah dijalankan di Supabase.</p>}
-              <div className="history-pagination"><button type="button" disabled={historyPage <= 1 || historyLoading} onClick={() => loadParticipantHistory(historyPage - 1)}>← Sebelumnya</button><span>Halaman {historyPage} · {historyTotal} aktivitas</span><button type="button" disabled={historyPage * 50 >= historyTotal || historyLoading} onClick={() => loadParticipantHistory(historyPage + 1)}>Berikutnya →</button></div>
+              {historyLoading ? <p className="muted">Loading history...</p> : historyItems.length ? <div className="participant-history-list">{historyItems.map((item) => <article className="participant-history-item" key={item.id}>
+                <div className="participant-history-main"><b>{item.participant_name}</b><small>{item.event_title} | {item.role === 'goalkeeper' ? 'Goalkeeper' : 'Player'} | {item.source_list === 'event_waiting_list' ? 'Waiting List' : 'Participants'}{item.target_list ? ` -> ${item.target_list === 'event_waiting_list' ? 'Waiting List' : 'Participants'}` : ''}</small></div>
+                <div className="participant-history-meta"><span className={`history-action history-${item.action}`}>{item.action === 'added' ? 'ADDED' : item.action === 'deleted' ? 'DELETED' : item.action === 'moved' ? 'MOVED' : 'UPDATED'}</span><time>{new Date(item.occurred_at).toLocaleString('en-US')}</time></div>
+              </article>)}</div> : <p className="muted">No activity recorded yet. Make sure the participant history migration has been applied in Supabase.</p>}
+              <div className="history-pagination"><button type="button" disabled={historyPage <= 1 || historyLoading} onClick={() => loadParticipantHistory(historyPage - 1)}>Previous</button><span>Page {historyPage} | {historyTotal} activities</span><button type="button" disabled={historyPage * 50 >= historyTotal || historyLoading} onClick={() => loadParticipantHistory(historyPage + 1)}>Next</button></div>
             </section>
           )}
 
-          {showCreateForm && (
+          {activeSection === 'create' && showCreateForm && (
           <form className="admin-form" onSubmit={create}>
             <div className="form-section-title">
-              01 / INFORMASI EVENT
+              EVENT DETAILS
             </div>
 
             <label>
-              Nama event
+              Event name
               <input
                 required
                 value={form.title}
@@ -771,7 +772,7 @@ export default function AdminPage() {
             </label>
 
             <label>
-              Slug / kode link
+              Slug / URL code
               <input
                 required
                 value={form.slug}
@@ -782,11 +783,11 @@ export default function AdminPage() {
                   )
                 }
               />
-              <small>Contoh: fun-game-001</small>
+              <small>Example: fun-game-001</small>
             </label>
 
             <label>
-              Tanggal
+              Date
               <input
                 type="date"
                 required
@@ -797,7 +798,7 @@ export default function AdminPage() {
 
             <div className="two-fields">
               <label>
-                Kuota pemain
+                Player capacity
                 <input
                   type="number"
                   min="0"
@@ -808,7 +809,7 @@ export default function AdminPage() {
               </label>
 
               <label>
-                Kuota kiper
+                Goalkeeper capacity
                 <input
                   type="number"
                   min="0"
@@ -820,12 +821,12 @@ export default function AdminPage() {
             </div>
 
             <p className="muted">
-              Total kapasitas otomatis: <b>{totalCapacity} peserta</b>
+              Total capacity: <b>{totalCapacity} participants</b>
             </p>
 
             <div className="two-fields">
               <label>
-                Jam mulai
+                Start time
                 <input
                   type="time"
                   required
@@ -835,7 +836,7 @@ export default function AdminPage() {
               </label>
 
               <label>
-                Jam selesai
+                End time
                 <input
                   type="time"
                   value={form.end_time}
@@ -845,41 +846,41 @@ export default function AdminPage() {
             </div>
 
             <label>
-              HTM
+              Entry fee
               <input
                 value={form.fee}
                 onChange={(e) => update('fee', e.target.value)}
-                placeholder="Rp60.000 / pemain"
+                placeholder="IDR 60,000 / player"
               />
             </label>
 
             <div className="form-section-title">
-              02 / LOKASI
+              LOCATION
             </div>
 
             <label>
-              Nama venue
+              Venue name
               <input
                 required
                 value={form.venue_name}
                 onChange={(e) => update('venue_name', e.target.value)}
-                placeholder="Nama lapangan"
+                placeholder="Field name"
               />
             </label>
 
             <label>
-              Alamat lengkap
+              Full address
               <textarea
                 required
                 value={form.venue_address}
                 onChange={(e) => update('venue_address', e.target.value)}
-                placeholder="Alamat venue"
+                placeholder="Venue address"
                 rows={3}
               />
             </label>
 
             <label>
-              Link Google Maps
+              Google Maps link
               <input
                 type="url"
                 value={form.maps_url}
@@ -889,37 +890,37 @@ export default function AdminPage() {
             </label>
 
             <div className="form-section-title">
-              03 / FASILITAS & CATATAN
+              FACILITIES & NOTES
             </div>
 
             <label>
-              Fasilitas
+              Facilities
               <input
                 value={form.facilities}
                 onChange={(e) => update('facilities', e.target.value)}
-                placeholder="Air mineral, Fotografer, Toilet"
+                placeholder="Drinking water, Photographer, Restroom"
               />
-              <small>Pisahkan setiap fasilitas dengan koma.</small>
+              <small>Separate each facility with commas.</small>
             </label>
 
             <label>
-              Deskripsi tambahan
+              Additional description
               <textarea
                 rows={3}
                 value={form.description}
                 onChange={(e) => update('description', e.target.value)}
-                placeholder="Info tambahan untuk peserta (opsional)"
+                placeholder="Additional information for participants (optional)"
               />
             </label>
 
-            <div className="form-section-title">04 / FOTO LAPANGAN</div>
-            <label>Foto lapangan (maksimal 3, JPG/PNG/WebP)
+            <div className="form-section-title">FIELD PHOTOS</div>
+            <label>Field photos (up to 3, JPG/PNG/WebP)
               <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploadingImages || createEventImages.length >= 3} onChange={(e) => { uploadEventPhotos(e.target.files, createEventImages, setCreateEventImages); e.currentTarget.value = ''; }} />
-              <small>{uploadingImages ? 'Mengunggah foto...' : `${createEventImages.length}/3 foto terpilih · Maksimal 8 MB per foto.`}</small>
+              <small>{uploadingImages ? 'Uploading photos...' : `${createEventImages.length}/3 photos selected  |  Maximum 8 MB per photo.`}</small>
             </label>
-            {!!createEventImages.length && <div className="admin-gallery-preview">{createEventImages.map((url, i) => <div key={url}><img src={url} alt={`Foto lapangan ${i + 1}`} /><button type="button" onClick={() => setCreateEventImages(createEventImages.filter((_, index) => index !== i))}>Hapus</button>{i === 0 && <small>Foto utama</small>}</div>)}</div>}
+            {!!createEventImages.length && <div className="admin-gallery-preview">{createEventImages.map((url, i) => <div key={url}><img src={url} alt={`Field photos ${i + 1}`} /><button type="button" onClick={() => setCreateEventImages(createEventImages.filter((_, index) => index !== i))}>Remove</button>{i === 0 && <small>Cover photo</small>}</div>)}</div>}
             <button className="button dark" disabled={busy || uploadingImages}>
-              {busy ? 'MENYIMPAN...' : 'BUAT EVENT →'}
+              {busy ? 'SAVING...' : 'CREATE EVENT '}
             </button>
           </form>
           )}
@@ -928,23 +929,21 @@ export default function AdminPage() {
 
           {created && (
             <div className="created">
-              <b>Event berhasil dibuat!</b>
+              <b>Event created successfully!</b>
               <a href={created}>{created}</a>
               <button
                 type="button"
                 className="copy"
                 onClick={() => navigator.clipboard.writeText(created)}
               >
-                Salin link
+                Copy link
               </button>
             </div>
           )}
 
-          <div
-            className="form-section-title"
-            style={{ marginTop: 42 }}
-          >
-            {showArchivedEvents ? '05 / ARSIP EVENT SELESAI' : '04 / EVENT AKTIF & DAFTAR PESERTA'}
+          {(activeSection === 'events' || activeSection === 'history') && <>
+          <div className="admin-list-heading">
+            {showArchivedEvents ? 'Completed Events' : 'Upcoming & Ongoing Events'}
           </div>
 
           <button
@@ -952,10 +951,10 @@ export default function AdminPage() {
             className="copy admin-refresh"
             onClick={loadEvents}
           >
-            Refresh daftar event
+            Refresh event list
           </button>
           {visibleEvents.length === 0 ? (
-            <div className="admin-empty-events">{showArchivedEvents ? 'Belum ada event yang selesai.' : 'Belum ada event aktif atau event mendatang.'}</div>
+            <div className="admin-empty-events">{showArchivedEvents ? 'No completed events yet.' : 'No upcoming or active events yet.'}</div>
           ) : visibleEvents.map((ev) => {
             const isOngoing = String(ev.event_date || '') >= todayDate;
             const isArchivedExpanded = expandedArchivedEvents.includes(ev.id);
@@ -966,10 +965,10 @@ export default function AdminPage() {
                 <div>
                   <b>{ev.title}</b>
                   <small>
-                    {ev.event_date} · {ev.venue_name} ·{' '}
-                    {ev.participants?.length || 0}/{ev.capacity} peserta ·
-                    Pemain {ev.player_capacity ?? ev.capacity} ·
-                    Kiper {ev.goalkeeper_capacity ?? 0}
+                    {ev.event_date}  |  {ev.venue_name}  | {' '}
+                    {ev.participants?.length || 0}/{ev.capacity} participants |
+                    Players {ev.player_capacity ?? ev.capacity} |
+                    Goalkeepers {ev.goalkeeper_capacity ?? 0}
                   </small>
                 </div>
 
@@ -979,37 +978,37 @@ export default function AdminPage() {
               </div>
 
               <button type="button" className="event-financial-toggle" onClick={() => toggleExpanded(expandedFinancial, setExpandedFinancial, ev.id)}>
-                <span>Financial Event</span><b>{expandedFinancial.includes(ev.id) ? "Tutup" : "Kelola transaksi"}</b>
+                <span>Event Finance</span><b>{expandedFinancial.includes(ev.id) ? "Close" : "Manage transactions"}</b>
               </button>
               {expandedFinancial.includes(ev.id) && <FinancialPanel eventId={ev.id} eventTitle={ev.title} />}
 
               <button type="button" className="event-financial-toggle event-documentation-admin-toggle" onClick={() => toggleDocumentationEditor(ev)}>
-                <span>Dokumentasi Event</span><b>{expandedDocumentation.includes(ev.id) ? 'Tutup' : 'Atur link foto & video'}</b>
+                <span>Event Media</span><b>{expandedDocumentation.includes(ev.id) ? 'Close' : 'Set photo & video links'}</b>
               </button>
               {expandedDocumentation.includes(ev.id) && (
                 <div className="event-documentation-admin">
-                  <label>Link Dokumentasi Foto<input type="url" value={documentationDrafts[ev.id]?.photo ?? ''} onChange={(e) => setDocumentationDrafts((current) => ({ ...current, [ev.id]: { ...(current[ev.id] || { photo: '', video: '' }), photo: e.target.value } }))} placeholder="https://drive.google.com/..." /></label>
-                  <label>Link Dokumentasi Video<input type="url" value={documentationDrafts[ev.id]?.video ?? ''} onChange={(e) => setDocumentationDrafts((current) => ({ ...current, [ev.id]: { ...(current[ev.id] || { photo: '', video: '' }), video: e.target.value } }))} placeholder="https://drive.google.com/..." /></label>
-                  <div className="event-admin-actions"><button type="button" className="admin-action-button" onClick={() => saveEventDocumentation(ev.id)} disabled={savingDocumentationId === ev.id}>{savingDocumentationId === ev.id ? 'MENYIMPAN...' : 'SIMPAN LINK DOKUMENTASI'}</button></div>
+                  <label>Photo documentation URL<input type="url" value={documentationDrafts[ev.id]?.photo ?? ''} onChange={(e) => setDocumentationDrafts((current) => ({ ...current, [ev.id]: { ...(current[ev.id] || { photo: '', video: '' }), photo: e.target.value } }))} placeholder="https://drive.google.com/..." /></label>
+                  <label>Video documentation URL<input type="url" value={documentationDrafts[ev.id]?.video ?? ''} onChange={(e) => setDocumentationDrafts((current) => ({ ...current, [ev.id]: { ...(current[ev.id] || { photo: '', video: '' }), video: e.target.value } }))} placeholder="https://drive.google.com/..." /></label>
+                  <div className="event-admin-actions"><button type="button" className="admin-action-button" onClick={() => saveEventDocumentation(ev.id)} disabled={savingDocumentationId === ev.id}>{savingDocumentationId === ev.id ? 'SAVING...' : 'SAVE DOCUMENTATION LINKS'}</button></div>
                   {documentationSaveMessage[ev.id] && <p className="documentation-save-message" role="status">{documentationSaveMessage[ev.id]}</p>}
-                  <div className="event-admin-actions"><button type="button" className="admin-action-button" onClick={() => checkPublicDocumentation(ev.id)}>CEK LINK DI HALAMAN PUBLIK</button></div>
+                  <div className="event-admin-actions"><button type="button" className="admin-action-button" onClick={() => checkPublicDocumentation(ev.id)}>CHECK PUBLIC PAGE LINKS</button></div>
                   {documentationPublicCheck[ev.id] && <p className="documentation-save-message" role="status">{documentationPublicCheck[ev.id]}</p>}
-                  <small>Pemeriksaan ini mencocokkan ID event yang sama antara Admin dan halaman publik.</small>
+                  <small>This check matches the event ID between the Admin and public pages.</small>
                 </div>
               )}
 
               {!showEventControls ? (
                 <button type="button" className="archived-event-expand" onClick={() => toggleExpanded(expandedArchivedEvents, setExpandedArchivedEvents, ev.id)}>
-                  <span>Event selesai · Preview arsip</span><b>Lihat detail event <span aria-hidden="true">↓</span></b>
+                  <span>Completed event | Archive preview</span><b>View event details <span aria-hidden="true">↓</span></b>
                 </button>
               ) : (
                 <>
               {isOngoing && editingEventId === ev.id && editForm && (
                 <form className="admin-form" onSubmit={saveEditEvent} style={{ marginTop: 20 }}>
-                  <div className="form-section-title">EDIT INFORMASI EVENT</div>
+                  <div className="form-section-title">EDIT EVENT DETAILS</div>
 
                   <label>
-                    Nama event
+                    Event name
                     <input
                       required
                       value={editForm.title}
@@ -1018,7 +1017,7 @@ export default function AdminPage() {
                   </label>
 
                   <label>
-                    Tanggal
+                    Date
                     <input
                       type="date"
                       required
@@ -1029,7 +1028,7 @@ export default function AdminPage() {
 
                   <div className="two-fields">
                     <label>
-                      Jam mulai
+                      Start time
                       <input
                         type="time"
                         required
@@ -1038,7 +1037,7 @@ export default function AdminPage() {
                       />
                     </label>
                     <label>
-                      Jam selesai
+                      End time
                       <input
                         type="time"
                         value={editForm.end_time}
@@ -1049,7 +1048,7 @@ export default function AdminPage() {
 
                   <div className="two-fields">
                     <label>
-                      Kuota pemain
+                      Player capacity
                       <input
                         type="number"
                         min="0"
@@ -1059,7 +1058,7 @@ export default function AdminPage() {
                       />
                     </label>
                     <label>
-                      Kuota kiper
+                      Goalkeeper capacity
                       <input
                         type="number"
                         min="0"
@@ -1071,7 +1070,7 @@ export default function AdminPage() {
                   </div>
 
                   <label>
-                    HTM
+                    Entry fee
                     <input
                       value={editForm.fee}
                       onChange={(e) => updateEditForm('fee', e.target.value)}
@@ -1081,7 +1080,7 @@ export default function AdminPage() {
                   <div className="form-section-title">LOKASI</div>
 
                   <label>
-                    Nama venue
+                    Venue name
                     <input
                       required
                       value={editForm.venue_name}
@@ -1090,7 +1089,7 @@ export default function AdminPage() {
                   </label>
 
                   <label>
-                    Alamat lengkap
+                    Full address
                     <textarea
                       rows={3}
                       required
@@ -1100,7 +1099,7 @@ export default function AdminPage() {
                   </label>
 
                   <label>
-                    Link Google Maps
+                    Google Maps link
                     <input
                       type="url"
                       value={editForm.maps_url}
@@ -1109,20 +1108,20 @@ export default function AdminPage() {
                     />
                   </label>
 
-                  <div className="form-section-title">FASILITAS & CATATAN</div>
+                  <div className="form-section-title">FACILITIES & NOTES</div>
 
                   <label>
-                    Fasilitas
+                    Facilities
                     <input
                       value={editForm.facilities}
                       onChange={(e) => updateEditForm('facilities', e.target.value)}
-                      placeholder="Air mineral, Fotografer, Videografer"
+                      placeholder="Drinking water, Photographer, Videographer"
                     />
-                    <small>Pisahkan setiap fasilitas dengan koma.</small>
+                    <small>Separate each facility with commas.</small>
                   </label>
 
                   <label>
-                    Deskripsi tambahan
+                    Additional description
                     <textarea
                       rows={3}
                       value={editForm.description}
@@ -1130,16 +1129,16 @@ export default function AdminPage() {
                     />
                   </label>
 
-                  <div className="form-section-title">FOTO LAPANGAN</div>
-                  <label>Tambah foto (maksimal 3 total, JPG/PNG/WebP)
+                  <div className="form-section-title">FIELD PHOTOS</div>
+                  <label>Add photos (up to 3 total, JPG/PNG/WebP)
                     <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploadingImages || (editForm.event_images || []).length >= 3} onChange={(e) => { uploadEventPhotos(e.target.files, editForm.event_images || [], (urls) => updateEditForm('event_images', urls as any)); e.currentTarget.value = ''; }} />
-                    <small>{uploadingImages ? 'Mengunggah foto...' : `${(editForm.event_images || []).length}/3 foto tersimpan · Maksimal 8 MB per foto.`}</small>
+                    <small>{uploadingImages ? 'Uploading photos...' : `${(editForm.event_images || []).length}/3 photos saved | Maximum 8 MB per photo.`}</small>
                   </label>
-                  {!!(editForm.event_images || []).length && <div className="admin-gallery-preview">{editForm.event_images.map((url: string, i: number) => <div key={url}><img src={url} alt={`Foto lapangan ${i + 1}`} /><button type="button" onClick={() => updateEditForm('event_images', editForm.event_images.filter((_: string, index: number) => index !== i) as any)}>Hapus</button>{i === 0 && <small>Foto utama</small>}</div>)}</div>}
+                  {!!(editForm.event_images || []).length && <div className="admin-gallery-preview">{editForm.event_images.map((url: string, i: number) => <div key={url}><img src={url} alt={`Field photos ${i + 1}`} /><button type="button" onClick={() => updateEditForm('event_images', editForm.event_images.filter((_: string, index: number) => index !== i) as any)}>Remove</button>{i === 0 && <small>Cover photo</small>}</div>)}</div>}
 
                   <div className="event-admin-actions">
                     <button className="admin-action-button" type="submit" disabled={savingEdit}>
-                      {savingEdit ? 'MENYIMPAN...' : 'SIMPAN PERUBAHAN'}
+                      {savingEdit ? 'SAVING...' : 'SAVE CHANGES'}
                     </button>
                     <button
                       className="admin-action-button"
@@ -1150,10 +1149,10 @@ export default function AdminPage() {
                       }}
                       disabled={savingEdit}
                     >
-                      BATAL
+                      CANCEL
                     </button>
                   </div>
-                  <small>Link event tidak diubah. Data peserta dan status pembayaran tetap.</small>
+                  <small>The event URL is unchanged. Participant data and payment statuses are preserved.</small>
                 </form>
               )}
 
@@ -1167,7 +1166,7 @@ export default function AdminPage() {
                   rel="noreferrer"
                 >
                   <AdminActionIcon name="visitor" />
-                  <span>Buka halaman peserta</span>
+                  <span>Open registration page</span>
                 </a>
 
                 <button
@@ -1176,7 +1175,7 @@ export default function AdminPage() {
                   onClick={() => startEditEvent(ev)}
                 >
                   <AdminActionIcon name="edit" />
-                  <span>Edit detail event</span>
+                  <span>Edit event details</span>
                 </button>
 
                 <button
@@ -1185,7 +1184,7 @@ export default function AdminPage() {
                   onClick={() => editQuota(ev)}
                 >
                   <AdminActionIcon name="quota" />
-                  <span>Ubah kuota pemain / kiper</span>
+                  <span>Edit player / goalkeeper capacity</span>
                 </button>
 
                 <button
@@ -1194,7 +1193,7 @@ export default function AdminPage() {
                   onClick={() => toggleExpanded(expandedGenerator, setExpandedGenerator, ev.id)}
                 >
                   <AdminActionIcon name="image" />
-                  <span>{expandedGenerator.includes(ev.id) ? 'Tutup Image Generator' : 'Image Generator'}</span>
+                  <span>{expandedGenerator.includes(ev.id) ? 'Close Image Generator' : 'Image Generator'}</span>
                 </button>
                 </>
                 )}
@@ -1205,7 +1204,7 @@ export default function AdminPage() {
                   onClick={() => deleteEvent(ev.id, ev.title)}
                 >
                   <AdminActionIcon name="delete" />
-                  <span>Hapus Event</span>
+                  <span>Delete Event</span>
                 </button>
               </div>
 
@@ -1221,15 +1220,15 @@ export default function AdminPage() {
                   aria-expanded={expandedParticipants.includes(ev.id)}
                 >
                   <AdminActionIcon name="players" />
-                  <span>{expandedParticipants.includes(ev.id) ? 'Sembunyikan Peserta' : `Lihat Peserta (${ev.participants?.length || 0})`}</span>
-                  <span className="action-chevron">{expandedParticipants.includes(ev.id) ? '↑' : '↓'}</span>
+                  <span>{expandedParticipants.includes(ev.id) ? 'Hide Participants' : `View Participants (${ev.participants?.length || 0})`}</span>
+                  <span className="action-chevron">{expandedParticipants.includes(ev.id) ? '' : ''}</span>
                 </button>
               </div>
               {expandedParticipants.includes(ev.id) && (
               <div className="admin-people">
                 {[
-                  { role: 'player', title: 'PEMAIN AKTIF', subtitle: 'Peserta dengan posisi pemain' },
-                  { role: 'goalkeeper', title: 'KEEPER AKTIF', subtitle: 'Peserta dengan posisi kiper' },
+                  { role: 'player', title: 'ACTIVE PLAYERS', subtitle: 'Participants registered as players' },
+                  { role: 'goalkeeper', title: 'ACTIVE GOALKEEPERS', subtitle: 'Participants registered as goalkeepers' },
                 ].map((group) => {
                   const groupPeople = [...(ev.participants || [])]
                     .filter((person: any) => (person.role || 'player') === group.role)
@@ -1243,28 +1242,28 @@ export default function AdminPage() {
                     <section className="admin-active-group" key={group.role}>
                       <div className="admin-active-group-head">
                         <div><b>{group.title}</b><small>{group.subtitle}</small></div>
-                        <span>{groupPeople.length} orang</span>
+                        <span>{groupPeople.length} people</span>
                       </div>
                       {groupPeople.length ? groupPeople.map((p: any, i: number) => (
                         <div className="admin-person" key={p.id}>
                           <div className="admin-person-info">
                             <span>{i + 1}. {p.name}</span>
                             <span className={`payment-state ${p.paid ? 'is-paid' : 'is-unpaid'}`}>
-                              {p.paid ? 'Sudah bayar' : 'Belum bayar'}
+                              {p.paid ? 'Paid' : 'Unpaid'}
                             </span>
                           </div>
                           <div className="admin-person-actions">
                             <button type="button" className={`payment-toggle ${p.paid ? 'active' : ''}`} aria-pressed={!!p.paid} disabled={busyParticipantId === p.id} onClick={() => togglePaid(ev.id, p.id, !!p.paid)}>
-                              {busyParticipantId === p.id ? 'Memproses...' : p.paid ? 'Bayar: ON' : 'Bayar: OFF'}
+                              {busyParticipantId === p.id ? 'Processing...' : p.paid ? 'Paid: ON' : 'Paid: OFF'}
                             </button>
                             <button type="button" onClick={() => editPerson(ev.id, p.id, p.name)}>Edit</button>
                             <button type="button" disabled={busyDemoteId === p.id} onClick={() => demotePerson(ev.id, p.id, p.name)}>
-                              {busyDemoteId === p.id ? 'Memindahkan...' : 'Turunkan ke WL'}
+                              {busyDemoteId === p.id ? 'Moving...' : 'Move to waiting list'}
                             </button>
-                            <button type="button" onClick={() => removePerson(ev.id, p.id)}>Hapus</button>
+                            <button type="button" onClick={() => removePerson(ev.id, p.id)}>Remove</button>
                           </div>
                         </div>
-                      )) : <p className="muted admin-empty-group">Belum ada {group.role === 'player' ? 'pemain' : 'keeper'} aktif.</p>}
+                      )) : <p className="muted admin-empty-group">No active {group.role === 'player' ? 'players' : 'goalkeepers'} yet.</p>}
                     </section>
                   );
                 })}
@@ -1274,8 +1273,8 @@ export default function AdminPage() {
               {expandedParticipants.includes(ev.id) && (
               <section className="admin-waiting-list">
                 <div className="admin-waiting-head">
-                  <div><b>Waiting List</b><small>{ev.event_waiting_list?.length || 0} orang dalam antrean</small></div>
-                  <button type="button" className="admin-action-button" onClick={() => addWaitingEntry(ev.id)}>+ Tambah WL</button>
+                  <div><b>Waiting List</b><small>{ev.event_waiting_list?.length || 0} people in queue</small></div>
+                  <button type="button" className="admin-action-button" onClick={() => addWaitingEntry(ev.id)}>+ Add to waiting list</button>
                 </div>
                 {(ev.event_waiting_list || []).length > 0 ? (
                   <ol className="admin-waiting-items">
@@ -1283,41 +1282,41 @@ export default function AdminPage() {
                       <li key={entry.id}>
                         <div className="admin-waiting-person">
                           <b>{index + 1}. {entry.name}</b>
-                          <small>{entry.role === 'goalkeeper' ? 'Kiper' : 'Pemain'}{entry.whatsapp ? ` · WA: ${entry.whatsapp}` : ''}</small>
+                          <small>{entry.role === 'goalkeeper' ? 'Goalkeeper' : 'Player'}{entry.whatsapp ? ` | WhatsApp: ${entry.whatsapp}` : ''}</small>
                         </div>
                         <div className="admin-waiting-actions">
-                          <button type="button" disabled={busyWaitingId === entry.id} onClick={() => promoteWaitingEntry(ev.id, entry.id, entry.name)}>{busyWaitingId === entry.id ? 'Memproses...' : 'Promosikan'}</button>
-                          <button type="button" onClick={() => removeWaitingEntry(ev.id, entry.id, entry.name)}>Hapus</button>
+                          <button type="button" disabled={busyWaitingId === entry.id} onClick={() => promoteWaitingEntry(ev.id, entry.id, entry.name)}>{busyWaitingId === entry.id ? 'Processing...' : 'Promote'}</button>
+                          <button type="button" onClick={() => removeWaitingEntry(ev.id, entry.id, entry.name)}>Remove</button>
                         </div>
                       </li>
                     ))}
                   </ol>
-                ) : <p className="muted">Belum ada peserta waiting list.</p>}
+                ) : <p className="muted">No participants on the waiting list yet.</p>}
               </section>
               )}
 
               <div className="event-admin-secondary-actions event-admin-bottom-actions">
                 {isOngoing && ev.status === 'open' && (
                   <button type="button" className="admin-action-button admin-card-action close-event action-close" onClick={() => closeEvent(ev.id)}>
-                    <AdminActionIcon name="close" /><span>Tutup pendaftaran</span>
+                    <AdminActionIcon name="close" /><span>Close registration</span>
                   </button>
                 )}
                 <button type="button" className="admin-action-button admin-card-action event-history-trigger" onClick={() => openEventHistory(ev.id)}>
-                  <svg className="event-history-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History Event</span>
+                  <svg className="event-history-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Participant Activity</span>
                 </button>
               </div>
 
               {historyInlineEventId === ev.id && (
                 <section className="event-inline-history">
-                  <div className="event-inline-history-head"><b>HISTORY EVENT</b><button type="button" onClick={() => loadParticipantHistory(1, ev.id)}>↻ Refresh</button></div>
+                  <div className="event-inline-history-head"><b>EVENT HISTORY</b><button type="button" onClick={() => loadParticipantHistory(1, ev.id)}> Refresh</button></div>
                   {historyError && <p className="notice">{historyError}</p>}
-                  {historyLoading ? <p className="muted">Memuat history...</p> : historyItems.length ? historyItems.map((item) => (
+                  {historyLoading ? <p className="muted">Loading history...</p> : historyItems.length ? historyItems.map((item) => (
                     <article className="participant-history-item" key={item.id}>
-                      <div className="participant-history-main"><b>{item.participant_name}</b><small>{item.role === 'goalkeeper' ? 'Kiper' : 'Pemain'} · {item.source_list === 'event_waiting_list' ? 'Waiting List' : 'Peserta'}{item.target_list ? ` → ${item.target_list === 'event_waiting_list' ? 'Waiting List' : 'Peserta'}` : ''}</small></div>
-                      <div className="participant-history-meta"><span className={`history-action history-${item.action}`}>{item.action === 'added' ? 'DITAMBAHKAN' : item.action === 'deleted' ? 'DIHAPUS' : item.action === 'moved' ? 'DIPINDAHKAN' : 'DIUBAH'}</span><time>{new Date(item.occurred_at).toLocaleString('id-ID')}</time></div>
+                      <div className="participant-history-main"><b>{item.participant_name}</b><small>{item.role === 'goalkeeper' ? 'Goalkeeper' : 'Player'}  |  {item.source_list === 'event_waiting_list' ? 'Waiting List' : 'Participants'}{item.target_list ? ` -> ${item.target_list === 'event_waiting_list' ? 'Waiting List' : 'Participants'}` : ''}</small></div>
+                      <div className="participant-history-meta"><span className={`history-action history-${item.action}`}>{item.action === 'added' ? 'ADDED' : item.action === 'deleted' ? 'DELETED' : item.action === 'moved' ? 'MOVED' : 'UPDATED'}</span><time>{new Date(item.occurred_at).toLocaleString('en-US')}</time></div>
                     </article>
-                  )) : <p className="muted">Belum ada aktivitas untuk event ini.</p>}
-                  <div className="history-pagination"><button type="button" disabled={historyPage <= 1 || historyLoading} onClick={() => loadParticipantHistory(historyPage - 1, ev.id)}>← Sebelumnya</button><span>{historyTotal} aktivitas · Halaman {historyPage}</span><button type="button" disabled={historyPage * 50 >= historyTotal || historyLoading} onClick={() => loadParticipantHistory(historyPage + 1, ev.id)}>Berikutnya →</button></div>
+                  )) : <p className="muted">No activity recorded for this event.</p>}
+                  <div className="history-pagination"><button type="button" disabled={historyPage <= 1 || historyLoading} onClick={() => loadParticipantHistory(historyPage - 1, ev.id)}>Previous</button><span>{historyTotal} activities | Page {historyPage}</span><button type="button" disabled={historyPage * 50 >= historyTotal || historyLoading} onClick={() => loadParticipantHistory(historyPage + 1, ev.id)}>Next</button></div>
                 </section>
               )}
                 </>
@@ -1326,6 +1325,7 @@ export default function AdminPage() {
             </div>
             );
           })}
+          </>}
 
         </section>
       )}

@@ -1063,3 +1063,41 @@
   border-radius:14px; background:rgba(255,255,255,.55);
   color:#7b897e; font-size:13px; text-align:center;
 }
+
+/* Admin navigation pages: shared title hierarchy and content surface. */
+.admin-dashboard-toolbar { align-items:flex-start; margin:0 0 34px; }
+.admin-dashboard-heading { max-width:850px; margin:0; }
+.admin-dashboard-heading .eyebrow { display:inline-block; margin-bottom:14px; color:#819783; font-size:12px; font-weight:900; letter-spacing:3px; }
+.admin-dashboard-heading h1 { margin:0 0 14px; color:#153d2d; font-size:clamp(46px,6vw,68px); font-weight:950; line-height:.96; letter-spacing:-1.8px; text-transform:uppercase; }
+.admin-dashboard-heading p { max-width:650px; margin:0; color:#78847c; font-size:18px; line-height:1.55; }
+.admin-list-heading { margin:34px 0 16px; color:#173b2b; font-size:21px; font-weight:900; letter-spacing:-.3px; }
+.admin-content-panel,
+.participant-history-panel,
+.financial-panel {
+  margin:20px 0 34px; padding:26px; border:1px solid #e0e5dc;
+  border-radius:20px; background:#fff; box-shadow:0 10px 30px rgba(22,53,36,.045);
+}
+.admin-content-panel .analytics-panel-head { margin-bottom:24px; }
+.admin-content-panel .analytics-panel-head h2,
+.financial-panel .financial-heading h2 { color:#173b2b; font-size:32px; font-weight:950; letter-spacing:-.8px; text-transform:uppercase; }
+.admin-content-panel .analytics-panel-head p,
+.financial-panel .financial-heading p { color:#7a867d; font-size:15px; }
+.admin-content-panel .analytics-filters { margin-bottom:24px; }
+.financial-panel { margin:0; padding:0; border:0; border-radius:0; box-shadow:none; background:transparent; }
+.financial-panel .financial-heading { align-items:flex-start; }
+.financial-panel .financial-refresh { flex:0 0 auto; }
+.admin-form .form-section-title { margin-top:28px; }
+@media(max-width:760px) {
+ .admin-dashboard-toolbar { margin-bottom:26px; }
+ .admin-dashboard-heading .eyebrow { margin-bottom:10px; font-size:10px; letter-spacing:2.3px; }
+ .admin-dashboard-heading h1 { font-size:clamp(38px,10vw,48px); letter-spacing:-1px; }
+ .admin-dashboard-heading p { font-size:15px; }
+ .admin-list-heading { margin-top:26px; font-size:18px; }
+ .admin-content-panel,.participant-history-panel { padding:18px; border-radius:16px; }
+ .admin-content-panel .analytics-panel-head h2,.financial-panel .financial-heading h2 { font-size:25px; }
+}
+
+.admin-nav-icon { display:grid; place-items:center; width:24px; height:24px; flex:0 0 24px; color:#b8f36a; }
+.admin-nav-icon svg { display:block; width:19px; height:19px; }
+.admin-side-menu > .admin-side-create { letter-spacing:.1px; }
+.admin-side-menu > .admin-side-create.active { box-shadow:0 0 0 2px rgba(184,243,106,.28),0 6px 18px rgba(0,0,0,.12); }
