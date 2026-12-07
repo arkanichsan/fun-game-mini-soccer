@@ -1048,3 +1048,18 @@
   .admin-dashboard-toolbar { flex-direction:column; align-items:stretch; gap:14px; }
   .admin-dashboard-toolbar > .create-event-trigger { width:100%; max-width:none; align-self:stretch; }
 }
+
+/* Sidebar hierarchy: primary create action, then event navigation and admin tools. */
+.admin-side-menu > .admin-side-create {
+  min-height:52px; justify-content:center; gap:9px; margin:24px 4px 8px;
+  border:1px solid rgba(184,243,106,.38); color:#173b2b;
+  background:#b8f36a; font-size:14px; box-shadow:0 6px 18px rgba(0,0,0,.12);
+}
+.admin-side-menu > .admin-side-create:hover { background:#c8fb7d; color:#173b2b; }
+.admin-side-menu > .admin-side-create span { font-weight:900; }
+.admin-side-menu > .admin-side-caption { margin-top:22px; }
+.admin-empty-events {
+  margin:16px 0; padding:30px 20px; border:1px dashed #d8e1d5;
+  border-radius:14px; background:rgba(255,255,255,.55);
+  color:#7b897e; font-size:13px; text-align:center;
+}

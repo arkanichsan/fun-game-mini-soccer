@@ -25,6 +25,7 @@ export default function AdminPage() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [error, setError] = useState('');
   const [adminMenuOpen, setAdminMenuOpen] = useState(false);
+  const [showArchivedEvents, setShowArchivedEvents] = useState(false);
 
   const [form, setForm] = useState({
     title: 'FUN GAME MINI SOCCER',
@@ -638,6 +639,10 @@ export default function AdminPage() {
   const totalCapacity =
     Number(form.player_capacity || 0) +
     Number(form.goalkeeper_capacity || 0);
+  const todayDate = new Date().toLocaleDateString('en-CA');
+  const visibleEvents = events.filter((ev) => showArchivedEvents
+    ? String(ev.event_date || '') < todayDate
+    : String(ev.event_date || '') >= todayDate);
 
   return (
     <main className="admin-shell">
@@ -652,11 +657,13 @@ export default function AdminPage() {
         <div className="admin-menu-backdrop" onClick={() => setAdminMenuOpen(false)}>
           <nav className="admin-side-menu" aria-label="Menu admin" onClick={(event) => event.stopPropagation()}>
             <div className="admin-side-brand"><strong>Fun Game</strong><span>Mini Soccer</span></div>
+            <button type="button" className="admin-side-create" onClick={() => { setShowCreateForm(true); setCreated(''); setShowArchivedEvents(false); setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(false); setAdminMenuOpen(false); }}>＋ <span>Buat Event</span></button>
             <div className="admin-side-caption">MENU ADMIN</div>
-            <button type="button" className="active" onClick={() => { setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(false); setAdminMenuOpen(false); }}> <span className="admin-nav-icon">▣</span> Event</button>
-            <button type="button" onClick={() => { setAnalyticsOpen(false); setFinancialOverviewOpen(true); setHistoryOpen(false); setAdminMenuOpen(false); }}><span className="admin-nav-icon">▥</span> Financial Overview</button>
-            <button type="button" onClick={() => { setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(true); setHistoryEvent('all'); loadParticipantHistory(1, 'all'); setAdminMenuOpen(false); }}><span className="admin-nav-icon">♧</span> History Peserta</button>
-            <button type="button" onClick={() => { setAnalyticsOpen(true); setFinancialOverviewOpen(false); setHistoryOpen(false); loadAnalytics(); setAdminMenuOpen(false); }}><span className="admin-nav-icon">⌁</span> Analytics</button>
+            <button type="button" className={!showArchivedEvents && !analyticsOpen && !financialOverviewOpen && !historyOpen ? "active" : ""} onClick={() => { setShowArchivedEvents(false); setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(false); setAdminMenuOpen(false); }}> <span className="admin-nav-icon">▣</span> Event Aktif</button>
+            <button type="button" className={showArchivedEvents ? "active" : ""} onClick={() => { setShowArchivedEvents(true); setShowCreateForm(false); setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(false); setAdminMenuOpen(false); }}><span className="admin-nav-icon">◷</span> History Event</button>
+            <button type="button" onClick={() => { setShowArchivedEvents(false); setAnalyticsOpen(false); setFinancialOverviewOpen(true); setHistoryOpen(false); setAdminMenuOpen(false); }}><span className="admin-nav-icon">▥</span> Financial Overview</button>
+            <button type="button" onClick={() => { setShowArchivedEvents(false); setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(true); setHistoryEvent('all'); loadParticipantHistory(1, 'all'); setAdminMenuOpen(false); }}><span className="admin-nav-icon">♧</span> History Peserta</button>
+            <button type="button" onClick={() => { setShowArchivedEvents(false); setAnalyticsOpen(true); setFinancialOverviewOpen(false); setHistoryOpen(false); loadAnalytics(); setAdminMenuOpen(false); }}><span className="admin-nav-icon">⌁</span> Analytics</button>
             <div className="admin-side-spacer"></div>
             <div className="admin-side-footnote">ADMIN CONTROL</div>
           </nav>
@@ -707,19 +714,9 @@ export default function AdminPage() {
           <div className="admin-dashboard-toolbar">
             <div className="admin-dashboard-heading">
               <span className="eyebrow">EVENT MANAGEMENT</span>
-              <h1>Kelola Event</h1>
-              <p className="muted">Kelola event, peserta, dan kebutuhan matchday dari satu tempat.</p>
+              <h1>{showArchivedEvents ? 'History Event' : 'Event Aktif'}</h1>
+              <p className="muted">{showArchivedEvents ? 'Arsip event yang sudah selesai.' : 'Kelola event yang sedang berlangsung dan akan datang.'}</p>
             </div>
-            <button
-              type="button"
-              className="admin-action-button analytics-trigger create-event-trigger"
-              onClick={() => {
-                setShowCreateForm((value) => !value);
-                setCreated('');
-              }}
-            >
-              {showCreateForm ? 'Tutup form ×' : '+ Buat Event'}
-            </button>
           </div>
           {analyticsOpen && (
             <section className="analytics-panel">
@@ -947,7 +944,7 @@ export default function AdminPage() {
             className="form-section-title"
             style={{ marginTop: 42 }}
           >
-            04 / EVENT AKTIF & DAFTAR PESERTA
+            {showArchivedEvents ? '05 / ARSIP EVENT SELESAI' : '04 / EVENT AKTIF & DAFTAR PESERTA'}
           </div>
 
           <button
@@ -957,9 +954,10 @@ export default function AdminPage() {
           >
             Refresh daftar event
           </button>
-          {events.map((ev) => {
-            const today = new Date().toLocaleDateString('en-CA');
-            const isOngoing = ev.status === 'open' && String(ev.event_date || '') >= today;
+          {visibleEvents.length === 0 ? (
+            <div className="admin-empty-events">{showArchivedEvents ? 'Belum ada event yang selesai.' : 'Belum ada event aktif atau event mendatang.'}</div>
+          ) : visibleEvents.map((ev) => {
+            const isOngoing = String(ev.event_date || '') >= todayDate;
             const isArchivedExpanded = expandedArchivedEvents.includes(ev.id);
             const showEventControls = isOngoing || isArchivedExpanded;
             return (
