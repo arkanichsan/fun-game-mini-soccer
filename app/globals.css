@@ -954,3 +954,52 @@
     grid-column: 2 / 4;
   }
 }
+
+
+/* Admin navigation drawer and compact dashboard header. */
+.admin-shell { width:min(100% - 40px,1120px); }
+.admin-head {
+  position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:flex-start;
+  gap:18px; min-height:76px; margin:0 calc((1120px - min(100vw - 40px,1120px))/ -2) 28px;
+  padding:12px max(20px,calc((100vw - 1120px)/2)); border-bottom:1px solid #e5e9e1;
+  background:rgba(248,249,245,.94); backdrop-filter:blur(14px); letter-spacing:0;
+}
+.admin-menu-trigger { width:42px; height:42px; display:flex; flex-direction:column; justify-content:center; gap:5px; padding:9px;
+  border:0; border-radius:10px; background:transparent; cursor:pointer; }
+.admin-menu-trigger span { display:block; width:22px; height:2.5px; border-radius:4px; background:#173b2b; }
+.admin-head .brand-mark { display:flex; flex-direction:column; gap:1px; color:#173b2b; font-size:16px; letter-spacing:-.3px; line-height:1.15; }
+.admin-head .brand-mark strong { font-weight:900; }
+.admin-head .brand-mark span { color:#173b2b; font-size:13px; font-weight:500; letter-spacing:0; }
+.admin-head .admin-head-label { margin-left:auto; color:#829084; font-size:9px; letter-spacing:1.5px; }
+.admin-menu-backdrop { position:fixed; inset:0; z-index:60; background:rgba(8,24,17,.48); }
+.admin-side-menu { width:min(330px,86vw); height:100%; display:flex; flex-direction:column; padding:28px 20px 22px; color:#fff; background:linear-gradient(160deg,#173b2b,#09281d); box-shadow:12px 0 36px rgba(0,0,0,.16); animation:admin-menu-in .18s ease-out; }
+.admin-side-brand { display:flex; flex-direction:column; gap:2px; padding:4px 14px 28px; border-bottom:1px solid rgba(255,255,255,.16); }
+.admin-side-brand strong { font-size:25px; line-height:1; }
+.admin-side-brand span { color:#d2e2d3; font-size:17px; }
+.admin-side-caption { margin:28px 14px 14px; color:#b8d0bd; font-size:10px; font-weight:900; letter-spacing:2px; }
+.admin-side-menu > button { min-height:54px; display:flex; align-items:center; gap:14px; margin:3px 0; padding:0 14px; border:0; border-radius:12px; color:#f6faf5; background:transparent; text-align:left; font:700 14px 'DM Sans',sans-serif; cursor:pointer; }
+.admin-side-menu > button.active,.admin-side-menu > button:hover { color:#fff; background:rgba(163,230,53,.28); }
+.admin-nav-icon { width:24px; color:#b8f36a; font-size:22px; text-align:center; }
+.admin-side-spacer { flex:1; }
+.admin-side-footnote { padding:18px 14px 4px; border-top:1px solid rgba(255,255,255,.16); color:#b8d0bd; font-size:9px; font-weight:800; letter-spacing:1.6px; }
+.admin-dashboard-heading { margin:16px 0 30px; }
+.admin-dashboard-heading h1 { margin:8px 0; color:#173b2b; font-size:42px; }
+.admin-dashboard-heading p { margin:0; }
+.admin-section-panel { margin:18px 0 26px; padding:20px; border:1px solid #dfe5db; border-radius:16px; background:#fff; }
+.admin-section-panel-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; }
+.admin-section-panel-head h2 { margin:0; color:#173b2b; font-size:28px; }
+.admin-section-panel-head button { border:0; border-radius:8px; padding:8px 12px; background:#edf4e9; color:#315e3e; font-weight:800; cursor:pointer; }
+.admin-form-wrap > .create-event-trigger,.admin-form-wrap > .create-event-trigger.admin-action-button { min-height:46px; padding:12px 24px; }
+@keyframes admin-menu-in { from { transform:translateX(-18px); opacity:.7; } to { transform:translateX(0); opacity:1; } }
+@media(max-width:760px) {
+ .admin-shell { width:100%; padding:0 14px 40px; }
+ .admin-head { margin:0 -14px 22px; padding:10px 16px; min-height:68px; }
+ .admin-dashboard-heading { margin:10px 0 24px; }
+ .admin-dashboard-heading h1 { font-size:36px; }
+ .admin-section-panel { padding:14px; }
+ .admin-form-wrap > .create-event-trigger,.admin-form-wrap > .create-event-trigger.admin-action-button { width:100%; max-width:none; margin:16px 0 12px; }
+}
+
+/* Full-width admin top bar */
+.admin-head { width:100vw; margin-left:calc(50% - 50vw); margin-right:0; padding:12px 32px; }
+@media(max-width:760px) { .admin-head { margin-left:calc(50% - 50vw); margin-right:0; padding:10px 16px; } }

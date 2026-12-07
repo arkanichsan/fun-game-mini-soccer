@@ -24,6 +24,7 @@ export default function AdminPage() {
   const [logged, setLogged] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [error, setError] = useState('');
+  const [adminMenuOpen, setAdminMenuOpen] = useState(false);
 
   const [form, setForm] = useState({
     title: 'FUN GAME MINI SOCCER',
@@ -641,11 +642,26 @@ export default function AdminPage() {
   return (
     <main className="admin-shell">
       <header className="admin-head">
-        <a href="/" className="brand-mark">
-          FG / MATCHDAY
-        </a>
-        <span>ADMIN CONTROL</span>
+        <button type="button" className="admin-menu-trigger" aria-label="Buka menu admin" aria-expanded={adminMenuOpen} onClick={() => setAdminMenuOpen((value) => !value)}>
+          <span></span><span></span><span></span>
+        </button>
+        <a href="/" className="brand-mark"><strong>Fun Game</strong><span>Mini Soccer</span></a>
+        <span className="admin-head-label">ADMIN</span>
       </header>
+      {logged && adminMenuOpen && (
+        <div className="admin-menu-backdrop" onClick={() => setAdminMenuOpen(false)}>
+          <nav className="admin-side-menu" aria-label="Menu admin" onClick={(event) => event.stopPropagation()}>
+            <div className="admin-side-brand"><strong>Fun Game</strong><span>Mini Soccer</span></div>
+            <div className="admin-side-caption">MENU ADMIN</div>
+            <button type="button" className="active" onClick={() => { setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(false); setAdminMenuOpen(false); }}> <span className="admin-nav-icon">▣</span> Event</button>
+            <button type="button" onClick={() => { setAnalyticsOpen(false); setFinancialOverviewOpen(true); setHistoryOpen(false); setAdminMenuOpen(false); }}><span className="admin-nav-icon">▥</span> Financial Overview</button>
+            <button type="button" onClick={() => { setAnalyticsOpen(false); setFinancialOverviewOpen(false); setHistoryOpen(true); setHistoryEvent('all'); loadParticipantHistory(1, 'all'); setAdminMenuOpen(false); }}><span className="admin-nav-icon">♧</span> History Peserta</button>
+            <button type="button" onClick={() => { setAnalyticsOpen(true); setFinancialOverviewOpen(false); setHistoryOpen(false); loadAnalytics(); setAdminMenuOpen(false); }}><span className="admin-nav-icon">⌁</span> Analytics</button>
+            <div className="admin-side-spacer"></div>
+            <div className="admin-side-footnote">ADMIN CONTROL</div>
+          </nav>
+        </div>
+      )}
 
       {checkingSession ? (
         <section className="admin-login"><p>Memeriksa sesi admin...</p></section>
@@ -688,22 +704,10 @@ export default function AdminPage() {
         </section>
       ) : (
         <section className="admin-form-wrap">
-          <span className="eyebrow">EVENT MANAGEMENT</span>
-
-          <h1>
-            Manage your
-            <br />
-            <em>matchday.</em>
-          </h1>
-
-          <p className="muted">
-            Kelola event, peserta, pembayaran, dan materi update dari satu tempat.
-          </p>
-          <div className="analytics-entry-row">
-            <div><b>WEBSITE ANALYTICS</b><small>Pantau traffic halaman event dan pengunjung.</small></div>
-            <button type="button" className="admin-action-button analytics-trigger" onClick={() => { const next = !analyticsOpen; setAnalyticsOpen(next); if (next) loadAnalytics(); }}>
-              {analyticsOpen ? 'TUTUP ANALYTICS ↑' : '↗ WEBSITE ANALYTICS'}
-            </button>
+          <div className="admin-dashboard-heading">
+            <span className="eyebrow">EVENT MANAGEMENT</span>
+            <h1>Kelola Event</h1>
+            <p className="muted">Kelola event, peserta, dan kebutuhan matchday dari satu tempat.</p>
           </div>
           {analyticsOpen && (
             <section className="analytics-panel">
@@ -721,16 +725,9 @@ export default function AdminPage() {
               </>}
             </section>
           )}
-          <div className="analytics-entry-row financial-overview-entry">
-            <div><b>FINANCIAL OVERVIEW</b><small>Pantau pemasukan, pengeluaran, dan saldo seluruh event.</small></div>
-            <button type="button" className="admin-action-button analytics-trigger" onClick={() => setFinancialOverviewOpen((value) => !value)}>{financialOverviewOpen ? "TUTUP FINANCIAL" : "FINANCIAL OVERVIEW"}</button>
-          </div>
-          {financialOverviewOpen && <FinancialPanel />}
+          {financialOverviewOpen && <section className="admin-section-panel"><div className="admin-section-panel-head"><h2>Financial Overview</h2><button type="button" onClick={() => setFinancialOverviewOpen(false)}>Tutup ×</button></div><FinancialPanel /></section>}
 
-          <div className="analytics-entry-row history-entry-row">
-            <div><b>PARTICIPANT HISTORY</b><small>Arsip semua nama yang pernah masuk, termasuk yang sudah dihapus.</small></div>
-            <button type="button" className="admin-action-button analytics-trigger" onClick={() => { const next = !historyOpen; setHistoryOpen(next); if (next) { setHistoryEvent('all'); loadParticipantHistory(1, 'all'); } }}>{historyOpen ? 'TUTUP HISTORY ↑' : '◷ HISTORY PESERTA'}</button>
-          </div>
+          
           {historyOpen && (
             <section className="analytics-panel participant-history-panel">
               <div className="analytics-panel-head"><div><span className="eyebrow">PARTICIPANT ARCHIVE</span><h2>History Peserta</h2><p>{historyTotal.toLocaleString('id-ID')} aktivitas tercatat</p></div><button type="button" onClick={() => loadParticipantHistory(1)}>↻ Refresh</button></div>
@@ -751,7 +748,7 @@ export default function AdminPage() {
 
           <button
             type="button"
-            className="admin-action-button create-event-trigger action-create"
+            className="admin-action-button analytics-trigger create-event-trigger"
             onClick={() => {
               setShowCreateForm((value) => !value);
               setCreated('');
