@@ -899,7 +899,7 @@
 /* Cleaner event cover: lift exposure and keep venue/date legible in a compact glass label. */
 .history-visual img{filter:brightness(1.09) contrast(1.035) saturate(1.07)}
 .history-visual:after{background:linear-gradient(180deg,rgba(8,23,17,.015) 35%,rgba(8,23,17,.12) 100%)}
-.history-venue-overlay{left:14px;right:auto;bottom:13px;max-width:calc(100% - 28px);padding:10px 13px;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:rgba(15,45,33,.82);backdrop-filter:blur(7px);text-shadow:none;box-shadow:0 5px 16px rgba(0,0,0,.16)}
-.history-venue-overlay b{font-size:clamp(12px,1.35vw,17px)}
-.history-venue-overlay small{font-size:11px;color:#e6f0e5}
-@media(max-width:640px){.history-venue-overlay{left:10px;bottom:10px;padding:8px 10px}.history-venue-overlay b{font-size:12px}.history-venue-overlay small{font-size:10px}}
+.history-venue-overlay{left:12px;right:auto;top:auto;bottom:12px;width:max-content;height:auto;max-width:calc(100% - 24px);display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:7px 10px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:rgba(18,48,36,.76);backdrop-filter:blur(5px);text-shadow:none;box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.history-venue-overlay b{display:block;max-width:100%;font-size:clamp(10px,1.05vw,13px);line-height:1.2;letter-spacing:.55px}
+.history-venue-overlay small{display:block;font-size:9px;line-height:1.2;color:#e6f0e5;letter-spacing:.25px}
+@media(max-width:640px){.history-venue-overlay{left:9px;bottom:9px;max-width:calc(100% - 18px);padding:6px 8px;gap:3px}.history-venue-overlay b{font-size:11px}.history-venue-overlay small{font-size:9px}}
