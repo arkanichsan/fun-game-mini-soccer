@@ -1397,3 +1397,9 @@
 .event-admin-management-grid.is-expanded .financial-toolbar > span {
   min-width:0;
 }
+
+
+/* Give expanded finance content clear separation from its trigger button. */
+.event-admin-management-grid.is-expanded > div > .financial-panel {
+  margin:22px 0 18px;
+}
