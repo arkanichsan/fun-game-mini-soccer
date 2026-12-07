@@ -7,7 +7,7 @@ export async function GET() {
   // Return both upcoming and past events. The directory separates them by date on the client.
   const { data, error } = await db()
     .from('events')
-    .select('id,slug,title,event_date,start_time,end_time,venue_name,venue_address,maps_url,facilities,event_images,capacity,player_capacity,goalkeeper_capacity,fee,status,description,participants(id,role),event_waiting_list(id)')
+    .select('id,slug,title,event_date,start_time,end_time,venue_name,venue_address,maps_url,facilities,event_images,photo_documentation_url,video_documentation_url,capacity,player_capacity,goalkeeper_capacity,fee,status,description,participants(id,role),event_waiting_list(id)')
     .order('event_date', { ascending: false })
     .limit(500);
 

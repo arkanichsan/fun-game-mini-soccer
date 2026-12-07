@@ -65,6 +65,15 @@ export async function PATCH(req: Request, { params }: Params) {
     updates.event_images = body.event_images;
   }
   if ('fee' in body) updates.fee = body.fee || null;
+  for (const field of ['photo_documentation_url', 'video_documentation_url'] as const) {
+    if (field in body) {
+      const value = body[field];
+      if (value !== null && value !== '' && (typeof value !== 'string' || !/^https?:\/\//i.test(value.trim()))) {
+        return NextResponse.json({ error: 'Link dokumentasi harus berupa URL HTTP/HTTPS.' }, { status: 400 });
+      }
+      updates[field] = typeof value === 'string' && value.trim() ? value.trim() : null;
+    }
+  }
   if ('description' in body) updates.description = body.description || null;
 
   if ('status' in body) {

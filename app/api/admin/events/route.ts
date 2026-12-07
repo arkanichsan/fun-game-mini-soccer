@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     title:b.title.trim(), slug:b.slug.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-'),
     event_date:b.event_date, start_time:b.start_time, end_time:b.end_time || null,
     venue_name:b.venue_name.trim(), venue_address:b.venue_address.trim(), maps_url:b.maps_url || null,
-    facilities, event_images: Array.isArray(b.event_images) ? b.event_images.filter((x: unknown) => typeof x === 'string').slice(0, 3) : [], player_capacity, goalkeeper_capacity, capacity:player_capacity+goalkeeper_capacity,
+    facilities, event_images: Array.isArray(b.event_images) ? b.event_images.filter((x: unknown) => typeof x === 'string').slice(0, 3) : [], photo_documentation_url: typeof b.photo_documentation_url === 'string' && b.photo_documentation_url.trim() ? b.photo_documentation_url.trim() : null, video_documentation_url: typeof b.video_documentation_url === 'string' && b.video_documentation_url.trim() ? b.video_documentation_url.trim() : null, player_capacity, goalkeeper_capacity, capacity:player_capacity+goalkeeper_capacity,
     fee:b.fee || null, description:b.description || null, status:'open'
   }).select().single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

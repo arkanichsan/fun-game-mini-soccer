@@ -4,33 +4,18 @@ import { useEffect, useMemo, useState } from 'react';
 import { trackPageView } from '@/lib/analytics';
 
 type EventItem = {
-  id: string;
-  slug: string;
-  title: string;
-  event_date: string;
-  start_time: string;
-  end_time?: string | null;
-  venue_name: string;
-  venue_address: string;
-  event_images?: string[] | null;
-  maps_url?: string | null;
-  capacity: number;
-  player_capacity?: number;
-  goalkeeper_capacity?: number;
-  fee?: string | null;
-  status: string;
-  participant_count: number;
-  waiting_count: number;
-  player_count: number;
-  goalkeeper_count: number;
+  id: string; slug: string; title: string; event_date: string; start_time: string;
+  end_time?: string | null; venue_name: string; venue_address: string;
+  event_images?: string[] | null; photo_documentation_url?: string | null;
+  video_documentation_url?: string | null; maps_url?: string | null;
+  capacity: number; player_capacity?: number; goalkeeper_capacity?: number;
+  fee?: string | null; status: string; participant_count: number;
+  waiting_count: number; player_count: number; goalkeeper_count: number;
 };
 
 function formatDate(value: string) {
   return new Date(`${value}T00:00:00`).toLocaleDateString('id-ID', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   });
 }
 
@@ -39,6 +24,7 @@ export default function EventDirectoryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activeTab, setActiveTab] = useState<'ongoing' | 'history'>('ongoing');
+  const [expandedDocs, setExpandedDocs] = useState<string[]>([]);
 
   useEffect(() => {
     let mounted = true;
@@ -123,10 +109,15 @@ export default function EventDirectoryPage() {
                 const filled = event.participant_count || 0;
                 const percentage = capacity > 0 ? Math.min(100, Math.round((filled / capacity) * 100)) : 0;
                 const isOpen = event.status === 'open' && event.event_date >= todayKey;
+                const hasPhotoDoc = Boolean(event.photo_documentation_url?.trim());
+                const hasVideoDoc = Boolean(event.video_documentation_url?.trim());
+                const hasDocs = hasPhotoDoc || hasVideoDoc;
+                const docsAreOpen = expandedDocs.includes(event.id);
+                const coverImage = event.event_images?.[0];
                 return activeTab === 'ongoing' ? (
                   <article className="directory-event-card" key={event.id}>
-                    <div className={`directory-event-visual ${event.event_images?.[0] ? "has-event-photo" : ""}`}>
-                      {event.event_images?.[0] ? <img className="directory-event-photo" src={event.event_images[0]} alt={`Foto lapangan ${event.title}`} /> : <><div className="visual-grid" /><span className="visual-ball">⚽</span></>}
+                    <div className={`directory-event-visual ${coverImage ? 'has-event-photo' : ''}`}>
+                      {coverImage ? <img className="directory-event-photo" src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <><div className="visual-grid" /><span className="visual-ball">⚽</span></>}
                       <span className="visual-label">MATCHDAY / {String(index + 1).padStart(2, '0')}</span>
                       <span className="visual-date">{new Date(`${event.event_date}T00:00:00`).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }).toUpperCase()}</span>
                     </div>
@@ -148,16 +139,34 @@ export default function EventDirectoryPage() {
                     <a className="directory-event-cta" href={`/event/${event.slug}`}>LIHAT & GABUNG <span>↗</span></a>
                   </article>
                 ) : (
-                  <a className="directory-history-card" href={`/event/${event.slug}`} key={event.id}>
-                    <div className="history-visual"><span>FG / MATCHDAY</span><b>⚽</b><small>FULL TIME</small></div>
+                  <article className="directory-history-card" key={event.id}>
+                    <a className={`history-visual ${coverImage ? 'has-event-photo' : ''}`} href={`/event/${event.slug}`} aria-label={`Detail ${event.title}`}>
+                      {coverImage ? <img src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <span className="history-visual-fallback">⚽</span>}
+                      <span className="history-venue-overlay"><b>⌖ {event.venue_name}</b><small>▦ {formatDate(event.event_date)}</small></span>
+                    </a>
                     <div className="history-info">
-                      <span className="history-badge">✓ SELESAI</span>
-                      <h3>{event.title}</h3>
-                      <p>▦ {formatDate(event.event_date)}</p>
-                      <p>♙ {filled} PESERTA</p>
-                      <span className="history-arrow">↗</span>
+                      <a className="history-card-detail" href={`/event/${event.slug}`}>
+                        <span className="history-badge">✓ SELESAI</span>
+                        <h3>{event.title}</h3>
+                        <p>▦ {formatDate(event.event_date)}</p>
+                        <p>♙ {filled} PESERTA</p>
+                        <span className="history-arrow">↗</span>
+                      </a>
+                      {hasDocs && (
+                        <div className="history-documentation">
+                          <button type="button" className="history-doc-toggle" aria-expanded={docsAreOpen} onClick={() => setExpandedDocs((current) => docsAreOpen ? current.filter((id) => id !== event.id) : [...current, event.id])}>
+                            <span>▧ Dokumentasi</span><span>{docsAreOpen ? '⌃' : '⌄'}</span>
+                          </button>
+                          {docsAreOpen && (
+                            <div className="history-doc-links">
+                              {hasPhotoDoc && <a href={event.photo_documentation_url!} target="_blank" rel="noopener noreferrer">◎ Foto</a>}
+                              {hasVideoDoc && <a href={event.video_documentation_url!} target="_blank" rel="noopener noreferrer">▶ Video</a>}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
-                  </a>
+                  </article>
                 );
               })}
             </div>

@@ -55,6 +55,9 @@ export default function AdminPage() {
   const [analyticsOpen, setAnalyticsOpen] = useState(false);
   const [financialOverviewOpen, setFinancialOverviewOpen] = useState(false);
   const [expandedFinancial, setExpandedFinancial] = useState<string[]>([]);
+  const [expandedDocumentation, setExpandedDocumentation] = useState<string[]>([]);
+  const [documentationDrafts, setDocumentationDrafts] = useState<Record<string, { photo: string; video: string }>>({});
+  const [savingDocumentationId, setSavingDocumentationId] = useState<string | null>(null);
   const [analyticsPeriod, setAnalyticsPeriod] = useState('7d');
   const [analyticsEventId, setAnalyticsEventId] = useState('all');
   const [analyticsData, setAnalyticsData] = useState<any>(null);
@@ -92,6 +95,30 @@ export default function AdminPage() {
     } catch {
       setError('Gagal menghubungi server.');
     }
+  }
+
+  function toggleDocumentationEditor(ev: any) {
+    const isOpen = expandedDocumentation.includes(ev.id);
+    setExpandedDocumentation((current) => isOpen ? current.filter((id) => id !== ev.id) : [...current, ev.id]);
+    if (!isOpen) setDocumentationDrafts((current) => ({ ...current, [ev.id]: { photo: ev.photo_documentation_url || '', video: ev.video_documentation_url || '' } }));
+  }
+
+  async function saveEventDocumentation(eventId: string) {
+    const draft = documentationDrafts[eventId] || { photo: '', video: '' };
+    setSavingDocumentationId(eventId);
+    setError('');
+    try {
+      const response = await fetch(`/api/admin/events/${eventId}`, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ photo_documentation_url: draft.photo.trim() || null, video_documentation_url: draft.video.trim() || null }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Gagal menyimpan link dokumentasi.');
+      await loadEvents();
+      setExpandedDocumentation((current) => current.filter((id) => id !== eventId));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Gagal menyimpan link dokumentasi.');
+    } finally { setSavingDocumentationId(null); }
   }
 
   async function loadAnalytics(eventId = analyticsEventId, period = analyticsPeriod) {
@@ -900,6 +927,18 @@ export default function AdminPage() {
                 <span>Financial Event</span><b>{expandedFinancial.includes(ev.id) ? "Tutup" : "Kelola transaksi"}</b>
               </button>
               {expandedFinancial.includes(ev.id) && <FinancialPanel eventId={ev.id} eventTitle={ev.title} />}
+
+              <button type="button" className="event-financial-toggle event-documentation-admin-toggle" onClick={() => toggleDocumentationEditor(ev)}>
+                <span>Dokumentasi Event</span><b>{expandedDocumentation.includes(ev.id) ? 'Tutup' : 'Atur link foto & video'}</b>
+              </button>
+              {expandedDocumentation.includes(ev.id) && (
+                <div className="event-documentation-admin">
+                  <label>Link Dokumentasi Foto<input type="url" value={documentationDrafts[ev.id]?.photo ?? ''} onChange={(e) => setDocumentationDrafts((current) => ({ ...current, [ev.id]: { ...(current[ev.id] || { photo: '', video: '' }), photo: e.target.value } }))} placeholder="https://drive.google.com/..." /></label>
+                  <label>Link Dokumentasi Video<input type="url" value={documentationDrafts[ev.id]?.video ?? ''} onChange={(e) => setDocumentationDrafts((current) => ({ ...current, [ev.id]: { ...(current[ev.id] || { photo: '', video: '' }), video: e.target.value } }))} placeholder="https://drive.google.com/..." /></label>
+                  <div className="event-admin-actions"><button type="button" className="admin-action-button" onClick={() => saveEventDocumentation(ev.id)} disabled={savingDocumentationId === ev.id}>{savingDocumentationId === ev.id ? 'MENYIMPAN...' : 'SIMPAN LINK DOKUMENTASI'}</button></div>
+                  <small>Kosongkan link jika dokumentasi belum tersedia. Tombol kosong tidak akan muncul di History Event.</small>
+                </div>
+              )}
 
               {!showEventControls ? (
                 <button type="button" className="archived-event-expand" onClick={() => toggleExpanded(expandedArchivedEvents, setExpandedArchivedEvents, ev.id)}>
