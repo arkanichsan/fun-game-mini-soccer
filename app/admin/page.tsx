@@ -983,7 +983,7 @@ export default function AdminPage() {
                 <div><AdminActionIcon name="players" /><strong>{ev.goalkeeper_capacity ?? 0}</strong><span>Goalkeepers</span></div>
               </div>
 
-              <div className="event-admin-management-grid">
+              <div className={`event-admin-management-grid ${expandedFinancial.includes(ev.id) || expandedDocumentation.includes(ev.id) ? "is-expanded" : ""}`}>
                 <div>
                   <button type="button" className="event-financial-toggle" onClick={() => toggleExpanded(expandedFinancial, setExpandedFinancial, ev.id)}>
                     <AdminActionIcon name="wallet" /><span><strong>Event Finance</strong><small>{expandedFinancial.includes(ev.id) ? "Close panel" : "Manage transactions"}</small></span><b>›</b>

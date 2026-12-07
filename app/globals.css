@@ -1364,3 +1364,36 @@
   .event-admin-card-premium .event-admin-secondary-actions { gap:9px; }
   .event-admin-card-premium .event-admin-secondary-actions .admin-card-action { min-height:60px;font-size:10px; }
 }
+
+
+/* Expanded finance/media panels must escape the two-column shortcut grid. */
+.event-admin-management-grid.is-expanded {
+  grid-template-columns:minmax(0,1fr);
+}
+.event-admin-management-grid.is-expanded > div {
+  grid-column:1/-1;
+  min-width:0;
+  width:100%;
+}
+.event-admin-management-grid.is-expanded .financial-panel {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+.event-admin-management-grid.is-expanded .financial-heading {
+  flex-wrap:wrap;
+}
+.event-admin-management-grid.is-expanded .financial-heading > div {
+  min-width:0;
+  flex:1 1 220px;
+}
+.event-admin-management-grid.is-expanded .financial-heading h2 {
+  overflow-wrap:anywhere;
+}
+.event-admin-management-grid.is-expanded .financial-toolbar {
+  flex-wrap:wrap;
+}
+.event-admin-management-grid.is-expanded .financial-toolbar > span {
+  min-width:0;
+}
