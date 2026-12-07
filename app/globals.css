@@ -1101,3 +1101,12 @@
 .admin-nav-icon svg { display:block; width:19px; height:19px; }
 .admin-side-menu > .admin-side-create { letter-spacing:.1px; }
 .admin-side-menu > .admin-side-create.active { box-shadow:0 0 0 2px rgba(184,243,106,.28),0 6px 18px rgba(0,0,0,.12); }
+
+
+/* Reduce excess space below the admin navigation across all admin sections. */
+.admin-head { margin-bottom:12px; }
+.admin-form-wrap { margin-top:18px; }
+@media(max-width:760px) {
+  .admin-head { margin-bottom:12px; }
+  .admin-form-wrap { margin-top:16px; }
+}
