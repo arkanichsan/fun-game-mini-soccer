@@ -1403,3 +1403,43 @@
 .event-admin-management-grid.is-expanded > div > .financial-panel {
   margin:22px 0 18px;
 }
+
+
+/* Refine event finance heading scale to match compact admin controls. */
+.event-admin-management-grid.is-expanded .financial-panel .financial-heading {
+  gap:12px;
+  margin-bottom:18px;
+}
+.event-admin-management-grid.is-expanded .financial-panel .financial-heading .eyebrow {
+  margin-bottom:5px;
+  font-size:10px;
+  letter-spacing:2px;
+}
+.event-admin-management-grid.is-expanded .financial-panel .financial-heading p {
+  max-width:620px;
+  margin:0;
+  color:#78857c;
+  font-size:14px;
+  line-height:1.5;
+  font-weight:500;
+}
+.event-admin-management-grid.is-expanded .financial-panel .financial-refresh {
+  min-height:42px;
+  padding:9px 14px;
+  font-size:12px;
+}
+@media(max-width:600px) {
+  .event-admin-management-grid.is-expanded .financial-panel .financial-heading p {
+    font-size:13px;
+    line-height:1.45;
+  }
+  .event-admin-management-grid.is-expanded .financial-panel .financial-heading .eyebrow {
+    font-size:9px;
+    letter-spacing:1.7px;
+  }
+  .event-admin-management-grid.is-expanded .financial-panel .financial-refresh {
+    min-height:38px;
+    padding:8px 12px;
+    font-size:11px;
+  }
+}
