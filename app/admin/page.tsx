@@ -58,6 +58,7 @@ export default function AdminPage() {
   const [expandedDocumentation, setExpandedDocumentation] = useState<string[]>([]);
   const [documentationDrafts, setDocumentationDrafts] = useState<Record<string, { photo: string; video: string }>>({});
   const [savingDocumentationId, setSavingDocumentationId] = useState<string | null>(null);
+  const [documentationSaveMessage, setDocumentationSaveMessage] = useState<Record<string, string>>({});
   const [analyticsPeriod, setAnalyticsPeriod] = useState('7d');
   const [analyticsEventId, setAnalyticsEventId] = useState('all');
   const [analyticsData, setAnalyticsData] = useState<any>(null);
@@ -105,19 +106,29 @@ export default function AdminPage() {
 
   async function saveEventDocumentation(eventId: string) {
     const draft = documentationDrafts[eventId] || { photo: '', video: '' };
+    const photo = draft.photo.trim();
+    const video = draft.video.trim();
+    if (photo && !/^https?:\/\//i.test(photo)) { setDocumentationSaveMessage((current) => ({ ...current, [eventId]: 'Link foto harus diawali http:// atau https://.' })); return; }
+    if (video && !/^https?:\/\//i.test(video)) { setDocumentationSaveMessage((current) => ({ ...current, [eventId]: 'Link video harus diawali http:// atau https://.' })); return; }
     setSavingDocumentationId(eventId);
+    setDocumentationSaveMessage((current) => ({ ...current, [eventId]: '' }));
     setError('');
     try {
       const response = await fetch(`/api/admin/events/${eventId}`, {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ photo_documentation_url: draft.photo.trim() || null, video_documentation_url: draft.video.trim() || null }),
+        body: JSON.stringify({ photo_documentation_url: photo || null, video_documentation_url: video || null }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'Gagal menyimpan link dokumentasi.');
+      const saved = result.event;
+      if ((saved?.photo_documentation_url || '') !== (photo || '') || (saved?.video_documentation_url || '') !== (video || '')) {
+        throw new Error('Server belum mengonfirmasi kedua link tersimpan. Coba simpan ulang.');
+      }
       await loadEvents();
-      setExpandedDocumentation((current) => current.filter((id) => id !== eventId));
+      setDocumentationDrafts((current) => ({ ...current, [eventId]: { photo, video } }));
+      setDocumentationSaveMessage((current) => ({ ...current, [eventId]: 'Link dokumentasi berhasil disimpan.' }));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Gagal menyimpan link dokumentasi.');
+      setDocumentationSaveMessage((current) => ({ ...current, [eventId]: err instanceof Error ? err.message : 'Gagal menyimpan link dokumentasi.' }));
     } finally { setSavingDocumentationId(null); }
   }
 
@@ -936,7 +947,8 @@ export default function AdminPage() {
                   <label>Link Dokumentasi Foto<input type="url" value={documentationDrafts[ev.id]?.photo ?? ''} onChange={(e) => setDocumentationDrafts((current) => ({ ...current, [ev.id]: { ...(current[ev.id] || { photo: '', video: '' }), photo: e.target.value } }))} placeholder="https://drive.google.com/..." /></label>
                   <label>Link Dokumentasi Video<input type="url" value={documentationDrafts[ev.id]?.video ?? ''} onChange={(e) => setDocumentationDrafts((current) => ({ ...current, [ev.id]: { ...(current[ev.id] || { photo: '', video: '' }), video: e.target.value } }))} placeholder="https://drive.google.com/..." /></label>
                   <div className="event-admin-actions"><button type="button" className="admin-action-button" onClick={() => saveEventDocumentation(ev.id)} disabled={savingDocumentationId === ev.id}>{savingDocumentationId === ev.id ? 'MENYIMPAN...' : 'SIMPAN LINK DOKUMENTASI'}</button></div>
-                  <small>Kosongkan link jika dokumentasi belum tersedia. Tombol kosong tidak akan muncul di History Event.</small>
+                  {documentationSaveMessage[ev.id] && <p className="documentation-save-message" role="status">{documentationSaveMessage[ev.id]}</p>}
+                  <small>Setelah klik Simpan, pastikan muncul konfirmasi berhasil. Link kosong tidak akan menampilkan tombol Foto atau Video.</small>
                 </div>
               )}
 

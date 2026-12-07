@@ -154,7 +154,8 @@ export default function EventDirectoryPage() {
                       </a>
                       <div className="history-documentation">
                         <button type="button" className="history-doc-toggle" aria-expanded={docsAreOpen} onClick={() => setExpandedDocs((current) => docsAreOpen ? current.filter((id) => id !== event.id) : [...current, event.id])}>
-                          <span>▧ Dokumentasi</span><span>{docsAreOpen ? '⌃' : '⌄'}</span>
+                          <span className="history-doc-label"><span className="history-doc-folder" aria-hidden="true">▧</span> Dokumentasi</span>
+                          <svg className="history-doc-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                         </button>
                         {docsAreOpen && (
                           hasDocs ? (
