@@ -1014,3 +1014,12 @@
 @media(max-width:600px) {
   .section-close-button { min-height:40px; padding:9px 13px; }
 }
+
+/* Make the History Event clock icon match the other action icons. */
+.event-admin-bottom-actions .event-history-trigger {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+}
+.event-admin-bottom-actions .event-history-trigger .event-history-icon {
+  display:block; width:21px; height:21px; flex:0 0 21px;
+  color:currentColor; stroke:currentColor;
+}

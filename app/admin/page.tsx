@@ -1304,7 +1304,7 @@ export default function AdminPage() {
                   </button>
                 )}
                 <button type="button" className="admin-action-button admin-card-action event-history-trigger" onClick={() => openEventHistory(ev.id)}>
-                  <span>◷</span><span>History Event</span>
+                  <svg className="event-history-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History Event</span>
                 </button>
               </div>
 
