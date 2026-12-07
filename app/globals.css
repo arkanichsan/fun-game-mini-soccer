@@ -890,6 +890,14 @@
 .history-doc-links a:hover{background:#244f3d!important}
 .documentation-save-message{margin:10px 0 6px;color:#176b3a;font-size:12px;font-weight:700}
 
+/* Match the ongoing-event poster label to the compact glass venue/date tag used in history. */
+.directory-event-visual .directory-event-photo{filter:brightness(1.09) contrast(1.035) saturate(1.07)}
+.directory-event-visual:after{background:linear-gradient(180deg,rgba(8,23,17,.015) 35%,rgba(8,23,17,.12) 100%)}
+.directory-event-visual .history-venue-overlay{position:absolute;z-index:3;inset:auto auto 12px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:fit-content;max-width:calc(100% - 24px);height:auto;min-height:0;padding:7px 10px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:rgba(18,48,36,.76);backdrop-filter:blur(5px);color:#fff;text-shadow:none;box-shadow:0 3px 10px rgba(0,0,0,.14);line-height:1.2}
+.directory-event-visual .history-venue-overlay b{display:block;max-width:100%;font-size:clamp(10px,1.05vw,13px);line-height:1.2;letter-spacing:.55px}
+.directory-event-visual .history-venue-overlay small{display:block;font-size:9px;line-height:1.2;color:#e6f0e5;letter-spacing:.25px}
+@media(max-width:640px){.directory-event-visual .history-venue-overlay{left:9px;bottom:9px;max-width:calc(100% - 18px);padding:6px 8px;gap:3px}.directory-event-visual .history-venue-overlay b{font-size:11px}.directory-event-visual .history-venue-overlay small{font-size:9px}}
+
 /* History documentation actions: distinct tones within the same green palette. */
 .history-doc-links a.history-doc-photo{background:#d9f2c4!important;border:1px solid #c6e5ac!important;color:#17382c!important;box-shadow:0 3px 9px rgba(67,103,52,.08)}
 .history-doc-links a.history-doc-photo:hover{background:#cce9b3!important;transform:translateY(-1px)}

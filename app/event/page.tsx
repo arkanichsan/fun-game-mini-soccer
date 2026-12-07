@@ -118,8 +118,7 @@ export default function EventDirectoryPage() {
                   <article className="directory-event-card" key={event.id}>
                     <div className={`directory-event-visual ${coverImage ? 'has-event-photo' : ''}`}>
                       {coverImage ? <img className="directory-event-photo" src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <><div className="visual-grid" /><span className="visual-ball">⚽</span></>}
-                      <span className="visual-label">MATCHDAY / {String(index + 1).padStart(2, '0')}</span>
-                      <span className="visual-date">{new Date(`${event.event_date}T00:00:00`).toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }).toUpperCase()}</span>
+                      <span className="history-venue-overlay"><b>⌖ {event.venue_name}</b><small>▦ {formatDate(event.event_date)}</small></span>
                     </div>
                     <div className="directory-event-info">
                       <div className="directory-event-status"><i /> {isOpen ? 'PENDAFTARAN DIBUKA' : 'PENDAFTARAN DITUTUP'}</div>
