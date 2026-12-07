@@ -160,8 +160,8 @@ export default function EventDirectoryPage() {
                         {docsAreOpen && (
                           hasDocs ? (
                             <div className="history-doc-links">
-                              {hasPhotoDoc && <a href={event.photo_documentation_url!} target="_blank" rel="noopener noreferrer">◎ Foto</a>}
-                              {hasVideoDoc && <a href={event.video_documentation_url!} target="_blank" rel="noopener noreferrer">▶ Video</a>}
+                              {hasPhotoDoc && <a className="history-doc-photo" href={event.photo_documentation_url!} target="_blank" rel="noopener noreferrer">◎ Foto</a>}
+                              {hasVideoDoc && <a className="history-doc-video" href={event.video_documentation_url!} target="_blank" rel="noopener noreferrer">▶ Video</a>}
                             </div>
                           ) : <p className="history-doc-empty">Dokumentasi belum tersedia.</p>
                         )}
