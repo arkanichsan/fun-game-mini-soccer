@@ -711,7 +711,7 @@ export default function AdminPage() {
           </div>
           {analyticsOpen && (
             <section className="analytics-panel">
-              <div className="analytics-panel-head"><div><span className="eyebrow">TRAFFIC OVERVIEW</span><h2>Website Analytics</h2><p>Data kunjungan mulai dihitung setelah fitur ini aktif.</p></div><button type="button" onClick={() => loadAnalytics()}>↻ Refresh</button></div>
+              <div className="analytics-panel-head"><div><span className="eyebrow">TRAFFIC OVERVIEW</span><h2>Website Analytics</h2><p>Data kunjungan mulai dihitung setelah fitur ini aktif.</p></div><button type="button" className="section-close-button" onClick={() => setAnalyticsOpen(false)}>Tutup ×</button></div>
               <div className="analytics-filters">
                 <label>EVENT<select value={analyticsEventId} onChange={(e) => { setAnalyticsEventId(e.target.value); loadAnalytics(e.target.value, analyticsPeriod); }}><option value="all">Semua Event & Halaman</option>{events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title}</option>)}</select></label>
                 <label>PERIODE<select value={analyticsPeriod} onChange={(e) => { setAnalyticsPeriod(e.target.value); loadAnalytics(analyticsEventId, e.target.value); }}><option value="7d">7 Hari Terakhir</option><option value="30d">30 Hari Terakhir</option><option value="all">Semua Waktu</option></select></label>
@@ -725,12 +725,12 @@ export default function AdminPage() {
               </>}
             </section>
           )}
-          {financialOverviewOpen && <section className="admin-section-panel"><div className="admin-section-panel-head"><h2>Financial Overview</h2><button type="button" onClick={() => setFinancialOverviewOpen(false)}>Tutup ×</button></div><FinancialPanel /></section>}
+          {financialOverviewOpen && <FinancialPanel onClose={() => setFinancialOverviewOpen(false)} />}
 
           
           {historyOpen && (
             <section className="analytics-panel participant-history-panel">
-              <div className="analytics-panel-head"><div><span className="eyebrow">PARTICIPANT ARCHIVE</span><h2>History Peserta</h2><p>{historyTotal.toLocaleString('id-ID')} aktivitas tercatat</p></div><button type="button" onClick={() => loadParticipantHistory(1)}>↻ Refresh</button></div>
+              <div className="analytics-panel-head"><div><span className="eyebrow">PARTICIPANT ARCHIVE</span><h2>History Peserta</h2><p>{historyTotal.toLocaleString('id-ID')} aktivitas tercatat</p></div><button type="button" className="section-close-button" onClick={() => setHistoryOpen(false)}>Tutup ×</button></div>
               <div className="analytics-filters history-filters">
                 <label>CARI NAMA<input value={historySearch} onChange={(e) => setHistorySearch(e.target.value)} placeholder="Ketik nama peserta..." /></label>
                 <label>EVENT<select value={historyEvent} onChange={(e) => setHistoryEvent(e.target.value)}><option value="all">Semua Event</option>{events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title}</option>)}</select></label>

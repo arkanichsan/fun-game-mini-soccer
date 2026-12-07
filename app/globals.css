@@ -1003,3 +1003,14 @@
 /* Full-width admin top bar */
 .admin-head { width:100vw; margin-left:calc(50% - 50vw); margin-right:0; padding:12px 32px; }
 @media(max-width:760px) { .admin-head { margin-left:calc(50% - 50vw); margin-right:0; padding:10px 16px; } }
+
+/* Consistent close control for expanded admin sections. */
+.section-close-button {
+  flex:0 0 auto; min-height:42px; padding:10px 16px; border:0; border-radius:11px;
+  background:#edf4e9; color:#315e3e; font:800 12px 'DM Sans',sans-serif; cursor:pointer;
+}
+.financial-panel { margin:18px 0 26px; }
+.financial-heading { align-items:flex-start; }
+@media(max-width:600px) {
+  .section-close-button { min-height:40px; padding:9px 13px; }
+}
