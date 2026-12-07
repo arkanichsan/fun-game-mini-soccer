@@ -21,5 +21,5 @@ export async function GET() {
     goalkeeper_count: event.participants?.filter((p: any) => p.role === 'goalkeeper').length || 0,
   }));
 
-  return NextResponse.json(events);
+  return NextResponse.json(events, { headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate' } });
 }

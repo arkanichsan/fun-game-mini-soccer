@@ -60,6 +60,7 @@ export default function AdminPage() {
   const [documentationDrafts, setDocumentationDrafts] = useState<Record<string, { photo: string; video: string }>>({});
   const [savingDocumentationId, setSavingDocumentationId] = useState<string | null>(null);
   const [documentationSaveMessage, setDocumentationSaveMessage] = useState<Record<string, string>>({});
+  const [documentationPublicCheck, setDocumentationPublicCheck] = useState<Record<string, string>>({});
   const [analyticsPeriod, setAnalyticsPeriod] = useState('7d');
   const [analyticsEventId, setAnalyticsEventId] = useState('all');
   const [analyticsData, setAnalyticsData] = useState<any>(null);
@@ -123,6 +124,26 @@ export default function AdminPage() {
     const isOpen = expandedDocumentation.includes(ev.id);
     setExpandedDocumentation((current) => isOpen ? current.filter((id) => id !== ev.id) : [...current, ev.id]);
     if (!isOpen) setDocumentationDrafts((current) => ({ ...current, [ev.id]: { photo: ev.photo_documentation_url || '', video: ev.video_documentation_url || '' } }));
+  }
+
+  async function checkPublicDocumentation(eventId: string) {
+    setDocumentationPublicCheck((current) => ({ ...current, [eventId]: 'Memeriksa data yang dibaca halaman publik...' }));
+    try {
+      const response = await fetch(`/api/events?verify=${Date.now()}`, { cache: 'no-store' });
+      const events = await response.json();
+      if (!response.ok || !Array.isArray(events)) throw new Error('Gagal membaca API publik.');
+      const publicEvent = events.find((item: any) => item.id === eventId);
+      if (!publicEvent) throw new Error('ID event ini tidak ditemukan di API publik.');
+
+      const publicPhoto = Boolean(publicEvent.photo_documentation_url?.trim());
+      const publicVideo = Boolean(publicEvent.video_documentation_url?.trim());
+      setDocumentationPublicCheck((current) => ({
+        ...current,
+        [eventId]: `API publik: Foto ${publicPhoto ? 'ADA' : 'KOSONG'}, Video ${publicVideo ? 'ADA' : 'KOSONG'} · Slug: ${publicEvent.slug}`,
+      }));
+    } catch (err) {
+      setDocumentationPublicCheck((current) => ({ ...current, [eventId]: err instanceof Error ? err.message : 'Pemeriksaan gagal.' }));
+    }
   }
 
   async function saveEventDocumentation(eventId: string) {
@@ -971,7 +992,9 @@ export default function AdminPage() {
                   <label>Link Dokumentasi Video<input type="url" value={documentationDrafts[ev.id]?.video ?? ''} onChange={(e) => setDocumentationDrafts((current) => ({ ...current, [ev.id]: { ...(current[ev.id] || { photo: '', video: '' }), video: e.target.value } }))} placeholder="https://drive.google.com/..." /></label>
                   <div className="event-admin-actions"><button type="button" className="admin-action-button" onClick={() => saveEventDocumentation(ev.id)} disabled={savingDocumentationId === ev.id}>{savingDocumentationId === ev.id ? 'MENYIMPAN...' : 'SIMPAN LINK DOKUMENTASI'}</button></div>
                   {documentationSaveMessage[ev.id] && <p className="documentation-save-message" role="status">{documentationSaveMessage[ev.id]}</p>}
-                  <small>Setelah klik Simpan, pastikan muncul konfirmasi berhasil. Link kosong tidak akan menampilkan tombol Foto atau Video.</small>
+                  <div className="event-admin-actions"><button type="button" className="admin-action-button" onClick={() => checkPublicDocumentation(ev.id)}>CEK LINK DI HALAMAN PUBLIK</button></div>
+                  {documentationPublicCheck[ev.id] && <p className="documentation-save-message" role="status">{documentationPublicCheck[ev.id]}</p>}
+                  <small>Pemeriksaan ini mencocokkan ID event yang sama antara Admin dan halaman publik.</small>
                 </div>
               )}
 
