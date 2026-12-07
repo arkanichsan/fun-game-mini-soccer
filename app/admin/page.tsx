@@ -721,7 +721,6 @@ export default function AdminPage() {
           </div>
           {activeSection === 'analytics' && (
             <section className="admin-content-panel analytics-panel">
-              <div className="analytics-panel-head"><div><span className="eyebrow">TRAFFIC OVERVIEW</span><h2>Website Analytics</h2><p>Website traffic and event engagement.</p></div></div>
               <div className="analytics-filters">
                 <label>EVENT<select value={analyticsEventId} onChange={(e) => { setAnalyticsEventId(e.target.value); loadAnalytics(e.target.value, analyticsPeriod); }}><option value="all">All Events & Pages</option>{events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title}</option>)}</select></label>
                 <label>PERIOD<select value={analyticsPeriod} onChange={(e) => { setAnalyticsPeriod(e.target.value); loadAnalytics(analyticsEventId, e.target.value); }}><option value="7d">Last 7 Days</option><option value="30d">Last 30 Days</option><option value="all">All Time</option></select></label>
@@ -740,7 +739,7 @@ export default function AdminPage() {
           
           {activeSection === 'participants' && (
             <section className="admin-content-panel participant-history-panel">
-              <div className="analytics-panel-head"><div><span className="eyebrow">PARTICIPANT ARCHIVE</span><h2>Participant History</h2><p>{historyTotal.toLocaleString('en-US')} recorded activities</p></div></div>
+              <p className="muted">{historyTotal.toLocaleString('en-US')} recorded activities</p>
               <div className="analytics-filters history-filters">
                 <label>SEARCH NAME<input value={historySearch} onChange={(e) => setHistorySearch(e.target.value)} placeholder="Enter a participant name..." /></label>
                 <label>EVENT<select value={historyEvent} onChange={(e) => setHistoryEvent(e.target.value)}><option value="all">All Events</option>{events.map((ev) => <option key={ev.id} value={ev.id}>{ev.title}</option>)}</select></label>
@@ -942,9 +941,7 @@ export default function AdminPage() {
           )}
 
           {(activeSection === 'events' || activeSection === 'history') && <>
-          <div className="admin-list-heading">
-            {showArchivedEvents ? 'Completed Events' : 'Upcoming & Ongoing Events'}
-          </div>
+          {showArchivedEvents && <div className="admin-list-heading">Completed Events</div>}
 
           <button
             type="button"
