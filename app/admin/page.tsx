@@ -3,7 +3,7 @@
 
 import SlotUpdateGenerator from './SlotUpdateGenerator';
 import FinancialPanel from './FinancialPanel';
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 
 function AdminActionIcon({ name }: { name: string }) {
   const common = { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const };
@@ -22,6 +22,7 @@ function AdminActionIcon({ name }: { name: string }) {
 export default function AdminPage() {
   const [pin, setPin] = useState('');
   const [logged, setLogged] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
   const [error, setError] = useState('');
 
   const [form, setForm] = useState({
@@ -97,6 +98,26 @@ export default function AdminPage() {
       setError('Gagal menghubungi server.');
     }
   }
+
+  useEffect(() => {
+    let active = true;
+    async function restoreSession() {
+      try {
+        const response = await fetch('/api/admin/login', { method: 'GET', cache: 'no-store' });
+        const result = await response.json().catch(() => ({}));
+        if (active && result.authenticated === true) {
+          setLogged(true);
+          await loadEvents();
+        }
+      } catch {
+        // A missing or expired session simply shows the PIN form.
+      } finally {
+        if (active) setCheckingSession(false);
+      }
+    }
+    restoreSession();
+    return () => { active = false; };
+  }, []);
 
   function toggleDocumentationEditor(ev: any) {
     const isOpen = expandedDocumentation.includes(ev.id);
@@ -601,7 +622,9 @@ export default function AdminPage() {
         <span>ADMIN CONTROL</span>
       </header>
 
-      {!logged ? (
+      {checkingSession ? (
+        <section className="admin-login"><p>Memeriksa sesi admin...</p></section>
+      ) : !logged ? (
         <section className="admin-login">
           <span className="eyebrow">RESTRICTED ACCESS</span>
           <h1>

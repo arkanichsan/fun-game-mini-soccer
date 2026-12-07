@@ -2,6 +2,7 @@ import { cookies } from 'next/headers';
 import { createHmac, timingSafeEqual } from 'crypto';
 
 const COOKIE = 'fg_admin';
+const ADMIN_SESSION_TTL_SECONDS = 60 * 60;
 function signature() {
   const secret = process.env.ADMIN_SESSION_SECRET;
   if (!secret) throw new Error('ADMIN_SESSION_SECRET is missing.');
@@ -15,7 +16,7 @@ export function validPin(pin: string) {
 }
 export async function setAdminCookie() {
   const cookieStore = await cookies();
-  cookieStore.set(COOKIE, signature(), { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', path: '/', maxAge: 60 * 60 * 8 });
+  cookieStore.set(COOKIE, signature(), { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict', path: '/', maxAge: ADMIN_SESSION_TTL_SECONDS });
 }
 export async function isAdmin() {
   const cookieStore = await cookies();
