@@ -152,19 +152,19 @@ export default function EventDirectoryPage() {
                         <p>♙ {filled} PESERTA</p>
                         <span className="history-arrow">↗</span>
                       </a>
-                      {hasDocs && (
-                        <div className="history-documentation">
-                          <button type="button" className="history-doc-toggle" aria-expanded={docsAreOpen} onClick={() => setExpandedDocs((current) => docsAreOpen ? current.filter((id) => id !== event.id) : [...current, event.id])}>
-                            <span>▧ Dokumentasi</span><span>{docsAreOpen ? '⌃' : '⌄'}</span>
-                          </button>
-                          {docsAreOpen && (
+                      <div className="history-documentation">
+                        <button type="button" className="history-doc-toggle" aria-expanded={docsAreOpen} onClick={() => setExpandedDocs((current) => docsAreOpen ? current.filter((id) => id !== event.id) : [...current, event.id])}>
+                          <span>▧ Dokumentasi</span><span>{docsAreOpen ? '⌃' : '⌄'}</span>
+                        </button>
+                        {docsAreOpen && (
+                          hasDocs ? (
                             <div className="history-doc-links">
                               {hasPhotoDoc && <a href={event.photo_documentation_url!} target="_blank" rel="noopener noreferrer">◎ Foto</a>}
                               {hasVideoDoc && <a href={event.video_documentation_url!} target="_blank" rel="noopener noreferrer">▶ Video</a>}
                             </div>
-                          )}
-                        </div>
-                      )}
+                          ) : <p className="history-doc-empty">Dokumentasi belum tersedia.</p>
+                        )}
+                      </div>
                     </div>
                   </article>
                 );
