@@ -651,8 +651,7 @@ export default function AdminPage() {
         <button type="button" className="admin-menu-trigger" aria-label="Open admin menu" aria-expanded={adminMenuOpen} onClick={() => setAdminMenuOpen((value) => !value)}>
           <span></span><span></span><span></span>
         </button>
-        <a href="/" className="brand-mark"><strong>Fun Game</strong><span>Mini Soccer</span></a>
-        <span className="admin-head-label">ADMIN</span>
+        <span className="admin-head-label">ADMIN CONSOLE</span>
       </header>
       {logged && adminMenuOpen && (
         <div className="admin-menu-backdrop" onClick={() => setAdminMenuOpen(false)}>
