@@ -2460,3 +2460,46 @@
   .home-section-card .home-featured-event{border-radius:15px}
   .home-section-card .home-history-grid{gap:10px}
 }
+
+
+/* Refine homepage cards: upcoming heading and event become one continuous surface. */
+.home-upcoming .home-section-card{
+  padding:18px 18px 16px;
+  border-color:#244638;
+  border-radius:24px;
+  background:#182E26;
+  box-shadow:0 9px 25px rgba(23,45,37,.12);
+}
+.home-upcoming .home-section-heading h2{color:#fff}
+.home-upcoming .home-section-heading p{color:#c0cec4}
+.home-upcoming .home-section-heading .home-eyebrow{color:#A3E635}
+.home-upcoming .home-featured-event{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.home-upcoming .home-featured-details{background:#182E26}
+.home-upcoming .home-state{
+  border-color:#496653;
+  background:#203b30;
+  color:#d0ddd2;
+}
+.home-upcoming .home-state strong{color:#fff}
+
+/* History cards use a soft green surface inside the white section container. */
+.home-history .home-history-card{
+  border-color:#e1e9dc;
+  background:#eff4e9;
+  box-shadow:0 4px 12px rgba(23,35,31,.045);
+}
+.home-history .home-history-card:hover{
+  background:#e9f1df;
+  box-shadow:0 8px 18px rgba(23,35,31,.08);
+}
+.home-history .home-history-info{background:transparent}
+@media(max-width:760px){
+  .home-upcoming .home-section-card{padding:13px 11px 11px;border-radius:20px}
+  .home-upcoming .home-section-heading{padding:5px 4px 8px}
+  .home-upcoming .home-featured-event{border-radius:0}
+}
