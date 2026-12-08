@@ -71,6 +71,25 @@ export default function Home() {
 
   useEffect(() => { const timer = setInterval(() => setClock(Date.now()), 30000); return () => clearInterval(timer); }, []);
 
+  // Reveal existing homepage sections gently as they enter the viewport.
+  useEffect(() => {
+    const page = document.querySelector('.home-page');
+    const targets = page?.querySelectorAll('[data-reveal]');
+    if (!page || !targets?.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    page.classList.add('motion-ready');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, []);
+
   // Refresh public participant counts periodically so slot availability stays current.
   useEffect(() => {
     const timer = setInterval(() => {
@@ -118,7 +137,7 @@ export default function Home() {
           <a className="home-admin-link" href="/admin">↗ <span>Admin</span></a>
         </header>
 
-        <section className="home-hero">
+        <section className="home-hero" data-reveal="hero">
           <div className="home-hero-copy">
             <span className="home-eyebrow">MATCHDAY • EVENT</span>
             <h1>FUN GAME<br /><em>MINI SOCCER</em></h1>
@@ -127,13 +146,13 @@ export default function Home() {
           <div className="home-hero-watermark" aria-hidden="true">⚽</div>
         </section>
 
-        <section className="home-section home-upcoming" id="upcoming">
+        <section className="home-section home-upcoming" id="upcoming" data-reveal="section">
           <div className="home-section-heading">
             <div><span className="home-eyebrow">UPCOMING MATCHES</span><h2>Event Berikutnya</h2><p>Jadwal pertandingan mendatang.</p></div>
             <a href="/event">Lihat Semua Event <span>→</span></a>
           </div>
           {loading ? <div className="home-state">Memuat event...</div> : error ? <div className="home-state">{error}</div> : featured ? (
-            <article className="home-featured-event">
+            <article className="home-featured-event" data-reveal="card">
               <a href={`/event/${featured.slug}`} className="home-featured-image" aria-label={`Lihat ${featured.title}`}>
                 <EventArtwork event={featured} />
               </a>
@@ -169,7 +188,7 @@ export default function Home() {
           )}
         </section>
 
-        <section className="home-section home-history" id="history">
+        <section className="home-section home-history" id="history" data-reveal="section">
           <div className="home-section-heading">
             <div><span className="home-eyebrow">PAST MATCHES</span><h2>Riwayat Event</h2><p>Dokumentasi pertandingan sebelumnya.</p></div>
             <a href="/event">Lihat Semua <span>→</span></a>
@@ -177,7 +196,7 @@ export default function Home() {
           {loading ? <div className="home-state">Memuat riwayat event...</div> : history.length ? (
             <div className="home-history-grid">
               {history.slice(0, 3).map((event) => (
-                <a className="home-history-card" href={`/event/${event.slug}`} key={event.id}>
+                <a className="home-history-card" href={`/event/${event.slug}`} key={event.id} data-reveal="history-card">
                   <EventArtwork event={event} />
                   <div className="home-history-info">
                     <span className={`home-completed-pill ${getEventLifecycle(event) === 'cancelled' ? 'is-cancelled' : ''}`}>{getEventLifecycle(event) === 'cancelled' ? 'Cancelled' : 'Completed'}</span>
@@ -193,7 +212,7 @@ export default function Home() {
         </section>
 
 
-        <footer className="home-footer"><strong>FUN GAME <em>MINI SOCCER</em></strong><span>MINI SOCCER EVENTS · EST. 2026</span></footer>
+        <footer className="home-footer" data-reveal="footer"><strong>FUN GAME <em>MINI SOCCER</em></strong><span>MINI SOCCER EVENTS · EST. 2026</span></footer>
       </div>
     </main>
   );
