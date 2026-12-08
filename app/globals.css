@@ -1753,3 +1753,127 @@
   }
   .event-documentation-button{width:100%;min-width:0}
 }
+
+
+/* Option A — clean editorial hero: white card, ball artwork, lime motion accents. */
+.home-hero{
+  min-height:0;
+  margin-top:18px;
+  padding:38px 4.5%;
+  border:1px solid #e5e9e2;
+  border-radius:22px;
+  background:linear-gradient(112deg,#fff 0%,#fff 62%,#f7faf3 100%);
+  color:#172d25;
+  box-shadow:0 8px 24px rgba(23,45,37,.055);
+}
+.home-hero:before{
+  display:block;
+  background:radial-gradient(circle at 83% 48%,rgba(184,243,106,.15),transparent 35%);
+}
+.home-hero:after{
+  content:'';
+  position:absolute;
+  z-index:1;
+  right:-30px;
+  bottom:-46px;
+  width:250px;
+  height:105px;
+  border-top:15px solid #b8f36a;
+  border-radius:55% 0 0 0;
+  transform:rotate(-13deg);
+  opacity:.82;
+  pointer-events:none;
+}
+.home-hero-copy{max-width:650px}
+.home-hero h1{color:#172d25}
+.home-hero h1 em{color:#58a916}
+.home-hero p{color:#52635a}
+.home-hero-watermark{
+  right:3%;
+  top:47%;
+  color:#315a3e;
+  opacity:.16;
+  filter:none;
+  font-size:clamp(155px,22vw,250px);
+}
+@media(max-width:760px){
+  .home-hero{
+    min-height:0;
+    margin-top:13px;
+    padding:30px 20px 28px;
+    border-radius:19px;
+  }
+  .home-hero-copy{max-width:100%;padding-right:0}
+  .home-hero h1{
+    position:relative;
+    z-index:2;
+    max-width:90%;
+    font-size:clamp(46px,11.4vw,62px);
+    margin:15px 0 13px;
+    letter-spacing:-.8px;
+  }
+  .home-hero h1 em{color:#58a916}
+  .home-hero p{
+    position:relative;
+    z-index:2;
+    max-width:310px;
+    color:#52635a;
+    font-size:12px;
+    line-height:1.65;
+  }
+  .home-hero-watermark{
+    right:-34px;
+    top:46%;
+    font-size:145px;
+    opacity:.13;
+  }
+  .home-hero:after{
+    right:-46px;
+    bottom:-40px;
+    width:190px;
+    height:80px;
+    border-top-width:11px;
+  }
+}
+
+/* Give the documentation title and supporting line room to breathe. */
+.event-documentation-heading{
+  align-items:flex-start;
+  gap:14px;
+  margin-bottom:17px;
+}
+.event-documentation-heading>div{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+  padding-top:2px;
+}
+.event-documentation-heading h2{
+  line-height:1.12;
+  letter-spacing:-.25px;
+}
+.event-documentation-heading p{
+  margin:0;
+  line-height:1.5;
+}
+@media(max-width:640px){
+  .event-documentation-heading{gap:12px;margin-bottom:16px}
+  .event-documentation-heading>div{gap:7px;padding-top:3px}
+  .event-documentation-heading h2{font-size:17px;line-height:1.15}
+  .event-documentation-heading p{font-size:11px;line-height:1.5}
+}
+
+/* Pull the homepage footer closer to the last event card. */
+.home-page{padding-bottom:8px}
+.home-history{padding-top:34px}
+.home-footer{
+  min-height:54px;
+  margin-top:5px;
+  padding-top:8px;
+  padding-bottom:8px;
+}
+@media(max-width:760px){
+  .home-history{padding-top:30px}
+  .home-footer{min-height:50px;margin-top:2px;gap:4px;padding:7px 4%}
+}
