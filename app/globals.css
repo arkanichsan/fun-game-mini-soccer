@@ -2503,3 +2503,38 @@
   .home-upcoming .home-section-heading{padding:5px 4px 8px}
   .home-upcoming .home-featured-event{border-radius:0}
 }
+
+
+/* Homepage polish: soften the top corners of the upcoming venue photo. */
+.home-upcoming .home-featured-image{
+  display:block;
+  overflow:hidden;
+  border-radius:22px 22px 0 0;
+}
+.home-upcoming .home-featured-image img,
+.home-upcoming .home-featured-image picture{
+  border-radius:22px 22px 0 0;
+}
+
+/* Warm sand history cards add variety while preserving the green brand palette. */
+.home-history .home-history-card{
+  border:1px solid #efdfbd!important;
+  border-radius:18px!important;
+  background:#F8EED8!important;
+  box-shadow:0 4px 12px rgba(116,84,39,.07)!important;
+}
+.home-history .home-history-card:hover{
+  background:#F4E5C5!important;
+  box-shadow:0 8px 18px rgba(116,84,39,.12)!important;
+}
+.home-history .home-history-info h3{color:#18372a}
+.home-history .home-history-info p{color:#796b55}
+.home-history .home-history-info p svg,
+.home-history .home-history-info .history-icon{color:#A77B3F}
+.home-history .home-history-link{color:#8e642e}
+@media(max-width:760px){
+  .home-upcoming .home-featured-image{border-radius:17px 17px 0 0}
+  .home-upcoming .home-featured-image img,
+  .home-upcoming .home-featured-image picture{border-radius:17px 17px 0 0}
+  .home-history .home-history-card{border-radius:15px!important}
+}
