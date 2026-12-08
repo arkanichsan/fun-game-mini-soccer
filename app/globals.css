@@ -1689,3 +1689,67 @@
   .event-documentation-button>b{font-size:11px}
   .event-documentation-button>i{font-size:13px}
 }
+
+
+/* Homepage hero: bring back a light sage/lime card for a stronger visual anchor. */
+.home-hero{
+  min-height:0;
+  margin-top:18px;
+  padding:38px 4.5%;
+  border:1px solid #dce9d2;
+  border-radius:22px;
+  background:linear-gradient(125deg,#edf6e7 0%,#e5f0dc 58%,#f3f7ed 100%);
+  color:#172d25;
+  box-shadow:0 10px 26px rgba(45,76,43,.055);
+}
+.home-hero:before{
+  display:block;
+  background:radial-gradient(circle at 88% 42%,rgba(184,243,106,.22),transparent 34%);
+}
+.home-hero-copy{max-width:650px}
+.home-hero h1{color:#172d25}
+.home-hero h1 em{color:#78ae39}
+.home-hero p{color:#5f7065}
+.home-hero-watermark{right:3%;color:#7da85a;opacity:.12;filter:none}
+@media(max-width:760px){
+  .home-hero{
+    min-height:0;
+    margin-top:13px;
+    padding:30px 20px 28px;
+    border-radius:19px;
+    align-items:center;
+  }
+  .home-hero-copy{max-width:100%}
+  .home-hero h1{font-size:clamp(47px,11.5vw,62px);margin:15px 0 13px;color:#172d25}
+  .home-hero h1 em{color:#78ae39}
+  .home-hero p{max-width:310px;color:#5f7065;font-size:12px}
+  .home-hero-watermark{right:-27px;top:48%;font-size:150px;opacity:.10}
+}
+
+/* Align documentation panel with the facility and participant panels. */
+.event-documentation-public{
+  width:100%;
+  max-width:none;
+  margin:16px 0 0;
+  box-sizing:border-box;
+}
+.event-documentation-actions{
+  width:100%;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.event-documentation-button{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}
+@media(max-width:640px){
+  .event-documentation-public{
+    width:100%;
+    margin:16px 0 0;
+    padding:16px;
+  }
+  .event-documentation-actions{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .event-documentation-button{width:100%;min-width:0}
+}
