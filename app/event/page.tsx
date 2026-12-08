@@ -28,6 +28,38 @@ export default function EventDirectoryPage() {
   const [expandedDocs, setExpandedDocs] = useState<string[]>([]);
 
   useEffect(() => {
+    const page = document.querySelector('.directory-page');
+    if (!page || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    page.classList.add('motion-ready');
+    if (!('IntersectionObserver' in window)) {
+      page.querySelectorAll('[data-reveal]').forEach((target) => target.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    const observeTargets = (root: ParentNode) => {
+      root.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((target) => observer.observe(target));
+    };
+    observeTargets(page);
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node instanceof HTMLElement) {
+          if (node.matches('[data-reveal]')) observer.observe(node);
+          observeTargets(node);
+        }
+      }));
+    });
+    mutations.observe(page, { childList: true, subtree: true });
+    return () => { mutations.disconnect(); observer.disconnect(); };
+  }, []);
+
+  useEffect(() => {
     let mounted = true;
     async function loadEvents() {
       try {
@@ -61,7 +93,7 @@ export default function EventDirectoryPage() {
   return (
     <main className="directory-page">
       <div className="directory-shell">
-        <section className="directory-hero">
+        <section className="directory-hero" data-reveal="hero">
           <div className="directory-hero-copy">
             <span className="directory-eyebrow">MINI SOCCER EVENTS</span>
             <h1>PILIH EVENT.<br /><em>GABUNG MAIN.</em></h1>
@@ -75,7 +107,7 @@ export default function EventDirectoryPage() {
         </section>
 
         <section className="directory-content">
-          <div className="directory-switcher" role="tablist" aria-label="Kategori event">
+          <div className="directory-switcher" data-reveal="switcher" role="tablist" aria-label="Kategori event">
             <button className={activeTab === 'ongoing' ? 'active' : ''} onClick={() => { trackPageView('ongoing_tab'); setActiveTab('ongoing'); }} role="tab" aria-selected={activeTab === 'ongoing'}>
               <span className="switch-icon">◷</span> ONGOING EVENT <b>{ongoing.length}</b>
             </button>
@@ -84,7 +116,7 @@ export default function EventDirectoryPage() {
             </button>
           </div>
 
-          <div className="directory-section-heading">
+          <div className="directory-section-heading" data-reveal="heading">
             <div>
               <span className="directory-eyebrow">{activeTab === 'ongoing' ? 'UPCOMING MATCHES' : 'PAST MATCHES'}</span>
               <h2>{activeTab === 'ongoing' ? 'ONGOING EVENT' : 'HISTORY EVENT'}</h2>
@@ -118,7 +150,7 @@ export default function EventDirectoryPage() {
                 const docsAreOpen = expandedDocs.includes(event.id);
                 const coverImage = event.poster_image_url || event.event_images?.[0];
                 return activeTab === 'ongoing' ? (
-                  <article className="directory-event-card" key={event.id}>
+                  <article className="directory-event-card" key={event.id} data-reveal="event-card">
                     <div className={`directory-event-visual ${coverImage ? 'has-event-photo' : ''}`}>
                       {coverImage ? <img className="directory-event-photo" src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <><div className="visual-grid" /><span className="visual-ball">⚽</span></>}
                       <span className="history-venue-overlay"><b>⌖ {event.venue_name}</b><small>▦ {formatDate(event.event_date)}</small></span>
@@ -141,7 +173,7 @@ export default function EventDirectoryPage() {
                     <a className="directory-event-cta" href={`/event/${event.slug}`}>{isOpen ? 'LIHAT & GABUNG' : 'LIHAT DETAIL'} <span>↗</span></a>
                   </article>
                 ) : (
-                  <article className="directory-history-card" key={event.id}>
+                  <article className="directory-history-card" key={event.id} data-reveal="history-card">
                     <a className={`history-visual ${coverImage ? 'has-event-photo' : ''}`} href={`/event/${event.slug}`} aria-label={`Detail ${event.title}`}>
                       {coverImage ? <img src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <span className="history-visual-fallback">⚽</span>}
                       <span className="history-venue-overlay"><b>⌖ {event.venue_name}</b><small>▦ {formatDate(event.event_date)}</small></span>
@@ -176,7 +208,7 @@ export default function EventDirectoryPage() {
           )}
         </section>
 
-        <footer className="directory-footer">
+        <footer className="directory-footer" data-reveal="footer">
           <strong>FUN GAME <em>MINI SOCCER</em></strong>
           <span>BUILT FOR THE COMMUNITY · EST. 2026</span>
         </footer>

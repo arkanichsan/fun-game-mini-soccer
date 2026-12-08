@@ -2191,3 +2191,75 @@
   .home-featured-image img,.home-history-card .home-event-artwork img,
   .home-featured-bottom>a,.home-section-heading>a,.home-admin-link,.home-history-link{transition:none!important}
 }
+
+
+/* Event directory and participant registration motion. */
+.directory-page.motion-ready [data-reveal],
+.event-shell.motion-ready [data-reveal]{
+  opacity:0;
+  transform:translate3d(0,24px,0) scale(.99);
+  transition:opacity .72s cubic-bezier(.2,.7,.2,1),transform .82s cubic-bezier(.2,.7,.2,1);
+  will-change:opacity,transform;
+}
+.directory-page.motion-ready [data-reveal].is-visible,
+.event-shell.motion-ready [data-reveal].is-visible{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+}
+.directory-page.motion-ready [data-reveal="hero"],
+.event-shell.motion-ready [data-reveal="hero"]{transition-duration:.95s}
+.directory-page.motion-ready [data-reveal="switcher"],
+.directory-page.motion-ready [data-reveal="gallery"]{transition-delay:.08s}
+.directory-page.motion-ready [data-reveal="heading"],
+.event-shell.motion-ready [data-reveal="info"]{transition-delay:.12s}
+.directory-page.motion-ready [data-reveal="event-card"],
+.directory-page.motion-ready [data-reveal="history-card"],
+.event-shell.motion-ready [data-reveal="panel"],
+.event-shell.motion-ready [data-reveal="join"]{transition-delay:.1s}
+.directory-event-list .directory-event-card:nth-child(2),
+.directory-history-grid .directory-history-card:nth-child(2){transition-delay:.18s}
+.directory-event-list .directory-event-card:nth-child(3),
+.directory-history-grid .directory-history-card:nth-child(3){transition-delay:.26s}
+.directory-event-list .directory-event-card:nth-child(4),
+.directory-history-grid .directory-history-card:nth-child(4){transition-delay:.34s}
+.event-shell.motion-ready .players li:nth-child(2){transition-delay:.06s}
+.event-shell.motion-ready .players li:nth-child(3){transition-delay:.12s}
+.event-shell.motion-ready .players li:nth-child(4){transition-delay:.18s}
+.event-shell.motion-ready .players li:nth-child(5){transition-delay:.24s}
+.directory-hero-mark{animation:directory-ball-float 5.8s ease-in-out infinite}
+@keyframes directory-ball-float{
+  0%,100%{translate:0 0;rotate:-18deg}
+  50%{translate:0 -13px;rotate:-12deg}
+}
+.directory-event-visual img,.history-visual img,.event-photo-main img{
+  transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .6s ease;
+}
+.directory-event-card,.directory-history-card,.event-shell .panel,.event-shell .join-card{
+  transition:transform .28s ease,box-shadow .28s ease;
+}
+@media(hover:hover){
+  .directory-event-card:hover,.directory-history-card:hover,
+  .event-shell .panel:hover,.event-shell .join-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(23,35,31,.09);
+  }
+  .directory-event-card:hover .directory-event-visual img,
+  .directory-history-card:hover .history-visual img{transform:scale(1.045)}
+}
+.directory-switcher button,.directory-event-cta,.event-photo-nav,.event-photo-thumbs button,
+.event-shell .button{transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
+.directory-switcher button:active,.directory-event-cta:active,
+.event-photo-nav:active,.event-photo-thumbs button:active,.event-shell .button:active{
+  transform:scale(.97);
+}
+@media(prefers-reduced-motion:reduce){
+  .directory-page.motion-ready [data-reveal],
+  .event-shell.motion-ready [data-reveal]{
+    opacity:1!important;transform:none!important;transition:none!important;will-change:auto;
+  }
+  .directory-hero-mark{animation:none!important}
+  .directory-event-visual img,.history-visual img,.event-photo-main img,
+  .directory-event-card,.directory-history-card,.event-shell .panel,.event-shell .join-card,
+  .directory-switcher button,.directory-event-cta,.event-photo-nav,.event-photo-thumbs button,
+  .event-shell .button{transition:none!important}
+}

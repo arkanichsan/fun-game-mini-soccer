@@ -68,6 +68,39 @@ export default function EventPage() {
   }
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = document.querySelector('.event-shell');
+    if (!root) return;
+    root.classList.add('motion-ready');
+    if (!('IntersectionObserver' in window)) {
+      root.querySelectorAll('[data-reveal]').forEach((target) => target.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -18px 0px' });
+    const observeTargets = (scope: ParentNode) => {
+      scope.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((target) => observer.observe(target));
+    };
+    observeTargets(root);
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node instanceof HTMLElement) {
+          if (node.matches('[data-reveal]')) observer.observe(node);
+          observeTargets(node);
+        }
+      }));
+    });
+    mutations.observe(root, { childList: true, subtree: true });
+    return () => { mutations.disconnect(); observer.disconnect(); };
+  }, [loading]);
+
+  useEffect(() => {
     trackPageView('event_detail', slug);
     refresh();
     const t = setInterval(refresh, 5000);
@@ -155,7 +188,7 @@ export default function EventPage() {
 
   return (
     <main className="event-shell">
-      <header className="event-hero">
+      <header className="event-hero" data-reveal="hero">
         <div className="topline">
           <span className="brand-mark">FG / MATCHDAY</span>
           <span className="status">
@@ -169,7 +202,7 @@ export default function EventPage() {
         </div>
 
           {!!event.event_images?.length && (
-            <div className="event-photo-gallery" aria-label="Galeri foto lapangan">
+            <div className="event-photo-gallery" data-reveal="gallery" aria-label="Galeri foto lapangan">
               <div className="event-photo-main">
                 <img src={event.event_images[Math.min(activeGalleryImage, event.event_images.length - 1)]} alt={`Foto lapangan ${activeGalleryImage + 1}`} />
                 <span className="event-photo-counter">{activeGalleryImage + 1} / {event.event_images.length}</span>
@@ -183,7 +216,7 @@ export default function EventPage() {
           )}
 
         {/* Match information follows the field photo gallery. */}
-        <div className="hero-match-info">
+        <div className="hero-match-info" data-reveal="info">
           <div className="hero-match-row">
             <span className="hero-match-icon" aria-hidden="true">▦</span>
             <div>
@@ -223,7 +256,7 @@ export default function EventPage() {
           </div>
         </div>
 
-        <div className="hero-stats">
+        <div className="hero-stats" data-reveal="stats">
           <div>
             <b>
               {people.length}
@@ -238,8 +271,8 @@ export default function EventPage() {
         </div>
       </header>
 
-      <section className="facility-section">
-        <article className="panel">
+      <section className="facility-section" data-reveal="section">
+        <article className="panel" data-reveal="panel">
           <div className="section-heading">
             <span className="number">01</span>
             <h2>Fasilitas</h2>
@@ -260,7 +293,7 @@ export default function EventPage() {
       </section>
 
       {(event.photo_documentation_url || event.video_documentation_url) && (
-        <section className="event-documentation-public">
+        <section className="event-documentation-public" data-reveal="section">
           <div className="event-documentation-heading"><span className="number">02</span><div><h2>Dokumentasi Event</h2><p>Lihat keseruan pertandingan ini.</p></div></div>
           <div className="event-documentation-actions">
             {event.photo_documentation_url && <a className="event-documentation-button photo" href={event.photo_documentation_url} target="_blank" rel="noopener noreferrer"><span>▧</span><b>Foto</b><small>Foto pertandingan</small><i>↗</i></a>}
@@ -269,9 +302,9 @@ export default function EventPage() {
         </section>
       )}
 
-      <section className="content-grid">
+      <section className="content-grid" data-reveal="content">
         <div className="main-column">
-          <article className="panel">
+          <article className="panel" data-reveal="panel">
             <div className="section-heading">
               <span className="number">03</span>
               <h2>Daftar peserta</h2>
@@ -302,7 +335,7 @@ export default function EventPage() {
             {players.length ? (
               <ol className="players">
                 {players.map((p, i) => (
-                  <li key={p.id}>
+                  <li key={p.id} data-reveal="participant">
                     <span className="player-no">
                       {String(i + 1).padStart(2, '0')}
                     </span>
@@ -328,7 +361,7 @@ export default function EventPage() {
             {keepers.length ? (
               <ol className="players">
                 {keepers.map((p, i) => (
-                  <li key={p.id}>
+                  <li key={p.id} data-reveal="participant">
                     <span className="player-no">
                       {String(i + 1).padStart(2, '0')}
                     </span>
@@ -362,7 +395,7 @@ export default function EventPage() {
                     <div className="public-waiting-group">
                       <b>PEMAIN ({waitingPlayers.length})</b>
                       <ol>
-                        {waitingPlayers.map((p, i) => <li key={p.id}><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><small>{p.paid ? 'SUDAH BAYAR' : 'MENUNGGU SLOT'}</small></li>)}
+                        {waitingPlayers.map((p, i) => <li key={p.id} data-reveal="participant"><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><small>{p.paid ? 'SUDAH BAYAR' : 'MENUNGGU SLOT'}</small></li>)}
                       </ol>
                     </div>
                   )}
@@ -370,7 +403,7 @@ export default function EventPage() {
                     <div className="public-waiting-group">
                       <b>KIPER ({waitingKeepers.length})</b>
                       <ol>
-                        {waitingKeepers.map((p, i) => <li key={p.id}><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><small>{p.paid ? 'SUDAH BAYAR' : 'MENUNGGU SLOT'}</small></li>)}
+                        {waitingKeepers.map((p, i) => <li key={p.id} data-reveal="participant"><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><small>{p.paid ? 'SUDAH BAYAR' : 'MENUNGGU SLOT'}</small></li>)}
                       </ol>
                     </div>
                   )}
@@ -381,7 +414,7 @@ export default function EventPage() {
         </div>
 
         <aside className="side-column">
-          {registrationAvailable ? <article className="join-card">
+          {registrationAvailable ? <article className="join-card" data-reveal="join">
             <span className="eyebrow">SECURE YOUR SPOT</span>
             <h2>
               Join the
@@ -455,7 +488,7 @@ export default function EventPage() {
         </aside>
       </section>
 
-      <footer className="event-footer">
+      <footer className="event-footer" data-reveal="footer">
         FUN GAME MINI SOCCER <span>MINI SOCCER EVENTS</span>
       </footer>
     </main>
