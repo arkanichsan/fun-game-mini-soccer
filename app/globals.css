@@ -2554,3 +2554,132 @@
   color:#8e642e!important;
 }
 .home-history .home-history-link{color:#8e642e!important}
+
+
+/* Past event cards: horizontal venue-photo layout inspired by the supplied reference. */
+.home-history .home-section-heading>a{
+  padding:12px 17px!important;
+  border-radius:999px!important;
+  background:#A77B3F!important;
+  color:#fff!important;
+  box-shadow:0 4px 10px rgba(116,84,39,.16);
+}
+.home-history .home-section-heading>a span{color:#fff!important}
+.home-history-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:14px!important;
+}
+.home-history .home-history-card{
+  display:grid!important;
+  grid-template-columns:minmax(112px,32%) minmax(0,1fr) 48px;
+  align-items:center;
+  gap:14px;
+  min-height:150px;
+  padding:10px;
+  border:1px solid #efdfbd!important;
+  border-radius:20px!important;
+  background:#F8EED8!important;
+  box-shadow:0 4px 12px rgba(116,84,39,.07)!important;
+}
+.home-history .home-history-card>.home-event-artwork{
+  width:100%;
+  height:128px!important;
+  min-height:128px!important;
+  padding:0;
+  border-radius:16px;
+  overflow:hidden;
+}
+.home-history .home-history-card>.home-event-artwork .home-artwork-shade{display:none}
+.home-history .home-history-info{
+  min-width:0;
+  padding:8px 0!important;
+  background:transparent!important;
+}
+.home-history .home-history-info h3{
+  margin:0 0 10px!important;
+  color:#18372a!important;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(19px,2.2vw,27px)!important;
+  line-height:1.02;
+}
+.home-history .home-history-info p{
+  display:flex;
+  gap:9px;
+  margin:7px 0!important;
+  color:#796b55!important;
+  font-size:12px!important;
+  line-height:1.35;
+}
+.home-history .home-history-info p span{
+  flex:0 0 15px;
+  color:#A77B3F;
+  font-weight:800;
+}
+.home-history .home-history-arrow{
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:#F0D59E;
+  color:#8e642e;
+  font-size:25px;
+  font-weight:700;
+  transition:transform .2s ease,background .2s ease;
+}
+.home-history .home-history-card:hover .home-history-arrow{
+  transform:translateX(3px);
+  background:#e9c77f;
+}
+.home-history .home-cancelled-pill{
+  display:inline-flex;
+  width:fit-content;
+  margin-bottom:6px;
+  padding:4px 8px;
+  border-radius:99px;
+  background:#f5dfd5;
+  color:#9b4937;
+  font-size:9px;
+  font-weight:900;
+}
+@media(max-width:760px){
+  .home-history .home-section-heading>a{
+    padding:10px 13px!important;
+    font-size:10px;
+  }
+  .home-history-grid{gap:10px!important}
+  .home-history .home-history-card{
+    grid-template-columns:minmax(100px,36%) minmax(0,1fr) 34px;
+    gap:10px;
+    min-height:122px;
+    padding:8px;
+    border-radius:16px!important;
+  }
+  .home-history .home-history-card>.home-event-artwork{
+    height:104px!important;
+    min-height:104px!important;
+    border-radius:12px;
+  }
+  .home-history .home-history-info{padding:5px 0!important}
+  .home-history .home-history-info h3{
+    margin-bottom:7px!important;
+    font-size:clamp(16px,4.2vw,20px)!important;
+    overflow-wrap:anywhere;
+  }
+  .home-history .home-history-info p{
+    gap:6px;
+    margin:5px 0!important;
+    font-size:10px!important;
+  }
+  .home-history .home-history-arrow{
+    width:32px;
+    height:32px;
+    font-size:19px;
+  }
+}
+@media(max-width:380px){
+  .home-history .home-history-card{grid-template-columns:94px minmax(0,1fr) 30px;gap:8px}
+  .home-history .home-history-card>.home-event-artwork{height:96px!important;min-height:96px!important}
+  .home-history .home-history-info h3{font-size:15px!important}
+  .home-history .home-history-info p{font-size:9px!important}
+}

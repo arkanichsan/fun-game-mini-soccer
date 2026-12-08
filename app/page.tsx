@@ -226,12 +226,12 @@ export default function Home() {
                   <a className="home-history-card" href={`/event/${event.slug}`} key={event.id} data-reveal="history-card">
                     <EventArtwork event={event} />
                     <div className="home-history-info">
-                      <span className={`home-completed-pill ${getEventLifecycle(event) === 'cancelled' ? 'is-cancelled' : ''}`}>{getEventLifecycle(event) === 'cancelled' ? 'Cancelled' : 'Completed'}</span>
+                      {getEventLifecycle(event) === 'cancelled' && <span className="home-cancelled-pill">Cancelled</span>}
                       <h3>{event.title}</h3>
-                      <p>▦ {formatDate(event.event_date)}</p>
-                      <p>⌖ {event.venue_name}</p>
-                      <span className="home-history-link">Lihat detail →</span>
+                      <p><span aria-hidden="true">▦</span> {formatDate(event.event_date)}</p>
+                      <p><span aria-hidden="true">⌖</span> {event.venue_name}</p>
                     </div>
+                    <span className="home-history-arrow" aria-hidden="true">→</span>
                   </a>
                 ))}
               </div>
