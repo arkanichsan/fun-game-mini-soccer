@@ -3,6 +3,7 @@
 
 import SlotUpdateGenerator from './SlotUpdateGenerator';
 import FinancialPanel from './FinancialPanel';
+import { getEventLifecycle } from '@/lib/event-status';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 
 function AdminActionIcon({ name }: { name: string }) {
@@ -550,6 +551,15 @@ export default function AdminPage() {
     }
   }
 
+  async function setEventCancelled(eventId: string, cancelled: boolean) {
+    const action = cancelled ? 'restore this event schedule' : 'cancel this event';
+    if (!confirm(`Are you sure you want to ${action}?`)) return;
+    const response = await fetch(`/api/admin/events/${eventId}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lifecycle_status: cancelled ? 'scheduled' : 'cancelled' }) });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) { setError(result.error || 'Failed to update event status.'); return; }
+    await loadEvents();
+  }
+
   async function deleteEvent(eventId: string, title: string) {
     if (!confirm(`Delete event "${title}" and all of its participant data? This action cannot be undone.`)) return;
 
@@ -646,10 +656,10 @@ export default function AdminPage() {
   const totalCapacity =
     Number(form.player_capacity || 0) +
     Number(form.goalkeeper_capacity || 0);
-  const todayDate = new Date().toLocaleDateString('en-CA');
-  const visibleEvents = events.filter((ev) => showArchivedEvents
-    ? String(ev.event_date || '') < todayDate
-    : String(ev.event_date || '') >= todayDate);
+  const visibleEvents = events.filter((ev) => {
+    const lifecycle = getEventLifecycle(ev);
+    return showArchivedEvents ? lifecycle === 'completed' || lifecycle === 'cancelled' : lifecycle === 'upcoming' || lifecycle === 'ongoing';
+  });
 
   return (
     <main className="admin-shell">
@@ -964,19 +974,21 @@ export default function AdminPage() {
           {visibleEvents.length === 0 ? (
             <div className="admin-empty-events">{showArchivedEvents ? 'No completed events yet.' : 'No upcoming or active events yet.'}</div>
           ) : visibleEvents.map((ev) => {
-            const isOngoing = String(ev.event_date || '') >= todayDate;
+            const lifecycle = getEventLifecycle(ev);
+            const isOngoing = lifecycle === 'upcoming' || lifecycle === 'ongoing';
+            const isCancelled = lifecycle === 'cancelled';
             const isArchivedExpanded = expandedArchivedEvents.includes(ev.id);
-            const showEventControls = isOngoing || isArchivedExpanded;
+            const showEventControls = isOngoing || isArchivedExpanded || isCancelled;
             return (
             <div className={`event-admin-card event-admin-card-premium ${!isOngoing ? 'event-admin-card-archived' : ''}`} key={ev.id}>
               <div className="event-card-hero">
-                {!!ev.event_images?.[0] && <img className="event-card-cover" src={ev.event_images[0]} alt="" />}
+                {!!(ev.poster_image_url || ev.event_images?.[0]) && <img className="event-card-cover" src={ev.poster_image_url || ev.event_images?.[0]} alt="" />}
                 <div className="event-card-hero-shade" />
                 <div className="event-card-hero-content">
                   <span className="event-card-kicker">FUN GAME</span>
                   <div className="event-card-hero-title">{ev.title}</div>
                   <span className={`event-card-status ${!isOngoing ? 'is-closed' : 'is-open'}`}>
-                    <i />{!isOngoing ? 'CLOSED' : 'OPEN'}
+                    <i />{isCancelled ? 'CANCELLED' : lifecycle === 'completed' ? 'COMPLETED' : lifecycle === 'ongoing' ? 'ONGOING' : ev.status === 'open' ? 'UPCOMING · OPEN' : 'UPCOMING · CLOSED'}
                   </span>
                 </div>
                 <span className="event-card-stripes" aria-hidden="true"><i /><i /><i /></span>
@@ -1226,6 +1238,10 @@ export default function AdminPage() {
                 </>
                 )}
 
+                {(isOngoing || isCancelled) && <button type="button" className={`admin-action-button admin-card-action ${isCancelled ? 'action-edit' : 'danger-action'}`} onClick={() => setEventCancelled(ev.id, !isCancelled)}>
+                  <AdminActionIcon name="close" />
+                  <span>{isCancelled ? 'Restore Event' : 'Cancel Event'}</span>
+                </button>}
                 <button
                   type="button"
                   className="admin-action-button admin-card-action action-delete danger-action"

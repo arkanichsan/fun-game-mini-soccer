@@ -1579,3 +1579,24 @@
 .admin-poster-preview{display:flex;align-items:flex-start;gap:12px;margin:8px 0 18px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#f8faf5}
 .admin-poster-preview img{width:132px;max-height:170px;object-fit:cover;border-radius:8px;background:#e7ece3}
 .admin-poster-preview button{border:0;border-radius:8px;padding:8px 10px;background:#fff0ed;color:#a4493c;font-size:10px;font-weight:800;cursor:pointer}
+
+/* Public event documentation block */
+.event-documentation-public{width:min(100% - 40px,1180px);margin:22px auto 0;padding:22px;border:1px solid #e0e7dc;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(23,45,37,.045)}
+.event-documentation-heading{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.event-documentation-heading .number{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#e8f2dc;color:#456b2d;font-weight:900}
+.event-documentation-heading h2{margin:0;color:#172d25;font-size:20px}
+.event-documentation-heading p{margin:3px 0 0;color:#78827c;font-size:11px}
+.event-documentation-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.event-documentation-button{position:relative;min-height:94px;display:grid;grid-template-columns:42px 1fr 18px;grid-template-rows:auto auto;align-items:center;column-gap:12px;padding:15px;border:1px solid #dfe7d8;border-radius:13px;background:#f7faf3;color:#172d25}
+.event-documentation-button>span{grid-row:1/3;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e5f1d8;color:#426b2c;font-size:21px}
+.event-documentation-button>b{align-self:end;font-size:14px}
+.event-documentation-button>small{align-self:start;color:#78827c;font-size:10px}
+.event-documentation-button>i{grid-column:3;grid-row:1/3;color:#668c42;font-size:16px;font-style:normal}
+.event-documentation-button.video>span{background:#e8eee8;color:#172d25}
+.event-status-card{min-height:220px;display:flex;flex-direction:column;justify-content:center}
+.event-status-card h2{margin:14px 0 8px}
+.event-status-card p{line-height:1.6}
+.home-open-pill.is-closed{background:#f3e9d8;color:#88642d}
+.home-open-pill.is-closed i{background:#c69b50}
+.home-completed-pill.is-cancelled{background:#fae6e2;color:#a4493c}
+@media(max-width:640px){.event-documentation-public{width:calc(100% - 28px);margin-top:16px;padding:16px}.event-documentation-actions{gap:9px}.event-documentation-button{min-height:84px;grid-template-columns:34px 1fr 12px;gap:8px;padding:11px}.event-documentation-button>span{width:34px;height:34px;font-size:17px}.event-documentation-button>b{font-size:12px}.event-documentation-button>small{font-size:9px}.event-documentation-heading h2{font-size:18px}}

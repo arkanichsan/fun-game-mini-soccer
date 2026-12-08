@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { trackPageView } from '@/lib/analytics';
+import { getEventLifecycle } from '@/lib/event-status';
 
 type EventItem = {
   id: string; slug: string; title: string; event_date: string; start_time: string;
@@ -9,7 +10,7 @@ type EventItem = {
   event_images?: string[] | null; poster_image_url?: string | null; photo_documentation_url?: string | null;
   video_documentation_url?: string | null; maps_url?: string | null;
   capacity: number; player_capacity?: number; goalkeeper_capacity?: number;
-  fee?: string | null; status: string; participant_count: number;
+  fee?: string | null; status: string; lifecycle_status?: string | null; participant_count: number;
   waiting_count: number; player_count: number; goalkeeper_count: number;
 };
 
@@ -45,15 +46,15 @@ export default function EventDirectoryPage() {
     return () => { mounted = false; };
   }, []);
 
-  const today = new Date();
-  const todayKey = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const [clock, setClock] = useState(Date.now());
+  useEffect(() => { const timer = setInterval(() => setClock(Date.now()), 30000); return () => clearInterval(timer); }, []);
   const { ongoing, history } = useMemo(() => {
-    const active = events.filter((event) => event.status === 'open' && event.event_date >= todayKey)
+    const active = events.filter((event) => ['upcoming', 'ongoing'].includes(getEventLifecycle(event)))
       .sort((a, b) => a.event_date.localeCompare(b.event_date));
-    const past = events.filter((event) => event.status !== 'open' || event.event_date < todayKey)
+    const past = events.filter((event) => ['completed', 'cancelled'].includes(getEventLifecycle(event)))
       .sort((a, b) => b.event_date.localeCompare(a.event_date));
     return { ongoing: active, history: past };
-  }, [events, todayKey]);
+  }, [events, clock]);
 
   const visibleEvents = activeTab === 'ongoing' ? ongoing : history;
 
@@ -62,13 +63,13 @@ export default function EventDirectoryPage() {
       <div className="directory-shell">
         <section className="directory-hero">
           <div className="directory-hero-copy">
-            <span className="directory-eyebrow">MATCHDAY / COMMUNITY</span>
+            <span className="directory-eyebrow">MINI SOCCER EVENTS</span>
             <h1>PILIH EVENT.<br /><em>GABUNG MAIN.</em></h1>
             <p>Lihat pertandingan yang sedang dibuka atau nostalgia lewat event yang sudah selesai.</p>
           </div>
           <div className="directory-hero-mark" aria-hidden="true">⚽</div>
           <div className="directory-hero-bottom">
-            <span>BUILT FOR THE COMMUNITY</span>
+            <span>MINI SOCCER EVENTS</span>
             <span>PLAY TOGETHER · STAY CONNECTED</span>
           </div>
         </section>
@@ -108,7 +109,9 @@ export default function EventDirectoryPage() {
                 const capacity = event.capacity || ((event.player_capacity || 0) + (event.goalkeeper_capacity || 0));
                 const filled = event.participant_count || 0;
                 const percentage = capacity > 0 ? Math.min(100, Math.round((filled / capacity) * 100)) : 0;
-                const isOpen = event.status === 'open' && event.event_date >= todayKey;
+                const lifecycle = getEventLifecycle(event);
+                const isOpen = event.status === 'open' && lifecycle === 'upcoming';
+                const eventLabel = lifecycle === 'cancelled' ? 'EVENT DIBATALKAN' : lifecycle === 'completed' ? 'EVENT COMPLETED' : lifecycle === 'ongoing' ? 'MATCH IN PROGRESS' : isOpen ? 'PENDAFTARAN DIBUKA' : 'PENDAFTARAN DITUTUP';
                 const hasPhotoDoc = Boolean(event.photo_documentation_url?.trim());
                 const hasVideoDoc = Boolean(event.video_documentation_url?.trim());
                 const hasDocs = hasPhotoDoc || hasVideoDoc;
@@ -121,7 +124,7 @@ export default function EventDirectoryPage() {
                       <span className="history-venue-overlay"><b>⌖ {event.venue_name}</b><small>▦ {formatDate(event.event_date)}</small></span>
                     </div>
                     <div className="directory-event-info">
-                      <div className="directory-event-status"><i /> {isOpen ? 'PENDAFTARAN DIBUKA' : 'PENDAFTARAN DITUTUP'}</div>
+                      <div className="directory-event-status"><i /> {eventLabel}</div>
                       <h3>{event.title}</h3>
                       <div className="directory-meta"><span>▦</span>{formatDate(event.event_date)}</div>
                       <div className="directory-meta"><span>◷</span>{event.start_time.slice(0, 5)}{event.end_time ? ` – ${event.end_time.slice(0, 5)}` : ''} WIB</div>
@@ -135,7 +138,7 @@ export default function EventDirectoryPage() {
                       <div className="directory-progress"><span style={{ width: `${percentage}%` }} /></div>
                       <div className="directory-progress-caption">{percentage}% TERISI</div>
                     </div>
-                    <a className="directory-event-cta" href={`/event/${event.slug}`}>LIHAT & GABUNG <span>↗</span></a>
+                    <a className="directory-event-cta" href={`/event/${event.slug}`}>{isOpen ? 'LIHAT & GABUNG' : 'LIHAT DETAIL'} <span>↗</span></a>
                   </article>
                 ) : (
                   <article className="directory-history-card" key={event.id}>
@@ -145,7 +148,7 @@ export default function EventDirectoryPage() {
                     </a>
                     <div className="history-info">
                       <a className="history-card-detail" href={`/event/${event.slug}`}>
-                        <span className="history-badge">✓ SELESAI</span>
+                        <span className="history-badge">{lifecycle === 'cancelled' ? 'CANCELLED' : '✓ SELESAI'}</span>
                         <h3>{event.title}</h3>
                         <p>▦ {formatDate(event.event_date)}</p>
                         <p>♙ {filled} PESERTA</p>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { trackPageView } from '@/lib/analytics';
+import { getEventLifecycle } from '@/lib/event-status';
 
 type EventData = {
   id: string;
@@ -22,6 +23,9 @@ type EventData = {
   fee?: string;
   description?: string;
   status: string;
+  lifecycle_status?: string | null;
+  photo_documentation_url?: string | null;
+  video_documentation_url?: string | null;
 };
 
 type Participant = {
@@ -129,6 +133,8 @@ export default function EventPage() {
       : keepers.length >= keeperLimit;
   const waitingPlayers = waitingList.filter((p) => p.role === 'player');
   const waitingKeepers = waitingList.filter((p) => p.role === 'goalkeeper');
+  const lifecycle = getEventLifecycle(event);
+  const registrationAvailable = lifecycle === 'upcoming' && event.status === 'open';
 
   const date = new Date(`${event.event_date}T00:00:00`).toLocaleDateString(
     'id-ID',
@@ -153,7 +159,7 @@ export default function EventPage() {
         <div className="topline">
           <span className="brand-mark">FG / MATCHDAY</span>
           <span className="status">
-            ● {event.status === 'open' ? 'PENDAFTARAN DIBUKA' : 'PENDAFTARAN DITUTUP'}
+            ● {lifecycle === 'cancelled' ? 'EVENT DIBATALKAN' : lifecycle === 'completed' ? 'EVENT COMPLETED' : lifecycle === 'ongoing' ? 'MATCH IN PROGRESS' : event.status === 'open' ? 'PENDAFTARAN DIBUKA' : 'PENDAFTARAN DITUTUP'}
           </span>
         </div>
 
@@ -253,11 +259,21 @@ export default function EventPage() {
         </article>
       </section>
 
+      {(event.photo_documentation_url || event.video_documentation_url) && (
+        <section className="event-documentation-public">
+          <div className="event-documentation-heading"><span className="number">02</span><div><h2>Dokumentasi Event</h2><p>Lihat keseruan pertandingan ini.</p></div></div>
+          <div className="event-documentation-actions">
+            {event.photo_documentation_url && <a className="event-documentation-button photo" href={event.photo_documentation_url} target="_blank" rel="noopener noreferrer"><span>▧</span><b>Foto</b><small>Foto pertandingan</small><i>↗</i></a>}
+            {event.video_documentation_url && <a className="event-documentation-button video" href={event.video_documentation_url} target="_blank" rel="noopener noreferrer"><span>▶</span><b>Video</b><small>Video pertandingan</small><i>↗</i></a>}
+          </div>
+        </section>
+      )}
+
       <section className="content-grid">
         <div className="main-column">
           <article className="panel">
             <div className="section-heading">
-              <span className="number">02</span>
+              <span className="number">03</span>
               <h2>Daftar peserta</h2>
               <span className="count-pill">
                 {people.length} / {event.capacity}
@@ -365,7 +381,7 @@ export default function EventPage() {
         </div>
 
         <aside className="side-column">
-          <article className="join-card">
+          {registrationAvailable ? <article className="join-card">
             <span className="eyebrow">SECURE YOUR SPOT</span>
             <h2>
               Join the
@@ -434,13 +450,13 @@ export default function EventPage() {
               🔒 Peserta tidak bisa mengedit atau menghapus nama yang sudah
               terdaftar.
             </div>
-          </article>
+          </article> : <article className="join-card event-status-card"><span className="eyebrow">MATCHDAY STATUS</span><h2>{lifecycle === 'cancelled' ? 'Event dibatalkan.' : lifecycle === 'completed' ? 'Event selesai.' : lifecycle === 'ongoing' ? 'Pertandingan sedang berlangsung.' : 'Pendaftaran ditutup.'}</h2><p>{lifecycle === 'cancelled' ? 'Event ini tidak jadi diselenggarakan.' : lifecycle === 'completed' ? 'Terima kasih untuk semua peserta. Dokumentasi pertandingan tersedia di atas jika sudah diunggah.' : lifecycle === 'ongoing' ? 'Pendaftaran sudah ditutup karena pertandingan sedang berlangsung.' : 'Pendaftaran untuk event ini sudah ditutup oleh penyelenggara.'}</p></article>}
 
         </aside>
       </section>
 
       <footer className="event-footer">
-        FUN GAME MINI SOCCER <span>BUILT FOR THE COMMUNITY</span>
+        FUN GAME MINI SOCCER <span>MINI SOCCER EVENTS</span>
       </footer>
     </main>
   );

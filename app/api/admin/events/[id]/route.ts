@@ -81,6 +81,11 @@ export async function PATCH(req: Request, { params }: Params) {
   }
   if ('description' in body) updates.description = body.description || null;
 
+  if ('lifecycle_status' in body) {
+    if (body.lifecycle_status !== 'scheduled' && body.lifecycle_status !== 'cancelled') return NextResponse.json({ error: 'Lifecycle status tidak valid.' }, { status: 400 });
+    updates.lifecycle_status = body.lifecycle_status;
+  }
+
   if ('status' in body) {
     if (body.status !== 'open' && body.status !== 'closed') {
       return NextResponse.json({ error: 'Status event tidak valid.' }, { status: 400 });

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/supabase';
+import { getEventLifecycle } from '@/lib/event-status';
 
 export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -10,8 +11,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   if (!role) return NextResponse.json({ error: 'Pilih posisi Pemain atau Kiper.' }, { status: 400 });
 
   const client = db();
-  const { data: event } = await client.from('events').select('id,player_capacity,goalkeeper_capacity,status').eq('slug', slug).single();
-  if (!event || event.status !== 'open') return NextResponse.json({ error: 'Pendaftaran event ini sudah ditutup.' }, { status: 400 });
+  const { data: event } = await client.from('events').select('id,player_capacity,goalkeeper_capacity,status,event_date,start_time,end_time,lifecycle_status').eq('slug', slug).single();
+  if (!event || event.status !== 'open' || getEventLifecycle(event) !== 'upcoming') return NextResponse.json({ error: 'Pendaftaran event ini sudah ditutup.' }, { status: 400 });
 
   const [{ data: existing, error: readError }, { data: waiting, error: waitingError }] = await Promise.all([
     client.from('participants').select('id,name,role').eq('event_id', event.id),

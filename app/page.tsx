@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { trackPageView } from '@/lib/analytics';
+import { getEventLifecycle } from '@/lib/event-status';
 
 type EventItem = {
   id: string;
@@ -16,6 +17,7 @@ type EventItem = {
   poster_image_url?: string | null;
   fee?: string | null;
   status: string;
+  lifecycle_status?: string | null;
   participant_count?: number;
 };
 
@@ -38,7 +40,6 @@ function EventArtwork({ event, className = '' }: { event: EventItem; className?:
         <div className="home-artwork-fallback"><span>FUN GAME</span><strong>MINI SOCCER</strong><b>⚽</b></div>
       )}
       <span className="home-artwork-shade" />
-      <span className="home-artwork-title">{event.title}</span>
     </div>
   );
 }
@@ -47,6 +48,7 @@ export default function Home() {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [clock, setClock] = useState(Date.now());
 
   useEffect(() => {
     let mounted = true;
@@ -62,16 +64,16 @@ export default function Home() {
     return () => { mounted = false; };
   }, []);
 
-  const today = localDateKey();
+  useEffect(() => { const timer = setInterval(() => setClock(Date.now()), 30000); return () => clearInterval(timer); }, []);
   const { upcoming, history } = useMemo(() => {
     const next = events
-      .filter((event) => event.status === 'open' && event.event_date >= today)
+      .filter((event) => getEventLifecycle(event) === 'upcoming')
       .sort((a, b) => a.event_date.localeCompare(b.event_date));
     const past = events
-      .filter((event) => event.status !== 'open' || event.event_date < today)
+      .filter((event) => ['completed', 'cancelled'].includes(getEventLifecycle(event)))
       .sort((a, b) => b.event_date.localeCompare(a.event_date));
     return { upcoming: next, history: past };
-  }, [events, today]);
+  }, [events, clock]);
 
   const featured = upcoming[0];
 
@@ -95,17 +97,13 @@ export default function Home() {
             <span className="home-eyebrow">MATCHDAY • EVENT</span>
             <h1>FUN GAME<br /><em>MINI SOCCER</em></h1>
             <p>Temukan pertandingan berikutnya, lihat keseruan event sebelumnya, dan daftarkan diri untuk bermain.</p>
-            <div className="home-hero-actions">
-              <a className="home-button primary" href="#upcoming">Lihat Event Aktif <span>↗</span></a>
-              <a className="home-button secondary" href="#history">Riwayat Event <span>↘</span></a>
-            </div>
           </div>
           <div className="home-hero-watermark" aria-hidden="true">⚽</div>
         </section>
 
         <section className="home-section home-upcoming" id="upcoming">
           <div className="home-section-heading">
-            <div><span className="home-eyebrow">UPCOMING MATCHES</span><h2>Event Berikutnya</h2><p>Pertandingan yang sedang dibuka untuk pendaftaran.</p></div>
+            <div><span className="home-eyebrow">UPCOMING MATCHES</span><h2>Event Berikutnya</h2><p>Jadwal pertandingan mendatang.</p></div>
             <a href="/event">Lihat Semua Event <span>→</span></a>
           </div>
           {loading ? <div className="home-state">Memuat event...</div> : error ? <div className="home-state">{error}</div> : featured ? (
@@ -114,7 +112,7 @@ export default function Home() {
                 <EventArtwork event={featured} />
               </a>
               <div className="home-featured-details">
-                <span className="home-open-pill"><i /> Pendaftaran Dibuka</span>
+                <span className={`home-open-pill ${featured.status !== 'open' || getEventLifecycle(featured) === 'ongoing' ? 'is-closed' : ''}`}><i /> {getEventLifecycle(featured) === 'ongoing' ? 'Pertandingan Berlangsung' : featured.status === 'open' ? 'Pendaftaran Dibuka' : 'Pendaftaran Ditutup'}</span>
                 <h3>{featured.title}</h3>
                 <div className="home-event-facts">
                   <span>▦ <b>{formatDate(featured.event_date)}</b></span>
@@ -123,7 +121,7 @@ export default function Home() {
                 </div>
                 <div className="home-featured-bottom">
                   <div><small>HTM</small><strong>{featured.fee || 'Hubungi admin'}</strong><small>/ Pemain</small></div>
-                  <a href={`/event/${featured.slug}`}>Daftar Sekarang <span>→</span></a>
+                  <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? 'Daftar Sekarang' : 'Lihat Detail'} <span>→</span></a>
                 </div>
               </div>
             </article>
@@ -143,7 +141,7 @@ export default function Home() {
                 <a className="home-history-card" href={`/event/${event.slug}`} key={event.id}>
                   <EventArtwork event={event} />
                   <div className="home-history-info">
-                    <span className="home-completed-pill">Completed</span>
+                    <span className={`home-completed-pill ${getEventLifecycle(event) === 'cancelled' ? 'is-cancelled' : ''}`}>{getEventLifecycle(event) === 'cancelled' ? 'Cancelled' : 'Completed'}</span>
                     <h3>{event.title}</h3>
                     <p>▦ {formatDate(event.event_date)}</p>
                     <p>⌖ {event.venue_name}</p>
@@ -155,17 +153,9 @@ export default function Home() {
           ) : !loading && <div className="home-state">Event yang sudah selesai akan muncul di sini.</div>}
         </section>
 
-        <section className="home-contact">
-          <div className="home-contact-icon">◉</div>
-          <div><strong>Punya Pertanyaan?</strong><p>Hubungi kami via WhatsApp untuk informasi seputar event dan pendaftaran.</p></div>
-          <a href="https://wa.me/6282242242667?text=Halo%20Fun%20Game%20Mini%20Soccer%2C%20saya%20ingin%20bertanya%20tentang%20event." target="_blank" rel="noopener noreferrer">Chat WhatsApp ↗</a>
-        </section>
 
         <footer className="home-footer"><strong>FUN GAME <em>MINI SOCCER</em></strong><span>MINI SOCCER EVENTS · EST. 2026</span></footer>
       </div>
-      <a className="home-whatsapp-float" href="https://wa.me/6282242242667?text=Halo%20Fun%20Game%20Mini%20Soccer%2C%20saya%20ingin%20bertanya%20tentang%20event." target="_blank" rel="noopener noreferrer" aria-label="Chat via WhatsApp">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.4 12.4 0 0 0 5.4 22l-1.6 6 6.2-1.6A12.5 12.5 0 1 0 16 3.2Zm0 22.5c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A10.1 10.1 0 1 1 16 25.7Zm5.5-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.1-.3.2-.6.1a8.3 8.3 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.1 3 .2.4 1.9 2.9a11.3 11.3 0 0 0 4.5 3.9c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.2-.3-.5-.5Z" /></svg>
-      </a>
     </main>
   );
 }
