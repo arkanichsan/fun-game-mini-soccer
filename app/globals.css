@@ -2390,3 +2390,28 @@
   .home-brand-title{padding:25px 0 28px}
   .home-brand-title h1{font-size:clamp(36px,10vw,48px)}
 }
+
+
+/* Homepage brand hierarchy: one main title, one clear supporting subtitle. */
+.home-brand-subtitle{
+  margin:9px 0 0;
+  color:#78877c;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+.home-hero{
+  margin-top:18px;
+  padding-top:28px;
+  padding-bottom:28px;
+}
+.home-hero p{
+  max-width:470px;
+  font-size:14px;
+  line-height:1.7;
+}
+@media(max-width:760px){
+  .home-brand-subtitle{font-size:9px;letter-spacing:1.2px}
+  .home-hero{margin-top:13px;padding:24px 20px 23px}
+  .home-hero p{max-width:310px;font-size:12px;line-height:1.65}
+}

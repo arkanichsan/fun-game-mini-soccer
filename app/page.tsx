@@ -160,12 +160,12 @@ export default function Home() {
         <section className="home-brand-title" aria-label="Fun Game Mini Soccer">
           <span className="home-brand-kicker">OFFICIAL MATCHDAY &amp; EVENT</span>
           <h1>FUN GAME <em>MINI SOCCER</em></h1>
+          <p className="home-brand-subtitle">MINI SOCCER EVENTS · EST. 2026</p>
         </section>
 
         <section className="home-hero" data-reveal="hero">
           <div className="home-hero-copy">
             <span className="home-eyebrow">MATCHDAY • EVENT</span>
-            <h1>FUN GAME<br /><em>MINI SOCCER</em></h1>
             <p>Temukan pertandingan berikutnya, lihat keseruan event sebelumnya, dan daftarkan diri untuk bermain.</p>
           </div>
           <div className="home-hero-watermark" aria-hidden="true">⚽</div>
