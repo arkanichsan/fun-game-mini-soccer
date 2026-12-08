@@ -2342,98 +2342,35 @@
 }
 
 
-/* Separate brand masthead below the navigation bar; no enclosing card or box. */
-.home-header{
-  justify-content:flex-end;
-  min-height:72px;
-  height:72px;
-  padding:0 2px;
-  background:#182E26;
-  border-bottom:1px solid rgba(255,255,255,.12);
-}
-.home-brand-title{
-  padding:30px 2px 34px;
-  background:transparent;
-}
-.home-brand-kicker{
-  display:block;
-  margin-bottom:7px;
-  color:#71866F;
-  font-size:9px;
-  font-weight:900;
-  letter-spacing:2px;
-}
-.home-brand-title h1{
-  margin:0;
-  color:#182E26;
-  font-family:'Barlow Condensed',sans-serif;
-  font-size:clamp(38px,5.2vw,62px);
-  font-weight:900;
-  line-height:.92;
-  letter-spacing:-.8px;
-  text-transform:uppercase;
-}
-.home-brand-title h1 em{
-  color:#65A30D;
-  font-style:normal;
-}
-.home-hero{margin-top:0}
-@media(max-width:760px){
-  .home-header{
-    height:64px;
-    min-height:64px;
-    margin-left:-24px;
-    margin-right:-24px;
-    padding-left:24px;
-    padding-right:24px;
-  }
-  .home-brand-title{padding:25px 0 28px}
-  .home-brand-title h1{font-size:clamp(36px,10vw,48px)}
-}
-
-
-/* Homepage brand hierarchy: one main title, one clear supporting subtitle. */
-.home-brand-subtitle{
-  margin:9px 0 0;
-  color:#78877c;
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1.5px;
-}
+/* Full-bleed homepage hero: preserve the page's existing off-white background. */
 .home-hero{
-  margin-top:18px;
-  padding-top:28px;
-  padding-bottom:28px;
-}
-.home-hero p{
-  max-width:470px;
-  font-size:14px;
-  line-height:1.7;
-}
-@media(max-width:760px){
-  .home-brand-subtitle{font-size:9px;letter-spacing:1.2px}
-  .home-hero{margin-top:13px;padding:24px 20px 23px}
-  .home-hero p{max-width:310px;font-size:12px;line-height:1.65}
-}
-
-
-/* Homepage hero copy is standalone text, not a card/container. */
-.home-hero{
-  min-height:0!important;
-  margin:18px 0 0!important;
-  padding:22px 0 8px!important;
+  width:100vw;
+  margin-left:calc((100% - 100vw)/2)!important;
+  margin-right:0!important;
+  margin-top:18px!important;
+  padding:42px max(24px,calc((100vw - 1120px)/2 + 24px)) 42px!important;
   border:0!important;
   border-radius:0!important;
   background:transparent!important;
   box-shadow:none!important;
-  overflow:visible!important;
+  color:#172d25!important;
 }
-.home-hero:before{display:none!important}
+.home-hero:before{
+  background:radial-gradient(circle at 82% 48%,rgba(184,243,106,.10),transparent 34%)!important;
+}
 .home-hero-copy{max-width:650px!important}
-.home-hero-watermark{display:none!important}
-.home-hero .home-eyebrow{display:block;margin-bottom:9px}
-.home-hero p{max-width:560px!important;margin:0!important;color:#65736b!important}
+.home-hero h1{color:#172d25!important}
+.home-hero h1 em{color:#58a916!important}
+.home-hero p{color:#52635a!important;max-width:560px!important}
+.home-hero-watermark{opacity:.13!important}
+.home-hero:after{opacity:.82}
 @media(max-width:760px){
-  .home-hero{margin-top:13px!important;padding:17px 0 4px!important}
-  .home-hero p{max-width:100%!important}
+  .home-hero{
+    margin-top:13px!important;
+    padding:30px 24px 28px!important;
+  }
+  .home-hero h1{max-width:90%;font-size:clamp(46px,11.4vw,62px)}
+  .home-hero p{max-width:310px!important;font-size:12px;line-height:1.65}
+  .home-hero-watermark{right:-34px;top:46%;font-size:145px;opacity:.13!important}
+  .home-hero:after{right:-46px;bottom:-40px;width:190px;height:80px;border-top-width:11px}
 }

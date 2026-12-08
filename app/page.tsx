@@ -150,6 +150,10 @@ export default function Home() {
     <main className="home-page">
       <div className="home-shell">
         <header className="home-header">
+          <a className="home-brand" href="/" aria-label="Fun Game Mini Soccer home">
+            <span className="home-brand-mark" />
+            <strong>FUN GAME<br />MINI SOCCER</strong>
+          </a>
           <nav className="home-nav" aria-label="Navigasi utama">
             <a href="#upcoming">EVENT</a>
             <a href="#history">HISTORY</a>
@@ -157,15 +161,10 @@ export default function Home() {
           <a className="home-admin-link" href="/admin">↗ <span>Admin</span></a>
         </header>
 
-        <section className="home-brand-title" aria-label="Fun Game Mini Soccer">
-          <span className="home-brand-kicker">OFFICIAL MATCHDAY &amp; EVENT</span>
-          <h1>FUN GAME <em>MINI SOCCER</em></h1>
-          <p className="home-brand-subtitle">MINI SOCCER EVENTS · EST. 2026</p>
-        </section>
-
         <section className="home-hero" data-reveal="hero">
           <div className="home-hero-copy">
             <span className="home-eyebrow">MATCHDAY • EVENT</span>
+            <h1>FUN GAME<br /><em>MINI SOCCER</em></h1>
             <p>Temukan pertandingan berikutnya, lihat keseruan event sebelumnya, dan daftarkan diri untuk bermain.</p>
           </div>
           <div className="home-hero-watermark" aria-hidden="true">⚽</div>
