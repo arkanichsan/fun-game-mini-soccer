@@ -2766,3 +2766,47 @@
 /* Align match detail icons with the vertical center of their text blocks. */
 .hero-match-row{align-items:center}
 .hero-match-icon{align-self:center}
+
+
+/* Sticky homepage navigation: dark at the top, then a clean light bar while scrolling. */
+.home-header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  transition:background-color .28s ease,color .28s ease,border-color .28s ease,box-shadow .28s ease;
+  box-shadow:0 0 0 rgba(14,40,29,0);
+}
+.home-header.is-scrolled{
+  background:#fff;
+  color:#18372a;
+  border-bottom:1px solid #e5ebe4;
+  box-shadow:0 5px 18px rgba(18,45,32,.10);
+}
+.home-header.is-scrolled .home-brand,
+.home-header.is-scrolled .home-brand strong{color:#18372a}
+.home-header.is-scrolled .home-brand-mark{background:#65A30D}
+.home-header.is-scrolled .home-nav a{color:#365b43}
+.home-header.is-scrolled .home-nav a:hover{color:#65A30D}
+.home-header.is-scrolled .home-admin-link{
+  color:#18372a;
+  border-color:#315b43;
+  background:#fff;
+}
+.home-header.is-scrolled .home-admin-link:hover{color:#fff;background:#18372a;border-color:#18372a}
+.home-header a{transition:color .25s ease,background-color .25s ease,border-color .25s ease}
+
+/* Align event fact icons to the visual center of each text line. */
+.home-event-facts span{
+  align-items:center;
+  gap:12px;
+}
+.home-event-facts span:not(:has(b)) {align-items:center}
+.home-event-facts b{display:block;line-height:1.45}
+@media(max-width:760px){
+  .home-header{top:0}
+  .home-event-facts span{gap:11px}
+  .home-event-facts b{line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-header,.home-header a{transition:none!important}
+}

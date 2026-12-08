@@ -79,6 +79,16 @@ export default function Home() {
 
   useEffect(() => { const timer = setInterval(() => setClock(Date.now()), 30000); return () => clearInterval(timer); }, []);
 
+  // Switch the sticky homepage header to its light state after the page starts scrolling.
+  useEffect(() => {
+    const header = document.querySelector('.home-header');
+    if (!header) return;
+    const updateHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    return () => window.removeEventListener('scroll', updateHeader);
+  }, []);
+
   // Reveal homepage sections and event cards, including cards rendered after the API response.
   useEffect(() => {
     const page = document.querySelector('.home-page');
