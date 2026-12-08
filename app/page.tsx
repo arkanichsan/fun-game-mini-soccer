@@ -54,6 +54,14 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [clock, setClock] = useState(Date.now());
+  const [headerScrolled, setHeaderScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateHeader = () => setHeaderScrolled(window.scrollY > 24);
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    return () => window.removeEventListener('scroll', updateHeader);
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -149,7 +157,7 @@ export default function Home() {
   return (
     <main className="home-page">
       <div className="home-shell">
-        <header className="home-header">
+        <header className={`home-header${headerScrolled ? " is-scrolled" : ""}`}>
           <a className="home-brand" href="/" aria-label="Fun Game Mini Soccer home">
             <span className="home-brand-mark" />
             <strong>FUN GAME<br />MINI SOCCER</strong>
