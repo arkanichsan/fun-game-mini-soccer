@@ -60,6 +60,11 @@ export default function EventDirectoryPage() {
   }, []);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tab') === 'history') setActiveTab('history');
+  }, []);
+
+  useEffect(() => {
     let mounted = true;
     async function loadEvents() {
       try {

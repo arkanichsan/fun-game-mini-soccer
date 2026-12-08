@@ -236,7 +236,7 @@ export default function Home() {
           <div className="home-section-card">
             <div className="home-section-heading">
               <div><span className="home-eyebrow">PAST MATCHES</span><h2>Riwayat Event</h2><p>Dokumentasi pertandingan sebelumnya.</p></div>
-              <a href="/event">Lihat Semua <span>→</span></a>
+              <a href="/event?tab=history">Lihat Semua <span>→</span></a>
             </div>
             {loading ? <div className="home-state">Memuat riwayat event...</div> : history.length ? (
               <div className="home-history-grid">
