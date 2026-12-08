@@ -230,8 +230,8 @@ export default function Home() {
                       <h3>{event.title}</h3>
                       <p><span aria-hidden="true">▦</span> {formatDate(event.event_date)}</p>
                       <p><span aria-hidden="true">⌖</span> {event.venue_name}</p>
+                      <span className="home-history-link">Lihat detail →</span>
                     </div>
-                    <span className="home-history-arrow" aria-hidden="true">→</span>
                   </a>
                 ))}
               </div>

@@ -2683,3 +2683,35 @@
   .home-history .home-history-info h3{font-size:15px!important}
   .home-history .home-history-info p{font-size:9px!important}
 }
+
+
+/* History card refinement: wider venue image, inline detail link, no trailing arrow. */
+.home-history .home-history-card{
+  grid-template-columns:minmax(130px,38%) minmax(0,1fr)!important;
+}
+.home-history .home-history-info .home-history-link{
+  display:inline-block;
+  width:fit-content;
+  margin-top:8px;
+  color:#765024!important;
+  font-size:11px!important;
+  font-weight:900;
+  transition:transform .2s ease;
+}
+.home-history .home-history-card:hover .home-history-link{
+  transform:translateX(3px);
+}
+@media(max-width:760px){
+  .home-history .home-history-card{
+    grid-template-columns:minmax(112px,40%) minmax(0,1fr)!important;
+  }
+  .home-history .home-history-info .home-history-link{
+    margin-top:6px;
+    font-size:10px!important;
+  }
+}
+@media(max-width:380px){
+  .home-history .home-history-card{
+    grid-template-columns:102px minmax(0,1fr)!important;
+  }
+}
