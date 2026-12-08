@@ -2810,3 +2810,17 @@
 @media(prefers-reduced-motion:reduce){
   .home-header,.home-header a{transition:none!important}
 }
+
+
+/* Keep the Admin action dark green with white text in the sticky header's scrolled state. */
+.home-header.is-scrolled .home-admin-link{
+  color:#fff!important;
+  background:#182E26!important;
+  border-color:#182E26!important;
+}
+.home-header.is-scrolled .home-admin-link:hover{
+  color:#A3E635!important;
+  background:#182E26!important;
+  border-color:#182E26!important;
+}
+.home-header.is-scrolled .home-admin-link svg{color:inherit}
