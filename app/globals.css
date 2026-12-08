@@ -2381,3 +2381,12 @@
   background:#fff!important;
   box-shadow:0 12px 22px -15px rgba(20,35,28,.34),0 5px 10px -9px rgba(20,35,28,.18)!important;
 }
+
+
+/* Remove the vertical gap between the navigation bar and the white hero. */
+.home-hero{
+  margin-top:0!important;
+}
+@media(max-width:760px){
+  .home-hero{margin-top:0!important}
+}
