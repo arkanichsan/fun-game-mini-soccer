@@ -2340,3 +2340,53 @@
     padding-right:24px;
   }
 }
+
+
+/* Separate brand masthead below the navigation bar; no enclosing card or box. */
+.home-header{
+  justify-content:flex-end;
+  min-height:72px;
+  height:72px;
+  padding:0 2px;
+  background:#182E26;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.home-brand-title{
+  padding:30px 2px 34px;
+  background:transparent;
+}
+.home-brand-kicker{
+  display:block;
+  margin-bottom:7px;
+  color:#71866F;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.home-brand-title h1{
+  margin:0;
+  color:#182E26;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(38px,5.2vw,62px);
+  font-weight:900;
+  line-height:.92;
+  letter-spacing:-.8px;
+  text-transform:uppercase;
+}
+.home-brand-title h1 em{
+  color:#65A30D;
+  font-style:normal;
+}
+.home-hero{margin-top:0}
+@media(max-width:760px){
+  .home-header{
+    height:64px;
+    min-height:64px;
+    margin-left:-24px;
+    margin-right:-24px;
+    padding-left:24px;
+    padding-right:24px;
+  }
+  .home-brand-title{padding:25px 0 28px}
+  .home-brand-title h1{font-size:clamp(36px,10vw,48px)}
+}
