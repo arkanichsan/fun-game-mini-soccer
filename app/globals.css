@@ -2390,3 +2390,10 @@
 @media(max-width:760px){
   .home-hero{margin-top:0!important}
 }
+
+
+/* Slightly soften only the lower corners of the full-width hero. */
+.home-hero{
+  border-radius:0 0 24px 24px!important;
+  overflow:hidden;
+}
