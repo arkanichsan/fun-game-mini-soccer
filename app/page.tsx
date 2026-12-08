@@ -152,7 +152,7 @@ export default function Home() {
             <a href="/event">Lihat Semua Event <span>→</span></a>
           </div>
           {loading ? <div className="home-state">Memuat event...</div> : error ? <div className="home-state">{error}</div> : featured ? (
-            <article className="home-featured-event" data-reveal="card">
+            <article className="home-featured-event">
               <a href={`/event/${featured.slug}`} className="home-featured-image" aria-label={`Lihat ${featured.title}`}>
                 <EventArtwork event={featured} />
               </a>
@@ -196,7 +196,7 @@ export default function Home() {
           {loading ? <div className="home-state">Memuat riwayat event...</div> : history.length ? (
             <div className="home-history-grid">
               {history.slice(0, 3).map((event) => (
-                <a className="home-history-card" href={`/event/${event.slug}`} key={event.id} data-reveal="history-card">
+                <a className="home-history-card" href={`/event/${event.slug}`} key={event.id}>
                   <EventArtwork event={event} />
                   <div className="home-history-info">
                     <span className={`home-completed-pill ${getEventLifecycle(event) === 'cancelled' ? 'is-cancelled' : ''}`}>{getEventLifecycle(event) === 'cancelled' ? 'Cancelled' : 'Completed'}</span>
