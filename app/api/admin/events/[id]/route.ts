@@ -64,6 +64,11 @@ export async function PATCH(req: Request, { params }: Params) {
     if (!Array.isArray(body.event_images) || body.event_images.length > 3 || body.event_images.some((url: unknown) => typeof url !== 'string')) return NextResponse.json({ error: 'Maksimal 3 foto event.' }, { status: 400 });
     updates.event_images = body.event_images;
   }
+  if ('poster_image_url' in body) {
+    const value = body.poster_image_url;
+    if (value !== null && value !== '' && (typeof value !== 'string' || !/^https?:\/\//i.test(value.trim()))) return NextResponse.json({ error: 'Poster harus berupa URL HTTP/HTTPS.' }, { status: 400 });
+    updates.poster_image_url = typeof value === 'string' && value.trim() ? value.trim() : null;
+  }
   if ('fee' in body) updates.fee = body.fee || null;
   for (const field of ['photo_documentation_url', 'video_documentation_url'] as const) {
     if (field in body) {

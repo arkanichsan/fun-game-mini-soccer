@@ -6,7 +6,7 @@ import { trackPageView } from '@/lib/analytics';
 type EventItem = {
   id: string; slug: string; title: string; event_date: string; start_time: string;
   end_time?: string | null; venue_name: string; venue_address: string;
-  event_images?: string[] | null; photo_documentation_url?: string | null;
+  event_images?: string[] | null; poster_image_url?: string | null; photo_documentation_url?: string | null;
   video_documentation_url?: string | null; maps_url?: string | null;
   capacity: number; player_capacity?: number; goalkeeper_capacity?: number;
   fee?: string | null; status: string; participant_count: number;
@@ -113,7 +113,7 @@ export default function EventDirectoryPage() {
                 const hasVideoDoc = Boolean(event.video_documentation_url?.trim());
                 const hasDocs = hasPhotoDoc || hasVideoDoc;
                 const docsAreOpen = expandedDocs.includes(event.id);
-                const coverImage = event.event_images?.[0];
+                const coverImage = event.poster_image_url || event.event_images?.[0];
                 return activeTab === 'ongoing' ? (
                   <article className="directory-event-card" key={event.id}>
                     <div className={`directory-event-visual ${coverImage ? 'has-event-photo' : ''}`}>
