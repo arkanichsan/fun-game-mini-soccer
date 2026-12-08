@@ -2538,3 +2538,19 @@
   .home-upcoming .home-featured-image picture{border-radius:17px 17px 0 0}
   .home-history .home-history-card{border-radius:15px!important}
 }
+
+
+/* Match the Past Matches action and Completed badge to the warm brown detail link. */
+.home-history .home-section-heading > a{
+  color:#8e642e!important;
+}
+.home-history .home-section-heading > a span{color:inherit!important}
+.home-history .home-completed-pill{
+  color:#8e642e!important;
+  background:#f1dfb9!important;
+  border:1px solid #ead4a8;
+}
+.home-history .home-completed-pill.is-cancelled{
+  color:#8e642e!important;
+}
+.home-history .home-history-link{color:#8e642e!important}
