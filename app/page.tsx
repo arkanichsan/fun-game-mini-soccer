@@ -71,13 +71,19 @@ export default function Home() {
 
   useEffect(() => { const timer = setInterval(() => setClock(Date.now()), 30000); return () => clearInterval(timer); }, []);
 
-  // Reveal existing homepage sections gently as they enter the viewport.
+  // Reveal homepage sections and event cards, including cards rendered after the API response.
   useEffect(() => {
     const page = document.querySelector('.home-page');
-    const targets = page?.querySelectorAll('[data-reveal]');
-    if (!page || !targets?.length) return;
+    if (!page) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
     page.classList.add('motion-ready');
+
+    if (!('IntersectionObserver' in window)) {
+      page.querySelectorAll('[data-reveal]').forEach((target) => target.classList.add('is-visible'));
+      return;
+    }
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -85,9 +91,27 @@ export default function Home() {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+    const observeTargets = (root: ParentNode) => {
+      root.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((target) => observer.observe(target));
+    };
+
+    observeTargets(page);
+    const mutations = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node instanceof HTMLElement) {
+          if (node.matches('[data-reveal]')) observer.observe(node);
+          observeTargets(node);
+        }
+      }));
+    });
+    mutations.observe(page, { childList: true, subtree: true });
+
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   // Refresh public participant counts periodically so slot availability stays current.
@@ -152,7 +176,7 @@ export default function Home() {
             <a href="/event">Lihat Semua Event <span>→</span></a>
           </div>
           {loading ? <div className="home-state">Memuat event...</div> : error ? <div className="home-state">{error}</div> : featured ? (
-            <article className="home-featured-event">
+            <article className="home-featured-event" data-reveal="card">
               <a href={`/event/${featured.slug}`} className="home-featured-image" aria-label={`Lihat ${featured.title}`}>
                 <EventArtwork event={featured} />
               </a>
@@ -196,7 +220,7 @@ export default function Home() {
           {loading ? <div className="home-state">Memuat riwayat event...</div> : history.length ? (
             <div className="home-history-grid">
               {history.slice(0, 3).map((event) => (
-                <a className="home-history-card" href={`/event/${event.slug}`} key={event.id}>
+                <a className="home-history-card" href={`/event/${event.slug}`} key={event.id} data-reveal="history-card">
                   <EventArtwork event={event} />
                   <div className="home-history-info">
                     <span className={`home-completed-pill ${getEventLifecycle(event) === 'cancelled' ? 'is-cancelled' : ''}`}>{getEventLifecycle(event) === 'cancelled' ? 'Cancelled' : 'Completed'}</span>
