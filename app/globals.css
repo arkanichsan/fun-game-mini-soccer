@@ -2715,3 +2715,14 @@
     grid-template-columns:102px minmax(0,1fr)!important;
   }
 }
+
+
+/* Prevent a narrow right-side strip caused by the 100vw hero exceeding the mobile layout viewport. */
+@media(max-width:760px){
+  .home-page{width:100%;overflow-x:clip}
+  .home-hero{
+    width:calc(100% + 28px)!important;
+    margin-left:-14px!important;
+    margin-right:0!important;
+  }
+}
