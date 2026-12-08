@@ -202,7 +202,7 @@ export default function Home() {
                   </span>
                 </div>
                 <div className="home-featured-bottom">
-                  <div><small>HTM</small><strong>{featured.fee || 'Hubungi admin'}</strong><small>/ Pemain</small></div>
+                  <div className="home-fee-block"><small>HTM</small><strong>{featured.fee || 'Hubungi admin'}</strong><small className="home-fee-unit">/ Pemain</small></div>
                   <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? 'Daftar Sekarang' : 'Lihat Detail'} <span>→</span></a>
                 </div>
               </div>
