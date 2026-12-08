@@ -2415,3 +2415,25 @@
   .home-hero{margin-top:13px;padding:24px 20px 23px}
   .home-hero p{max-width:310px;font-size:12px;line-height:1.65}
 }
+
+
+/* Homepage hero copy is standalone text, not a card/container. */
+.home-hero{
+  min-height:0!important;
+  margin:18px 0 0!important;
+  padding:22px 0 8px!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+.home-hero:before{display:none!important}
+.home-hero-copy{max-width:650px!important}
+.home-hero-watermark{display:none!important}
+.home-hero .home-eyebrow{display:block;margin-bottom:9px}
+.home-hero p{max-width:560px!important;margin:0!important;color:#65736b!important}
+@media(max-width:760px){
+  .home-hero{margin-top:13px!important;padding:17px 0 4px!important}
+  .home-hero p{max-width:100%!important}
+}
