@@ -2374,3 +2374,10 @@
   .home-hero-watermark{right:-34px;top:46%;font-size:145px;opacity:.13!important}
   .home-hero:after{right:-46px;bottom:-40px;width:190px;height:80px;border-top-width:11px}
 }
+
+
+/* White full-width hero with a restrained bottom lift shadow. */
+.home-hero{
+  background:#fff!important;
+  box-shadow:0 12px 22px -15px rgba(20,35,28,.34),0 5px 10px -9px rgba(20,35,28,.18)!important;
+}
