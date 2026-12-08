@@ -19,6 +19,11 @@ type EventItem = {
   status: string;
   lifecycle_status?: string | null;
   participant_count?: number;
+  player_capacity?: number;
+  goalkeeper_capacity?: number;
+  capacity?: number;
+  player_count?: number;
+  goalkeeper_count?: number;
 };
 
 function localDateKey() {
@@ -65,6 +70,21 @@ export default function Home() {
   }, []);
 
   useEffect(() => { const timer = setInterval(() => setClock(Date.now()), 30000); return () => clearInterval(timer); }, []);
+
+  // Refresh public participant counts periodically so slot availability stays current.
+  useEffect(() => {
+    const timer = setInterval(() => {
+      fetch('/api/events', { cache: 'no-store' })
+        .then(async (response) => {
+          if (!response.ok) return;
+          const result = await response.json();
+          if (Array.isArray(result)) setEvents(result);
+        })
+        .catch(() => undefined);
+    }, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
   const { upcoming, history } = useMemo(() => {
     const next = events
       .filter((event) => getEventLifecycle(event) === 'upcoming')
@@ -76,6 +96,12 @@ export default function Home() {
   }, [events, clock]);
 
   const featured = upcoming[0];
+  const featuredPlayerCapacity = featured?.player_capacity ?? Math.max(0, (featured?.capacity ?? 0) - (featured?.goalkeeper_capacity ?? 0));
+  const featuredKeeperCapacity = featured?.goalkeeper_capacity ?? 0;
+  const featuredPlayerCount = featured?.player_count ?? 0;
+  const featuredKeeperCount = featured?.goalkeeper_count ?? 0;
+  const featuredRemainingSlots = Math.max(0, featuredPlayerCapacity - featuredPlayerCount)
+    + Math.max(0, featuredKeeperCapacity - featuredKeeperCount);
 
   return (
     <main className="home-page">
@@ -118,6 +144,19 @@ export default function Home() {
                   <span>▦ <b>{formatDate(featured.event_date)}</b></span>
                   <span>◷ <b>{featured.start_time.slice(0, 5)}{featured.end_time ? ` – ${featured.end_time.slice(0, 5)}` : ''} WIB</b></span>
                   <span>⌖ <b>{featured.venue_name}</b></span>
+                </div>
+                <div className="home-slot-summary" aria-label="Ketersediaan slot peserta">
+                  <div className="home-slot-item">
+                    <span className="home-slot-icon" aria-hidden="true">♟</span>
+                    <div><small>Slot Pemain</small><strong><em>{featuredPlayerCount}</em> / {featuredPlayerCapacity}</strong></div>
+                  </div>
+                  <div className="home-slot-item">
+                    <span className="home-slot-icon keeper" aria-hidden="true">⌁</span>
+                    <div><small>Slot Kiper</small><strong><em>{featuredKeeperCount}</em> / {featuredKeeperCapacity}</strong></div>
+                  </div>
+                  <span className={`home-slot-remaining ${featuredRemainingSlots === 0 ? 'is-full' : ''}`}>
+                    {featuredRemainingSlots === 0 ? 'Kuota Penuh' : `Sisa ${featuredRemainingSlots} Slot`}
+                  </span>
                 </div>
                 <div className="home-featured-bottom">
                   <div><small>HTM</small><strong>{featured.fee || 'Hubungi admin'}</strong><small>/ Pemain</small></div>

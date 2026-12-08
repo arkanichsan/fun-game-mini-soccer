@@ -1877,3 +1877,87 @@
   .home-history{padding-top:30px}
   .home-footer{min-height:50px;margin-top:2px;gap:4px;padding:7px 4%}
 }
+
+
+/* Live slot availability on the featured homepage event card. */
+.home-slot-summary{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+  align-items:center;
+  gap:14px;
+  margin-top:18px;
+  padding:13px 15px;
+  border:1px solid rgba(220,245,207,.22);
+  border-radius:14px;
+  background:rgba(255,255,255,.045);
+}
+.home-slot-item{
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.home-slot-item+.home-slot-item{
+  border-left:1px solid rgba(220,245,207,.2);
+  padding-left:14px;
+}
+.home-slot-icon{
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border-radius:9px;
+  background:rgba(184,243,106,.12);
+  color:var(--green);
+  font-size:21px;
+}
+.home-slot-icon.keeper{font-size:25px}
+.home-slot-item>div{display:grid;gap:2px;min-width:0}
+.home-slot-item small{color:#d2ded5;font-size:10px}
+.home-slot-item strong{
+  color:#f5f8f4;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:25px;
+  line-height:1;
+  white-space:nowrap;
+}
+.home-slot-item strong em{color:var(--green);font-style:normal}
+.home-slot-remaining{
+  justify-self:end;
+  padding:8px 12px;
+  border-radius:99px;
+  background:#e8f7d8;
+  color:#315a2b;
+  font-size:10px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.home-slot-remaining.is-full{background:#fce8df;color:#934a35}
+@media(max-width:760px){
+  .home-slot-summary{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:10px 8px;
+    margin-top:15px;
+    padding:11px 10px;
+  }
+  .home-slot-item{gap:7px}
+  .home-slot-item+.home-slot-item{padding-left:9px}
+  .home-slot-icon{width:25px;height:25px;font-size:17px}
+  .home-slot-icon.keeper{font-size:21px}
+  .home-slot-item small{font-size:9px}
+  .home-slot-item strong{font-size:22px}
+  .home-slot-remaining{
+    grid-column:1/-1;
+    justify-self:stretch;
+    text-align:center;
+    padding:7px 10px;
+    font-size:10px;
+  }
+}
+@media(max-width:380px){
+  .home-slot-summary{gap:9px 5px;padding:10px 8px}
+  .home-slot-item{gap:5px}
+  .home-slot-item+.home-slot-item{padding-left:6px}
+  .home-slot-item strong{font-size:20px}
+}
