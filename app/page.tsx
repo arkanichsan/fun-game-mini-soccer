@@ -171,68 +171,72 @@ export default function Home() {
         </section>
 
         <section className="home-section home-upcoming" id="upcoming" data-reveal="section">
-          <div className="home-section-heading">
-            <div><span className="home-eyebrow">UPCOMING MATCHES</span><h2>Event Berikutnya</h2><p>Jadwal pertandingan mendatang.</p></div>
-            <a href="/event">Lihat Semua Event <span>→</span></a>
+          <div className="home-section-card">
+            <div className="home-section-heading">
+              <div><span className="home-eyebrow">UPCOMING MATCHES</span><h2>Event Berikutnya</h2><p>Jadwal pertandingan mendatang.</p></div>
+              <a href="/event">Lihat Semua Event <span>→</span></a>
+            </div>
+            {loading ? <div className="home-state">Memuat event...</div> : error ? <div className="home-state">{error}</div> : featured ? (
+              <article className="home-featured-event" data-reveal="card">
+                <a href={`/event/${featured.slug}`} className="home-featured-image" aria-label={`Lihat ${featured.title}`}>
+                  <EventArtwork event={featured} />
+                </a>
+                <div className="home-featured-details">
+                  <span className={`home-open-pill ${featured.status !== 'open' || getEventLifecycle(featured) === 'ongoing' ? 'is-closed' : ''}`}><i /> {getEventLifecycle(featured) === 'ongoing' ? 'Pertandingan Berlangsung' : featured.status === 'open' ? 'Pendaftaran Dibuka' : 'Pendaftaran Ditutup'}</span>
+                  <h3>{featured.title}</h3>
+                  <div className="home-event-facts">
+                    <span>▦ <b>{formatDate(featured.event_date)}</b></span>
+                    <span>◷ <b>{featured.start_time.slice(0, 5)}{featured.end_time ? ` – ${featured.end_time.slice(0, 5)}` : ''} WIB</b></span>
+                    <span>⌖ <b>{featured.venue_name}</b></span>
+                  </div>
+                  <div className="home-slot-summary" aria-label="Ketersediaan slot peserta">
+                    <div className="home-slot-item">
+                      <span className="home-slot-icon" aria-hidden="true">♟</span>
+                      <div><small>Slot Pemain</small><strong><em>{featuredPlayerCount}</em> / {featuredPlayerCapacity}</strong></div>
+                    </div>
+                    <div className="home-slot-item">
+                      <span className="home-slot-icon keeper" aria-hidden="true">⌁</span>
+                      <div><small>Slot Kiper</small><strong><em>{featuredKeeperCount}</em> / {featuredKeeperCapacity}</strong></div>
+                    </div>
+                    <span className={`home-slot-remaining ${featuredRemainingSlots === 0 ? 'is-full' : ''}`}>
+                      {featuredRemainingSlots === 0 ? 'Kuota Penuh' : `Sisa ${featuredRemainingSlots} Slot`}
+                    </span>
+                  </div>
+                  <div className="home-featured-bottom">
+                    <div className="home-fee-block"><small>HTM</small><strong>{featured.fee || 'Hubungi admin'}</strong><small className="home-fee-unit">/ Pemain</small></div>
+                    <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? 'Daftar Sekarang' : 'Lihat Detail'} <span>→</span></a>
+                  </div>
+                </div>
+              </article>
+            ) : (
+              <div className="home-state"><strong>Belum ada event yang dibuka.</strong><span>Pantau terus, pertandingan berikutnya segera hadir.</span></div>
+            )}
           </div>
-          {loading ? <div className="home-state">Memuat event...</div> : error ? <div className="home-state">{error}</div> : featured ? (
-            <article className="home-featured-event" data-reveal="card">
-              <a href={`/event/${featured.slug}`} className="home-featured-image" aria-label={`Lihat ${featured.title}`}>
-                <EventArtwork event={featured} />
-              </a>
-              <div className="home-featured-details">
-                <span className={`home-open-pill ${featured.status !== 'open' || getEventLifecycle(featured) === 'ongoing' ? 'is-closed' : ''}`}><i /> {getEventLifecycle(featured) === 'ongoing' ? 'Pertandingan Berlangsung' : featured.status === 'open' ? 'Pendaftaran Dibuka' : 'Pendaftaran Ditutup'}</span>
-                <h3>{featured.title}</h3>
-                <div className="home-event-facts">
-                  <span>▦ <b>{formatDate(featured.event_date)}</b></span>
-                  <span>◷ <b>{featured.start_time.slice(0, 5)}{featured.end_time ? ` – ${featured.end_time.slice(0, 5)}` : ''} WIB</b></span>
-                  <span>⌖ <b>{featured.venue_name}</b></span>
-                </div>
-                <div className="home-slot-summary" aria-label="Ketersediaan slot peserta">
-                  <div className="home-slot-item">
-                    <span className="home-slot-icon" aria-hidden="true">♟</span>
-                    <div><small>Slot Pemain</small><strong><em>{featuredPlayerCount}</em> / {featuredPlayerCapacity}</strong></div>
-                  </div>
-                  <div className="home-slot-item">
-                    <span className="home-slot-icon keeper" aria-hidden="true">⌁</span>
-                    <div><small>Slot Kiper</small><strong><em>{featuredKeeperCount}</em> / {featuredKeeperCapacity}</strong></div>
-                  </div>
-                  <span className={`home-slot-remaining ${featuredRemainingSlots === 0 ? 'is-full' : ''}`}>
-                    {featuredRemainingSlots === 0 ? 'Kuota Penuh' : `Sisa ${featuredRemainingSlots} Slot`}
-                  </span>
-                </div>
-                <div className="home-featured-bottom">
-                  <div className="home-fee-block"><small>HTM</small><strong>{featured.fee || 'Hubungi admin'}</strong><small className="home-fee-unit">/ Pemain</small></div>
-                  <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? 'Daftar Sekarang' : 'Lihat Detail'} <span>→</span></a>
-                </div>
-              </div>
-            </article>
-          ) : (
-            <div className="home-state"><strong>Belum ada event yang dibuka.</strong><span>Pantau terus, pertandingan berikutnya segera hadir.</span></div>
-          )}
         </section>
 
         <section className="home-section home-history" id="history" data-reveal="section">
-          <div className="home-section-heading">
-            <div><span className="home-eyebrow">PAST MATCHES</span><h2>Riwayat Event</h2><p>Dokumentasi pertandingan sebelumnya.</p></div>
-            <a href="/event">Lihat Semua <span>→</span></a>
-          </div>
-          {loading ? <div className="home-state">Memuat riwayat event...</div> : history.length ? (
-            <div className="home-history-grid">
-              {history.slice(0, 3).map((event) => (
-                <a className="home-history-card" href={`/event/${event.slug}`} key={event.id} data-reveal="history-card">
-                  <EventArtwork event={event} />
-                  <div className="home-history-info">
-                    <span className={`home-completed-pill ${getEventLifecycle(event) === 'cancelled' ? 'is-cancelled' : ''}`}>{getEventLifecycle(event) === 'cancelled' ? 'Cancelled' : 'Completed'}</span>
-                    <h3>{event.title}</h3>
-                    <p>▦ {formatDate(event.event_date)}</p>
-                    <p>⌖ {event.venue_name}</p>
-                    <span className="home-history-link">Lihat detail →</span>
-                  </div>
-                </a>
-              ))}
+          <div className="home-section-card">
+            <div className="home-section-heading">
+              <div><span className="home-eyebrow">PAST MATCHES</span><h2>Riwayat Event</h2><p>Dokumentasi pertandingan sebelumnya.</p></div>
+              <a href="/event">Lihat Semua <span>→</span></a>
             </div>
-          ) : !loading && <div className="home-state">Event yang sudah selesai akan muncul di sini.</div>}
+            {loading ? <div className="home-state">Memuat riwayat event...</div> : history.length ? (
+              <div className="home-history-grid">
+                {history.slice(0, 3).map((event) => (
+                  <a className="home-history-card" href={`/event/${event.slug}`} key={event.id} data-reveal="history-card">
+                    <EventArtwork event={event} />
+                    <div className="home-history-info">
+                      <span className={`home-completed-pill ${getEventLifecycle(event) === 'cancelled' ? 'is-cancelled' : ''}`}>{getEventLifecycle(event) === 'cancelled' ? 'Cancelled' : 'Completed'}</span>
+                      <h3>{event.title}</h3>
+                      <p>▦ {formatDate(event.event_date)}</p>
+                      <p>⌖ {event.venue_name}</p>
+                      <span className="home-history-link">Lihat detail →</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            ) : !loading && <div className="home-state">Event yang sudah selesai akan muncul di sini.</div>}
+          </div>
         </section>
 
 
