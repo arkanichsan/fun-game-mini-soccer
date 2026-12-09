@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { trackPageView } from '@/lib/analytics';
 import { getEventLifecycle } from '@/lib/event-status';
+import AppIcon from '@/lib/AppIcon';
 
 type EventData = {
   id: string;
@@ -27,6 +28,17 @@ type EventData = {
   photo_documentation_url?: string | null;
   video_documentation_url?: string | null;
 };
+
+function getFacilityIcon(label: string) {
+  const value = label.toLowerCase();
+  if (value.includes('air mineral') || value.includes('water')) return 'droplets';
+  if (value.includes('videografer') || value.includes('video')) return 'video';
+  if (value.includes('fotografer') || value.includes('photographer') || value.includes('foto')) return 'camera';
+  if (value.includes('wasit') || value.includes('referee')) return 'whistle';
+  if (value.includes('pisang') || value.includes('banana')) return 'banana';
+  if (value.includes('snack')) return 'sandwich';
+  return 'image';
+}
 
 type Participant = {
   id: string;
@@ -218,7 +230,7 @@ export default function EventPage() {
         {/* Match information follows the field photo gallery. */}
         <div className="hero-match-info" data-reveal="info">
           <div className="hero-match-row">
-            <span className="hero-match-icon" aria-hidden="true">▦</span>
+            <span className="hero-match-icon" aria-hidden="true"><AppIcon name="calendar" size={20} /></span>
             <div>
               <span className="hero-match-label">TANGGAL PERTANDINGAN</span>
               <strong>{date}</strong>
@@ -226,7 +238,7 @@ export default function EventPage() {
           </div>
 
           <div className="hero-match-row">
-            <span className="hero-match-icon" aria-hidden="true">◷</span>
+            <span className="hero-match-icon" aria-hidden="true"><AppIcon name="clock" size={20} /></span>
             <div>
               <span className="hero-match-label">WAKTU KICK-OFF</span>
               <strong>
@@ -237,7 +249,7 @@ export default function EventPage() {
           </div>
 
           <div className="hero-match-row">
-            <span className="hero-match-icon" aria-hidden="true">⌖</span>
+            <span className="hero-match-icon" aria-hidden="true"><AppIcon name="map-pin" size={20} /></span>
             <div className="hero-match-location">
               <span className="hero-match-label">LOKASI PERTANDINGAN</span>
               <strong>{event.venue_name}</strong>
@@ -274,14 +286,14 @@ export default function EventPage() {
       <section className="facility-section" data-reveal="section">
         <article className="panel" data-reveal="panel">
           <div className="section-heading">
-            <span className="number">01</span>
+
             <h2>Fasilitas</h2>
           </div>
           {event.facilities?.length ? (
             <div className="facility-list">
               {event.facilities.map((f, i) => (
                 <span className="facility" key={i}>
-                  <i>✓</i>
+                  <i><AppIcon name={getFacilityIcon(f)} size={18} /></i>
                   {f}
                 </span>
               ))}
@@ -294,10 +306,10 @@ export default function EventPage() {
 
       {(event.photo_documentation_url || event.video_documentation_url) && (
         <section className="event-documentation-public" data-reveal="section">
-          <div className="event-documentation-heading"><span className="number">02</span><div><h2>Dokumentasi Event</h2><p>Lihat keseruan pertandingan ini.</p></div></div>
+          <div className="event-documentation-heading"><div><h2>Dokumentasi Event</h2><p>Lihat keseruan pertandingan ini.</p></div></div>
           <div className="event-documentation-actions">
-            {event.photo_documentation_url && <a className="event-documentation-button photo" href={event.photo_documentation_url} target="_blank" rel="noopener noreferrer"><span>▧</span><b>Foto</b><small>Foto pertandingan</small><i>↗</i></a>}
-            {event.video_documentation_url && <a className="event-documentation-button video" href={event.video_documentation_url} target="_blank" rel="noopener noreferrer"><span>▶</span><b>Video</b><small>Video pertandingan</small><i>↗</i></a>}
+            {event.photo_documentation_url && <a className="event-documentation-button photo" href={event.photo_documentation_url} target="_blank" rel="noopener noreferrer"><span><AppIcon name="image" size={22} /></span><b>Foto</b><small>Foto pertandingan</small><i><AppIcon name="external-link" size={17} /></i></a>}
+            {event.video_documentation_url && <a className="event-documentation-button video" href={event.video_documentation_url} target="_blank" rel="noopener noreferrer"><span><AppIcon name="play" size={22} /></span><b>Video</b><small>Video pertandingan</small><i><AppIcon name="external-link" size={17} /></i></a>}
           </div>
         </section>
       )}
@@ -306,7 +318,7 @@ export default function EventPage() {
         <div className="main-column">
           <article className="panel" data-reveal="panel">
             <div className="section-heading">
-              <span className="number">03</span>
+
               <h2>Daftar peserta</h2>
               <span className="count-pill">
                 {people.length} / {event.capacity}

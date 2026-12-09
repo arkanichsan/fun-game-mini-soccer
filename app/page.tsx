@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { trackPageView } from '@/lib/analytics';
 import { getEventLifecycle } from '@/lib/event-status';
+import AppIcon from '@/lib/AppIcon';
 
 type EventItem = {
   id: string;
@@ -42,7 +43,7 @@ function EventArtwork({ event, className = '' }: { event: EventItem; className?:
   return (
     <div className={`home-event-artwork ${image ? 'has-image' : ''} ${className}`}>
       {image ? <img src={image} alt={event.poster_image_url ? `Poster ${event.title}` : `Foto venue ${event.venue_name}`} /> : (
-        <div className="home-artwork-fallback"><span>FUN GAME</span><strong>MINI SOCCER</strong><b>⚽</b></div>
+        <div className="home-artwork-fallback"><span>FUN GAME</span><strong>MINI SOCCER</strong><b><AppIcon name="ball" size={42} /></b></div>
       )}
       <span className="home-artwork-shade" />
     </div>
@@ -176,7 +177,7 @@ export default function Home() {
             <a href="#upcoming">EVENT</a>
             <a href="#history">HISTORY</a>
           </nav>
-          <a className="home-admin-link" href="/admin">↗ <span>Admin</span></a>
+          <a className="home-admin-link" href="/admin"><AppIcon name="external-link" size={15} /> <span>Admin</span></a>
         </header>
 
         <section className="home-hero" data-reveal="hero">
@@ -185,7 +186,7 @@ export default function Home() {
             <h1>FUN GAME<br /><em>MINI SOCCER</em></h1>
             <p>Temukan pertandingan berikutnya, lihat keseruan event sebelumnya, dan daftarkan diri untuk bermain.</p>
           </div>
-          <div className="home-hero-watermark" aria-hidden="true">⚽</div>
+          <div className="home-hero-watermark" aria-hidden="true"><AppIcon name="ball" size={150} /></div>
         </section>
 
         <section className="home-section home-upcoming" id="upcoming" data-reveal="section">
@@ -203,17 +204,17 @@ export default function Home() {
                   <span className={`home-open-pill ${featured.status !== 'open' || getEventLifecycle(featured) === 'ongoing' ? 'is-closed' : ''}`}><i /> {getEventLifecycle(featured) === 'ongoing' ? 'Pertandingan Berlangsung' : featured.status === 'open' ? 'Pendaftaran Dibuka' : 'Pendaftaran Ditutup'}</span>
                   <h3>{featured.title}</h3>
                   <div className="home-event-facts">
-                    <span>▦ <b>{formatDate(featured.event_date)}</b></span>
-                    <span>◷ <b>{featured.start_time.slice(0, 5)}{featured.end_time ? ` – ${featured.end_time.slice(0, 5)}` : ''} WIB</b></span>
-                    <span>⌖ <b>{featured.venue_name}</b></span>
+                    <span><AppIcon name="calendar" size={18} /><b>{formatDate(featured.event_date)}</b></span>
+                    <span><AppIcon name="clock" size={18} /><b>{featured.start_time.slice(0, 5)}{featured.end_time ? ` – ${featured.end_time.slice(0, 5)}` : ''} WIB</b></span>
+                    <span><AppIcon name="map-pin" size={18} /><b>{featured.venue_name}</b></span>
                   </div>
                   <div className="home-slot-summary" aria-label="Ketersediaan slot peserta">
                     <div className="home-slot-item">
-                      <span className="home-slot-icon" aria-hidden="true">♟</span>
+                      <span className="home-slot-icon" aria-hidden="true"><AppIcon name="player" size={20} /></span>
                       <div><small>Slot Pemain</small><strong><em>{featuredPlayerCount}</em> / {featuredPlayerCapacity}</strong></div>
                     </div>
                     <div className="home-slot-item">
-                      <span className="home-slot-icon keeper" aria-hidden="true">⌁</span>
+                      <span className="home-slot-icon keeper" aria-hidden="true"><AppIcon name="goalkeeper" size={20} /></span>
                       <div><small>Slot Kiper</small><strong><em>{featuredKeeperCount}</em> / {featuredKeeperCapacity}</strong></div>
                     </div>
                     <span className={`home-slot-remaining ${featuredRemainingSlots === 0 ? 'is-full' : ''}`}>
@@ -222,7 +223,7 @@ export default function Home() {
                   </div>
                   <div className="home-featured-bottom">
                     <div className="home-fee-block"><small>HTM</small><strong>{featured.fee || 'Hubungi admin'}</strong><small className="home-fee-unit">/ Pemain</small></div>
-                    <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? 'Daftar Sekarang' : 'Lihat Detail'} <span>→</span></a>
+                    <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? (featuredRemainingSlots === 0 ? 'Daftar Waiting List' : 'Daftar Sekarang') : 'Lihat Detail'} <span>→</span></a>
                   </div>
                 </div>
               </article>
@@ -246,8 +247,8 @@ export default function Home() {
                     <div className="home-history-info">
                       {getEventLifecycle(event) === 'cancelled' && <span className="home-cancelled-pill">Cancelled</span>}
                       <h3>{event.title}</h3>
-                      <p><span aria-hidden="true">▦</span> {formatDate(event.event_date)}</p>
-                      <p><span aria-hidden="true">⌖</span> {event.venue_name}</p>
+                      <p><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)}</p>
+                      <p><AppIcon name="map-pin" size={14} /> {event.venue_name}</p>
                       <span className="home-history-link">Lihat detail →</span>
                     </div>
                   </a>

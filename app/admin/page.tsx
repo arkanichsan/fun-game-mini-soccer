@@ -4,25 +4,38 @@
 import SlotUpdateGenerator from './SlotUpdateGenerator';
 import FinancialPanel from './FinancialPanel';
 import { getEventLifecycle } from '@/lib/event-status';
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
+import AppIcon from '@/lib/AppIcon';
 
 function AdminActionIcon({ name }: { name: string }) {
-  const common = { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true as const };
-  const paths: Record<string, ReactNode> = {
-    visitor: <><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></>,
-    edit: <><path d="m16 4 4 4"/><path d="M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/></>,
-    quota: <><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></>,
-    image: <><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></>,
-    delete: <><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6"/><path d="M10 11v5m4-5v5"/></>,
-    players: <><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>,
-    close: <><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M9 14h6"/></>,
-    calendar: <><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/></>,
-    history: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
-    clock: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
-    wallet: <><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 14h2"/></>,
-    analytics: <><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 5-6"/></>,
-  };
-  return <svg {...common}>{paths[name] || <circle cx="12" cy="12" r="8"/>}</svg>;
+  const aliases: Record<string, string> = { visitor: 'external-link', edit: 'edit', quota: 'quota', image: 'image', delete: 'delete', players: 'players', close: 'close', calendar: 'calendar', history: 'history', clock: 'clock', wallet: 'wallet', analytics: 'analytics' };
+  return <AppIcon name={aliases[name] || name} size={16} />;
+}
+
+const FACILITY_OPTIONS = [
+  { label: 'Air mineral', icon: 'droplets' },
+  { label: 'Videografer', icon: 'video' },
+  { label: 'Fotografer', icon: 'camera' },
+  { label: 'Wasit', icon: 'whistle' },
+  { label: 'Pisang', icon: 'banana' },
+  { label: 'Snack', icon: 'sandwich' },
+];
+
+function normalizeFacilities(value: unknown): string[] {
+  const values = Array.isArray(value) ? value : typeof value === 'string' ? value.split(',') : [];
+  const aliases: Record<string, string> = { 'drinking water': 'Air mineral', water: 'Air mineral', photographer: 'Fotografer', videographer: 'Videografer', referee: 'Wasit', banana: 'Pisang', snacks: 'Snack' };
+  return Array.from(new Set(values.map((item) => String(item).trim()).filter(Boolean).map((item) => aliases[item.toLowerCase()] || item)));
+}
+
+function FacilityPicker({ value, onChange }: { value: string[]; onChange: (value: string[]) => void }) {
+  return <div className="facility-picker" role="group" aria-label="Pilih fasilitas event">
+    {FACILITY_OPTIONS.map((option) => {
+      const selected = value.includes(option.label);
+      return <button key={option.label} type="button" className={'facility-option' + (selected ? ' selected' : '')} aria-pressed={selected} onClick={() => onChange(selected ? value.filter((item) => item !== option.label) : [...value, option.label])}>
+        <AppIcon name={option.icon} size={19} /><span>{option.label}</span><i>{selected ? <AppIcon name="check" size={14} /> : <AppIcon name="plus" size={14} />}</i>
+      </button>;
+    })}
+  </div>;
 }
 
 export default function AdminPage() {
@@ -43,7 +56,7 @@ export default function AdminPage() {
     venue_name: '',
     venue_address: '',
     maps_url: '',
-    facilities: 'Drinking water, Photographer',
+    facilities: ['Air mineral', 'Fotografer'],
     player_capacity: '28',
     goalkeeper_capacity: '4',
     fee: 'Rp60.000',
@@ -405,9 +418,7 @@ export default function AdminPage() {
       venue_name: ev.venue_name || '',
       venue_address: ev.venue_address || '',
       maps_url: ev.maps_url || '',
-      facilities: Array.isArray(ev.facilities)
-        ? ev.facilities.join(', ')
-        : ev.facilities || '',
+      facilities: normalizeFacilities(ev.facilities),
       player_capacity: String(ev.player_capacity ?? ev.capacity ?? 0),
       goalkeeper_capacity: String(ev.goalkeeper_capacity ?? 0),
       fee: ev.fee || '',
@@ -417,7 +428,7 @@ export default function AdminPage() {
     });
   }
 
-  function updateEditForm(key: string, value: string) {
+  function updateEditForm(key: string, value: any) {
     setEditForm((current: any) => ({ ...current, [key]: value }));
   }
 
@@ -470,10 +481,7 @@ export default function AdminPage() {
           venue_name: editForm.venue_name,
           venue_address: editForm.venue_address,
           maps_url: editForm.maps_url,
-          facilities: editForm.facilities
-            .split(',')
-            .map((item: string) => item.trim())
-            .filter(Boolean),
+          facilities: editForm.facilities || [],
           player_capacity: playerCapacity,
           goalkeeper_capacity: goalkeeperCapacity,
           fee: editForm.fee,
@@ -613,10 +621,7 @@ export default function AdminPage() {
 
     const payload = {
       ...form,
-      facilities: form.facilities
-        .split(',')
-        .map((x) => x.trim())
-        .filter(Boolean),
+      facilities: form.facilities,
       player_capacity: playerCapacity,
       goalkeeper_capacity: goalkeeperCapacity,
       capacity: playerCapacity + goalkeeperCapacity,
@@ -649,7 +654,7 @@ export default function AdminPage() {
     }
   }
 
-  const update = (k: string, v: string) => {
+  const update = (k: string, v: any) => {
     setForm((s) => ({ ...s, [k]: v }));
   };
 
@@ -907,15 +912,11 @@ export default function AdminPage() {
               FACILITIES & NOTES
             </div>
 
-            <label>
-              Facilities
-              <input
-                value={form.facilities}
-                onChange={(e) => update('facilities', e.target.value)}
-                placeholder="Drinking water, Photographer, Restroom"
-              />
-              <small>Separate each facility with commas.</small>
-            </label>
+            <div className="admin-field-group">
+              <span className="admin-field-label">Facilities</span>
+              <FacilityPicker value={form.facilities} onChange={(value) => update('facilities', value)} />
+              <small>Select all facilities included in this event.</small>
+            </div>
 
             <label>
               Additional description
@@ -996,14 +997,14 @@ export default function AdminPage() {
 
               <div className="event-card-meta">
                 <span><AdminActionIcon name="calendar" />{ev.event_date || 'Date not set'}</span>
-                <span><AdminActionIcon name="visitor" />{ev.venue_name || 'Venue not set'}</span>
+                <span><AdminActionIcon name="map-pin" />{ev.venue_name || 'Venue not set'}</span>
                 {(ev.start_time || ev.end_time) && <span><AdminActionIcon name="clock" />{[ev.start_time, ev.end_time].filter(Boolean).join(' – ')}</span>}
               </div>
 
               <div className="event-card-stats">
                 <div><AdminActionIcon name="players" /><strong>{ev.participants?.length || 0}<small> / {ev.capacity || 0}</small></strong><span>Participants</span></div>
-                <div><AdminActionIcon name="quota" /><strong>{ev.player_capacity ?? ev.capacity ?? 0}</strong><span>Players</span></div>
-                <div><AdminActionIcon name="players" /><strong>{ev.goalkeeper_capacity ?? 0}</strong><span>Goalkeepers</span></div>
+                <div><AdminActionIcon name="player" /><strong>{ev.player_capacity ?? ev.capacity ?? 0}</strong><span>Players</span></div>
+                <div><AdminActionIcon name="goalkeeper" /><strong>{ev.goalkeeper_capacity ?? 0}</strong><span>Goalkeepers</span></div>
               </div>
 
               <div className={`event-admin-management-grid ${expandedFinancial.includes(ev.id) || expandedDocumentation.includes(ev.id) ? "is-expanded" : ""}`}>
@@ -1144,15 +1145,11 @@ export default function AdminPage() {
 
                   <div className="form-section-title">FACILITIES & NOTES</div>
 
-                  <label>
-                    Facilities
-                    <input
-                      value={editForm.facilities}
-                      onChange={(e) => updateEditForm('facilities', e.target.value)}
-                      placeholder="Drinking water, Photographer, Videographer"
-                    />
-                    <small>Separate each facility with commas.</small>
-                  </label>
+                  <div className="admin-field-group">
+                    <span className="admin-field-label">Facilities</span>
+                    <FacilityPicker value={editForm.facilities || []} onChange={(value) => updateEditForm('facilities', value)} />
+                    <small>Select all facilities included in this event.</small>
+                  </div>
 
                   <label>
                     Additional description

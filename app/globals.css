@@ -2824,3 +2824,53 @@
   border-color:#182E26!important;
 }
 .home-header.is-scrolled .home-admin-link svg{color:inherit}
+
+
+/* Shared SVG icon system: stable sizing and alignment across iOS and Android. */
+.home-event-facts>span,.directory-meta,.event-card-meta>span,.hero-match-icon,
+.history-venue-overlay b,.history-venue-overlay small,.history-card-detail p,
+.history-doc-label,.history-doc-links a,.event-documentation-button>span,
+.event-documentation-button>i,.facility>i,.home-slot-icon,.home-slot-icon svg{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.home-event-facts>span{gap:10px;align-items:center}
+.home-event-facts>span>svg{flex:0 0 18px;width:18px;height:18px;color:#b8f36a}
+.home-slot-icon svg{width:20px;height:20px;stroke-width:2}
+.home-slot-icon.keeper svg{width:20px;height:20px}
+.directory-meta{justify-content:flex-start;gap:9px}
+.directory-meta>svg{flex:0 0 17px;color:#78a83b}
+.event-card-meta>span{justify-content:flex-start;gap:8px}
+.hero-match-icon{flex:0 0 34px}
+.hero-match-icon svg{width:20px;height:20px}
+.history-venue-overlay b,.history-venue-overlay small{justify-content:flex-start;gap:6px;flex-wrap:wrap}
+.history-venue-overlay svg{flex:0 0 auto}
+.history-card-detail p{justify-content:flex-start;gap:7px}
+.history-doc-label{gap:8px}
+.history-doc-links a{gap:7px}
+.event-documentation-button>span svg,.event-documentation-button>i svg{display:block;flex:0 0 auto}
+.facility>i{width:26px;height:26px;flex:0 0 26px;font-style:normal}
+.facility>i svg{width:18px;height:18px}
+.home-hero-watermark svg{opacity:.16;stroke-width:1.1}
+.home-artwork-fallback b svg,.visual-ball svg,.history-visual-fallback svg{display:block}
+
+/* Multi-select facility picker used by both create and edit event forms. */
+.admin-field-group{display:grid;gap:9px;margin:0 0 18px}
+.admin-field-label{display:block;color:#34483b;font-size:12px;font-weight:800}
+.facility-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.facility-option{
+  min-width:0;min-height:48px;display:flex;align-items:center;gap:9px;padding:10px 11px;
+  border:1px solid #dfe7dc;border-radius:11px;background:#f8faf6;color:#526257;
+  font:700 11px 'DM Sans',sans-serif;text-align:left;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease;
+}
+.facility-option>svg{flex:0 0 19px;color:#688b48}
+.facility-option span{min-width:0;flex:1}
+.facility-option i{width:21px;height:21px;display:grid;place-items:center;flex:0 0 21px;border:1px solid #d4ded0;border-radius:50%;font-style:normal}
+.facility-option.selected{border-color:#8ebc5a;background:#edf7df;color:#18372a;box-shadow:inset 0 0 0 1px rgba(142,188,90,.12)}
+.facility-option.selected>svg,.facility-option.selected i{color:#4c7e2d}
+.facility-option:hover{transform:translateY(-1px);border-color:#9dbb83}
+@media(max-width:760px){.facility-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.facility-option{min-height:45px;padding:9px;font-size:10px}}
+
+/* SVG icon sizing inside the generated slot-update image. */

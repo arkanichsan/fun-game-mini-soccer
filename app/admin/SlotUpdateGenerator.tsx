@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
+import AppIcon from '@/lib/AppIcon';
 
 type Participant = {
   id: string;
@@ -201,7 +202,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
                 aria-label="Sudah melakukan pembayaran"
                 style={styles.paymentCheck}
               >
-                ✓
+                <AppIcon name="check" size={11} />
               </span>
             ) : null}
           </div>
@@ -305,7 +306,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
           </section>
 
           <div style={styles.paymentLegend}>
-            <span style={styles.paymentCheck}>✓</span>
+            <span style={styles.paymentCheck}><AppIcon name="check" size={11} /></span>
             <span>Sudah melakukan pembayaran</span>
           </div>
 
@@ -340,7 +341,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
 
           <section style={styles.eventInfo}>
             <div style={styles.infoItem}>
-              <span style={styles.infoIcon}>◷</span>
+              <span style={styles.infoIcon}><AppIcon name="clock" size={17} /></span>
               <div style={styles.infoText}>
                 <b>WAKTU</b>
                 <span>
@@ -351,7 +352,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             </div>
 
             <div style={styles.infoItem}>
-              <span style={styles.infoIcon}>◎</span>
+              <span style={styles.infoIcon}><AppIcon name="map-pin" size={17} /></span>
               <div style={styles.infoText}>
                 <b>LOKASI</b>
                 <span>{selectedEvent.venue_name || '-'}</span>
@@ -362,7 +363,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             </div>
 
             <div style={{ ...styles.infoItem, borderRight: 'none', paddingRight: 0 }}>
-              <span style={styles.infoIcon}>↗</span>
+              <span style={styles.infoIcon}><AppIcon name="wallet" size={17} /></span>
               <div style={styles.infoText}>
                 <b>HTM</b>
                 <span>{selectedEvent.fee ?? '-'}</span>

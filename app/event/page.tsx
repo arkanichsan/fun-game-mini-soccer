@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { trackPageView } from '@/lib/analytics';
 import { getEventLifecycle } from '@/lib/event-status';
+import AppIcon from '@/lib/AppIcon';
 
 type EventItem = {
   id: string; slug: string; title: string; event_date: string; start_time: string;
@@ -104,7 +105,7 @@ export default function EventDirectoryPage() {
             <h1>PILIH EVENT.<br /><em>GABUNG MAIN.</em></h1>
             <p>Lihat pertandingan yang sedang dibuka atau nostalgia lewat event yang sudah selesai.</p>
           </div>
-          <div className="directory-hero-mark" aria-hidden="true">⚽</div>
+          <div className="directory-hero-mark" aria-hidden="true"><AppIcon name="ball" size={120} /></div>
           <div className="directory-hero-bottom">
             <span>MINI SOCCER EVENTS</span>
             <span>PLAY TOGETHER · STAY CONNECTED</span>
@@ -114,10 +115,10 @@ export default function EventDirectoryPage() {
         <section className="directory-content">
           <div className="directory-switcher" data-reveal="switcher" role="tablist" aria-label="Kategori event">
             <button className={activeTab === 'ongoing' ? 'active' : ''} onClick={() => { trackPageView('ongoing_tab'); setActiveTab('ongoing'); }} role="tab" aria-selected={activeTab === 'ongoing'}>
-              <span className="switch-icon">◷</span> ONGOING EVENT <b>{ongoing.length}</b>
+              <span className="switch-icon"><AppIcon name="clock" size={17} /></span> ONGOING EVENT <b>{ongoing.length}</b>
             </button>
             <button className={activeTab === 'history' ? 'active' : ''} onClick={() => { trackPageView('history_tab'); setActiveTab('history'); }} role="tab" aria-selected={activeTab === 'history'}>
-              <span className="switch-icon">↺</span> HISTORY EVENT <b>{history.length}</b>
+              <span className="switch-icon"><AppIcon name="history" size={17} /></span> HISTORY EVENT <b>{history.length}</b>
             </button>
           </div>
 
@@ -157,15 +158,15 @@ export default function EventDirectoryPage() {
                 return activeTab === 'ongoing' ? (
                   <article className="directory-event-card" key={event.id} data-reveal="event-card">
                     <div className={`directory-event-visual ${coverImage ? 'has-event-photo' : ''}`}>
-                      {coverImage ? <img className="directory-event-photo" src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <><div className="visual-grid" /><span className="visual-ball">⚽</span></>}
-                      <span className="history-venue-overlay"><b>⌖ {event.venue_name}</b><small>▦ {formatDate(event.event_date)}</small></span>
+                      {coverImage ? <img className="directory-event-photo" src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <><div className="visual-grid" /><span className="visual-ball"><AppIcon name="ball" size={48} /></span></>}
+                      <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)} · <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
                     </div>
                     <div className="directory-event-info">
                       <div className="directory-event-status"><i /> {eventLabel}</div>
                       <h3>{event.title}</h3>
-                      <div className="directory-meta"><span>▦</span>{formatDate(event.event_date)}</div>
-                      <div className="directory-meta"><span>◷</span>{event.start_time.slice(0, 5)}{event.end_time ? ` – ${event.end_time.slice(0, 5)}` : ''} WIB</div>
-                      <div className="directory-meta"><span>⌖</span>{event.venue_name}</div>
+                      <div className="directory-meta"><AppIcon name="calendar" size={17} />{formatDate(event.event_date)}</div>
+                      <div className="directory-meta"><AppIcon name="clock" size={17} />{event.start_time.slice(0, 5)}{event.end_time ? ` – ${event.end_time.slice(0, 5)}` : ''} WIB</div>
+                      <div className="directory-meta"><AppIcon name="map-pin" size={17} />{event.venue_name}</div>
                     </div>
                     <div className="directory-event-stats">
                       <div className="directory-stat-pair">
@@ -180,27 +181,27 @@ export default function EventDirectoryPage() {
                 ) : (
                   <article className="directory-history-card" key={event.id} data-reveal="history-card">
                     <a className={`history-visual ${coverImage ? 'has-event-photo' : ''}`} href={`/event/${event.slug}`} aria-label={`Detail ${event.title}`}>
-                      {coverImage ? <img src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <span className="history-visual-fallback">⚽</span>}
-                      <span className="history-venue-overlay"><b>⌖ {event.venue_name}</b><small>▦ {formatDate(event.event_date)}</small></span>
+                      {coverImage ? <img src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <span className="history-visual-fallback"><AppIcon name="ball" size={36} /></span>}
+                      <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)} · <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
                     </a>
                     <div className="history-info">
                       <a className="history-card-detail" href={`/event/${event.slug}`}>
                         <span className="history-badge">{lifecycle === 'cancelled' ? 'CANCELLED' : '✓ SELESAI'}</span>
                         <h3>{event.title}</h3>
-                        <p>▦ {formatDate(event.event_date)}</p>
-                        <p>♙ {filled} PESERTA</p>
+                        <p><AppIcon name="calendar" size={15} /> {formatDate(event.event_date)}</p>
+                        <p><AppIcon name="players" size={15} /> {filled} PESERTA</p>
                         <span className="history-arrow">↗</span>
                       </a>
                       <div className="history-documentation">
                         <button type="button" className="history-doc-toggle" aria-expanded={docsAreOpen} onClick={() => setExpandedDocs((current) => docsAreOpen ? current.filter((id) => id !== event.id) : [...current, event.id])}>
-                          <span className="history-doc-label"><span className="history-doc-folder" aria-hidden="true">▧</span> Dokumentasi</span>
-                          <svg className="history-doc-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                          <span className="history-doc-label"><span className="history-doc-folder" aria-hidden="true"><AppIcon name="folder" size={16} /></span> Dokumentasi</span>
+                          <AppIcon className="history-doc-chevron" name="chevron-down" size={18} />
                         </button>
                         {docsAreOpen && (
                           hasDocs ? (
                             <div className="history-doc-links">
-                              {hasPhotoDoc && <a className="history-doc-photo" href={event.photo_documentation_url!} target="_blank" rel="noopener noreferrer">◎ Foto</a>}
-                              {hasVideoDoc && <a className="history-doc-video" href={event.video_documentation_url!} target="_blank" rel="noopener noreferrer">▶ Video</a>}
+                              {hasPhotoDoc && <a className="history-doc-photo" href={event.photo_documentation_url!} target="_blank" rel="noopener noreferrer"><AppIcon name="image" size={16} /> Foto</a>}
+                              {hasVideoDoc && <a className="history-doc-video" href={event.video_documentation_url!} target="_blank" rel="noopener noreferrer"><AppIcon name="play" size={16} /> Video</a>}
                             </div>
                           ) : <p className="history-doc-empty">Dokumentasi belum tersedia.</p>
                         )}
