@@ -3106,3 +3106,17 @@
   .participant-history-item { padding: 18px 20px; }
 }
 
+
+/* Desktop full-bleed navigation; align the brand mark with the hero copy. */
+@media (min-width: 1024px) {
+  .home-header {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-left: calc(var(--desktop-gutter) + 6%);
+    padding-right: calc(var(--desktop-gutter) + 6%);
+    box-sizing: border-box;
+    background: #182E26;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+  .home-header .home-brand { margin-left: 0; }
+}
