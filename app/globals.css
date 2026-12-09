@@ -3157,3 +3157,20 @@
     opacity: .18;
   }
 }
+
+/* Desktop only: pin the homepage hero heading to the same left gutter as the event sections. */
+@media (min-width: 1024px) {
+  .home-hero {
+    padding-left: var(--desktop-gutter) !important;
+  }
+  .home-hero-copy {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    text-align: left !important;
+  }
+  .home-hero h1,
+  .home-hero p,
+  .home-hero .home-eyebrow {
+    text-align: left !important;
+  }
+}
