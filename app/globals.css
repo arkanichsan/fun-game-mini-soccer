@@ -3120,3 +3120,40 @@
   }
   .home-header .home-brand { margin-left: 0; }
 }
+/* Desktop homepage refinements: left-aligned hero, larger ball, right-side nav group. */
+@media (min-width: 1024px) {
+  .home-header {
+    justify-content: flex-start;
+    gap: 32px;
+  }
+  .home-header .home-nav {
+    margin-left: auto;
+    gap: 30px;
+  }
+  .home-header .home-admin-link {
+    margin-left: 0;
+  }
+  .home-hero {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .home-hero-copy {
+    width: min(100%, 760px);
+    max-width: 760px;
+    margin: 0 auto 0 0;
+    text-align: left;
+  }
+  .home-hero h1,
+  .home-hero p,
+  .home-hero .home-eyebrow {
+    text-align: left;
+  }
+  .home-hero-watermark svg {
+    width: clamp(300px, 28vw, 390px) !important;
+    height: clamp(300px, 28vw, 390px) !important;
+  }
+  .home-hero-watermark {
+    right: 5%;
+    opacity: .18;
+  }
+}
