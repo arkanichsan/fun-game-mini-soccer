@@ -2874,3 +2874,25 @@
 @media(max-width:760px){.facility-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.facility-option{min-height:45px;padding:9px;font-size:10px}}
 
 /* SVG icon sizing inside the generated slot-update image. */
+
+/* Layout corrections: align event facts and normalize facility/history stacks. */
+.home-featured-details{align-items:stretch}
+.home-event-facts{width:100%;justify-items:stretch;align-self:stretch}
+.home-event-facts>span{width:100%;justify-content:flex-start;text-align:left}
+.home-event-facts>span>svg{flex:0 0 18px}
+.facility-section .panel{display:flex;flex-direction:column;justify-content:center}
+.facility-section .section-heading{margin-bottom:14px}
+.facility-list{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));justify-content:center;align-content:center;gap:10px 12px}
+.facility{display:inline-flex;align-items:center;justify-content:flex-start;min-height:46px;white-space:normal}
+.directory-event-info{display:flex;flex-direction:column;align-items:stretch}
+.directory-event-info .directory-meta{display:flex;width:100%;justify-content:flex-start;align-items:center;margin:8px 0;text-align:left}
+.history-card-detail{display:flex;flex-direction:column;align-items:flex-start;width:100%}
+.history-card-detail p{display:flex;width:100%;align-items:center;justify-content:flex-start;margin:6px 0;text-align:left}
+.history-card-detail p svg{flex:0 0 15px}
+.history-arrow{align-self:flex-end}
+@media(max-width:640px){
+  .facility-list{grid-template-columns:repeat(2,minmax(0,max-content));justify-content:center;gap:9px 10px}
+  .facility{min-height:44px}
+  .directory-event-info .directory-meta{margin:7px 0}
+  .history-card-detail p{margin:7px 0}
+}
