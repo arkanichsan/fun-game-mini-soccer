@@ -12,7 +12,8 @@ export const metadata: Metadata = {
     title: 'Fun Game',
   },
   icons: {
-    icon: '/icons/icon-192.png',
+    icon: '/icons/icon.svg',
+    shortcut: '/icons/icon.svg',
     apple: '/icons/icon-192.png',
   },
 };
