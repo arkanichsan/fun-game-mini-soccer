@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   icons: {
     icon: '/icons/icon.svg',
     shortcut: '/icons/icon.svg',
-    apple: '/icons/icon-192.png',
+    apple: '/icons/apple-touch-icon.png',
   },
 };
 
