@@ -1,8 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#182E26"/>
-  <path d="M78 410 130 102h44l-52 308Z" fill="#A3E635"/>
-  <g fill="#fff" font-family="Arial Black,Arial,sans-serif" font-style="italic" font-weight="900" font-size="35">
-    <text x="194" y="212">FUN GAME</text>
-    <text x="194" y="284">MINI SOCCER</text>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123D2D"/>
+      <stop offset="1" stop-color="#061F18"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="112" y="145" width="288" height="222" rx="34"/>
+    <path d="M256 145v222 M256 202a54 54 0 1 0 0 108a54 54 0 1 0 0-108"/>
+    <path d="M112 211h54a22 22 0 0 1 22 22v46a22 22 0 0 1-22 22h-54 M400 211h-54a22 22 0 0 0-22 22v46a22 22 0 0 0 22 22h54"/>
+  </g>
+  <g fill="none" stroke="#A3E635" stroke-width="31" stroke-linecap="square">
+    <path d="M82 178 119 108h85"/>
+    <path d="M430 334 393 404h-85"/>
   </g>
 </svg>
