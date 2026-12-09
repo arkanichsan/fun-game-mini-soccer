@@ -2896,3 +2896,64 @@
   .directory-event-info .directory-meta{margin:7px 0}
   .history-card-detail p{margin:7px 0}
 }
+
+/* Final mobile polish requested from annotated screenshots. */
+/* Venue/date overlay: consistent icon columns and clean two-line alignment. */
+.directory-event-visual .history-venue-overlay{
+  left:14px!important;
+  right:auto!important;
+  bottom:14px!important;
+  width:max-content!important;
+  max-width:calc(100% - 28px)!important;
+  align-items:stretch!important;
+  gap:6px!important;
+  padding:9px 12px!important;
+}
+.directory-event-visual .history-venue-overlay b,
+.directory-event-visual .history-venue-overlay small{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  width:100%;
+  min-width:0;
+  text-align:left;
+}
+.directory-event-visual .history-venue-overlay b svg,
+.directory-event-visual .history-venue-overlay small svg{
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+}
+.directory-event-visual .history-venue-overlay b{font-size:clamp(11px,1.1vw,14px)!important;line-height:1.25!important}
+.directory-event-visual .history-venue-overlay small{font-size:clamp(10px,.95vw,12px)!important;line-height:1.25!important}
+@media(max-width:640px){
+  .directory-event-visual .history-venue-overlay{left:10px!important;bottom:10px!important;max-width:calc(100% - 20px)!important;padding:8px 10px!important}
+  .directory-event-visual .history-venue-overlay b{font-size:11px!important}
+  .directory-event-visual .history-venue-overlay small{font-size:10px!important}
+}
+/* History card: remove the isolated arrow and collapse the unused vertical gap. */
+.history-info{justify-content:flex-start!important;align-items:stretch}
+.history-card-detail{display:flex!important;flex-direction:column;align-items:flex-start;gap:0}
+.history-arrow{display:none!important}
+.history-documentation{margin-top:12px!important}
+/* Admin event KPI tiles: center each icon, value and label within its own column. */
+.event-card-stats>div{
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-width:0;
+  padding:2px 6px;
+  text-align:center;
+}
+.event-card-stats>div+div{padding-left:6px!important}
+.event-card-stats svg{display:block;flex:none;width:23px;height:23px;margin:0}
+.event-card-stats strong{display:block;line-height:1.05;text-align:center}
+.event-card-stats span{display:block;text-align:center;line-height:1.2}
+@media(max-width:560px){
+  .event-card-stats>div{padding:2px 3px}
+  .event-card-stats svg{width:20px;height:20px}
+}

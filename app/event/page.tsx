@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useMemo, useState } from 'react';
 import { trackPageView } from '@/lib/analytics';
@@ -108,7 +108,7 @@ export default function EventDirectoryPage() {
           <div className="directory-hero-mark" aria-hidden="true"><AppIcon name="ball" size={120} /></div>
           <div className="directory-hero-bottom">
             <span>MINI SOCCER EVENTS</span>
-            <span>PLAY TOGETHER · STAY CONNECTED</span>
+            <span>PLAY TOGETHER Â· STAY CONNECTED</span>
           </div>
         </section>
 
@@ -128,7 +128,6 @@ export default function EventDirectoryPage() {
               <h2>{activeTab === 'ongoing' ? 'ONGOING EVENT' : 'HISTORY EVENT'}</h2>
               <p>{activeTab === 'ongoing' ? 'Event yang masih dibuka untuk pendaftaran.' : 'Rekap pertandingan yang sudah selesai diselenggarakan.'}</p>
             </div>
-            <span className="directory-total">{String(visibleEvents.length).padStart(2, '0')} EVENT</span>
           </div>
 
           {loading ? (
@@ -137,7 +136,7 @@ export default function EventDirectoryPage() {
             <div className="directory-empty">{error}</div>
           ) : visibleEvents.length === 0 ? (
             <div className="directory-empty">
-              <span className="empty-ball">⚽</span>
+              <span className="empty-ball">âš½</span>
               <strong>{activeTab === 'ongoing' ? 'Belum ada event yang dibuka.' : 'Belum ada history event.'}</strong>
               <p>{activeTab === 'ongoing' ? 'Pantau terus, pertandingan berikutnya segera hadir.' : 'Event yang sudah selesai akan muncul di sini.'}</p>
             </div>
@@ -159,13 +158,13 @@ export default function EventDirectoryPage() {
                   <article className="directory-event-card" key={event.id} data-reveal="event-card">
                     <div className={`directory-event-visual ${coverImage ? 'has-event-photo' : ''}`}>
                       {coverImage ? <img className="directory-event-photo" src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <><div className="visual-grid" /><span className="visual-ball"><AppIcon name="ball" size={48} /></span></>}
-                      <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)} · <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
+                      <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)} Â· <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
                     </div>
                     <div className="directory-event-info">
                       <div className="directory-event-status"><i /> {eventLabel}</div>
                       <h3>{event.title}</h3>
                       <div className="directory-meta"><AppIcon name="calendar" size={17} />{formatDate(event.event_date)}</div>
-                      <div className="directory-meta"><AppIcon name="clock" size={17} />{event.start_time.slice(0, 5)}{event.end_time ? ` – ${event.end_time.slice(0, 5)}` : ''} WIB</div>
+                      <div className="directory-meta"><AppIcon name="clock" size={17} />{event.start_time.slice(0, 5)}{event.end_time ? ` â€“ ${event.end_time.slice(0, 5)}` : ''} WIB</div>
                       <div className="directory-meta"><AppIcon name="map-pin" size={17} />{event.venue_name}</div>
                     </div>
                     <div className="directory-event-stats">
@@ -176,21 +175,20 @@ export default function EventDirectoryPage() {
                       <div className="directory-progress"><span style={{ width: `${percentage}%` }} /></div>
                       <div className="directory-progress-caption">{percentage}% TERISI</div>
                     </div>
-                    <a className="directory-event-cta" href={`/event/${event.slug}`}>{isOpen ? 'LIHAT & GABUNG' : 'LIHAT DETAIL'} <span>↗</span></a>
+                    <a className="directory-event-cta" href={`/event/${event.slug}`}>{isOpen ? 'LIHAT & GABUNG' : 'LIHAT DETAIL'} <span>â†—</span></a>
                   </article>
                 ) : (
                   <article className="directory-history-card" key={event.id} data-reveal="history-card">
                     <a className={`history-visual ${coverImage ? 'has-event-photo' : ''}`} href={`/event/${event.slug}`} aria-label={`Detail ${event.title}`}>
                       {coverImage ? <img src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <span className="history-visual-fallback"><AppIcon name="ball" size={36} /></span>}
-                      <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)} · <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
+                      <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)} Â· <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
                     </a>
                     <div className="history-info">
                       <a className="history-card-detail" href={`/event/${event.slug}`}>
-                        <span className="history-badge">{lifecycle === 'cancelled' ? 'CANCELLED' : '✓ SELESAI'}</span>
+                        <span className="history-badge">{lifecycle === 'cancelled' ? 'CANCELLED' : 'âœ“ SELESAI'}</span>
                         <h3>{event.title}</h3>
                         <p><AppIcon name="calendar" size={15} /> {formatDate(event.event_date)}</p>
                         <p><AppIcon name="players" size={15} /> {filled} PESERTA</p>
-                        <span className="history-arrow">↗</span>
                       </a>
                       <div className="history-documentation">
                         <button type="button" className="history-doc-toggle" aria-expanded={docsAreOpen} onClick={() => setExpandedDocs((current) => docsAreOpen ? current.filter((id) => id !== event.id) : [...current, event.id])}>
@@ -216,7 +214,7 @@ export default function EventDirectoryPage() {
 
         <footer className="directory-footer" data-reveal="footer">
           <strong>FUN GAME <em>MINI SOCCER</em></strong>
-          <span>BUILT FOR THE COMMUNITY · EST. 2026</span>
+          <span>BUILT FOR THE COMMUNITY Â· EST. 2026</span>
         </footer>
       </div>
     </main>
