@@ -3505,3 +3505,5 @@
  .round-public-table-head,.round-public-table-row{grid-template-columns:16px minmax(0,1fr) 23px 23px 29px 37px;font-size:8px;gap:3px}
  .round-public-table-row strong{font-size:8px}
 }
+
+.round-original-photo-link{display:inline-block;margin:6px 0 2px;color:#397a28;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}

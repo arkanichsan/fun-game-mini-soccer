@@ -5,7 +5,7 @@ import AppIcon from '@/lib/AppIcon';
 
 type EventOption = { id: string; title: string; event_date?: string; venue_name?: string };
 type Match = { team_a: string; team_b: string; score_a: number; score_b: number };
-type Award = { category: string; winner_name: string; photo_url: string; winner_stat: string };
+type Award = { category: string; winner_name: string; photo_url: string; original_photo_url?: string; winner_stat: string };
 type PlayerStat = { player_name: string; photo_url: string; goals: number; assists: number };
 const TEAMS = ['Tim Merah', 'Tim Biru', 'Tim Hitam', 'Tim Putih'];
 const AWARDS = [
@@ -70,13 +70,14 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
     if (!file) return;
     setUploading(category); setError(''); setMessage('');
     try {
-      const form = new FormData(); form.append('files', file);
-      const response = await fetch('/api/admin/event-images', { method: 'POST', body: form });
+      const form = new FormData(); form.append('file', file);
+      const response = await fetch('/api/admin/award-images', { method: 'POST', body: form });
       const data = await response.json();
-      if (!response.ok || !data.urls?.[0]) throw new Error(data.error || 'Upload foto gagal.');
-      updateAward(category, { photo_url: data.urls[0] });
-      setMessage('Foto berhasil diunggah.');
-    } catch (err) { setError(err instanceof Error ? err.message : 'Upload foto gagal.'); }
+      if (!response.ok || !data.url || !data.originalUrl) throw new Error(data.error || 'Background removal foto gagal.');
+      updateAward(category, { photo_url: data.url, original_photo_url: data.originalUrl });
+      const cost = data.cost?.amount ? ` Estimasi biaya: $${data.cost.amount} USD.` : '';
+      setMessage(`Background berhasil dihapus. Foto asli tetap disimpan.${cost}`);
+    } catch (err) { setError(err instanceof Error ? err.message : 'Background removal foto gagal.'); }
     finally { setUploading(''); }
   }
 
@@ -169,8 +170,9 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
                 <label className="round-upload">
                   {award.photo_url ? <img src={award.photo_url} alt={`Foto ${definition.label}`}/> : <span><AppIcon name="image-plus" size={23}/><small>Upload foto</small></span>}
                   <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => uploadPhoto(definition.category, e.target.files?.[0])} disabled={uploading === definition.category}/>
-                  <em>{uploading === definition.category ? 'Mengunggah...' : award.photo_url ? 'Ganti Foto' : 'Pilih Foto'}</em>
+                  <em>{uploading === definition.category ? 'Menghapus background...' : award.photo_url ? 'Ganti Foto' : 'Pilih Foto'}</em>
                 </label>
+                {award.original_photo_url && <a className="round-original-photo-link" href={award.original_photo_url} target="_blank" rel="noreferrer">Lihat foto asli</a>}
                 {definition.category === 'champion' ? <select value={award.winner_name} onChange={(e) => updateAward(definition.category, { winner_name: e.target.value })}><option value="">Pilih tim juara</option>{TEAMS.map((team) => <option key={team}>{team}</option>)}</select> : <input placeholder="Nama pemenang" value={award.winner_name} onChange={(e) => updateAward(definition.category, { winner_name: e.target.value })}/>}
                 {definition.category !== 'top_goalkeeper' && <input placeholder={definition.category === 'top_scorer' ? 'Jumlah gol (contoh: 8 Goals)' : definition.category === 'top_assist' ? 'Jumlah assist (contoh: 6 Assists)' : 'Keterangan tambahan (opsional)'} value={award.winner_stat} onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value })}/>}
                 {definition.category === 'top_goalkeeper' && <input placeholder="Statistik keeper (opsional)" value={award.winner_stat} onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value })}/>}
