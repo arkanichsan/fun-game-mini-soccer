@@ -3507,6 +3507,29 @@
 }
 
 
+/* Distinct but coordinated color identities for the two homepage recap cards. */
+.round-home-awards .round-home-card{
+  border:1px solid #eadfc7!important;
+  background:linear-gradient(145deg,#fffaf0 0%,#f7eedb 100%)!important;
+  box-shadow:0 12px 30px rgba(125,91,43,.08)!important;
+}
+.round-home-awards .round-heading-icon{background:#a87832;color:#fff}
+.round-home-awards .round-heading-icon svg{stroke:#fff}
+.round-home-awards .round-event-badge{background:#f0dfbd;color:#735526}
+.round-home-awards .round-award-public{border-color:#eee2cb;background:rgba(255,255,255,.76)}
+.round-home-awards .round-award-public-placeholder{background:#edf3e4;color:#71926d}
+.round-home-awards .round-public-standings{border-color:#eadfc9;background:rgba(255,255,255,.82)}
+.round-home-alltime .round-home-card{
+  border:1px solid #dcebd0!important;
+  background:linear-gradient(145deg,#f5fbe9 0%,#e8f3dc 100%)!important;
+  box-shadow:0 12px 30px rgba(69,112,49,.08)!important;
+}
+.round-home-alltime .round-alltime-row{
+  border-color:#dcebcf;
+  background:linear-gradient(110deg,#fbfff5 0%,#e6f2d9 100%);
+}
+.round-home-alltime .round-alltime-icon{background:#a3e635;color:#17382c}
+
 /* ROUND brand mark: white on forest navigation, green after the light transition. */
 .round-brand-logo{display:block;width:115px;height:auto;max-height:44px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .28s ease}
 .home-header.is-scrolled .round-brand-logo,.site-page-header.is-scrolled .round-brand-logo,.admin-head.is-scrolled .round-brand-logo{filter:none}
