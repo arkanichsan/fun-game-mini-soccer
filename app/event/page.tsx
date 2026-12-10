@@ -22,6 +22,15 @@ function formatDate(value: string) {
 }
 
 export default function EventDirectoryPage() {
+  useEffect(() => {
+    const header = document.querySelector('.site-page-header');
+    if (!header) return;
+    const update = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
   const [events, setEvents] = useState<EventItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');

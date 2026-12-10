@@ -47,6 +47,15 @@ export default function AdminPage() {
   const [activeSection, setActiveSection] = useState<'events' | 'history' | 'create' | 'financial' | 'participants' | 'analytics'>('events');
   const showArchivedEvents = activeSection === 'history';
 
+  useEffect(() => {
+    const header = document.querySelector('.admin-head');
+    if (!header) return;
+    const update = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
   const [form, setForm] = useState({
     title: 'FUN GAME MINI SOCCER',
     slug: 'fun-game-001',
