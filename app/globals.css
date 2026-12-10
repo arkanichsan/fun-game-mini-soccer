@@ -956,6 +956,16 @@
 }
 
 
+/* Shared navigation on Event and Event Detail pages; homepage keeps its existing Admin action. */
+.site-page-header{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100vw;min-height:104px;margin:0 0 28px calc(50% - 50vw);padding:16px max(24px,calc((100vw - 1440px)/2));background:#182E26;border-bottom:1px solid rgba(255,255,255,.12)}
+.site-page-brand,.admin-head-brand{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.site-page-brand strong,.admin-head-brand strong{font-family:'Barlow Condensed',sans-serif;font-size:25px;font-weight:900;line-height:.88;letter-spacing:-.3px}
+.site-page-brand-mark{display:block;width:12px;height:58px;flex:0 0 12px;border-radius:3px;background:#A3E635;transform:skew(-13deg)}
+.site-page-home-link,.admin-head-home{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:144px;min-height:58px;padding:0 22px;border:1px solid rgba(255,255,255,.68);border-radius:18px;color:#fff;background:transparent;text-decoration:none;font:800 15px 'DM Sans',sans-serif;transition:background .18s ease,border-color .18s ease}
+.site-page-home-link:hover,.admin-head-home:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.event-shell>.site-page-header{margin-bottom:28px}
+@media(max-width:760px){.site-page-header{min-height:76px;margin-bottom:18px;padding:12px 18px}.site-page-brand strong,.admin-head-brand strong{font-size:19px}.site-page-brand-mark{width:9px;height:44px;flex-basis:9px}.site-page-home-link,.admin-head-home{min-width:104px;min-height:46px;padding:0 14px;border-radius:13px;font-size:13px}}
+
 /* Admin navigation drawer and compact dashboard header. */
 .admin-shell { width:min(100% - 40px,1120px); }
 .admin-head {
@@ -3174,3 +3184,11 @@
     text-align: left !important;
   }
 }
+
+/* Final admin header alignment: brand left, Home action right, matching the public navbar. */
+.admin-head{justify-content:flex-start;min-height:104px;margin:0 calc((1120px - min(100vw - 40px,1120px))/ -2) 28px;padding:16px max(24px,calc((100vw - 1440px)/2));background:#182E26;border-bottom:1px solid rgba(255,255,255,.12);}
+.admin-head .admin-menu-trigger{order:0;flex:0 0 42px}
+.admin-head-brand{order:1}
+.admin-head-home{order:2;margin-left:auto}
+.admin-head .admin-menu-trigger span{background:#fff}
+@media(max-width:760px){.admin-head{min-height:76px;margin:0 -14px 22px;padding:12px 18px}.admin-head-home{min-width:104px;min-height:46px;padding:0 14px;border-radius:13px;font-size:13px}}

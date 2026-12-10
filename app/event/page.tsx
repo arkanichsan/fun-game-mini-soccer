@@ -99,6 +99,10 @@ export default function EventDirectoryPage() {
   return (
     <main className="directory-page">
       <div className="directory-shell">
+        <header className="site-page-header">
+          <a className="site-page-brand" href="/" aria-label="Fun Game Mini Soccer home"><span className="site-page-brand-mark" /><strong>FUN GAME<br />MINI SOCCER</strong></a>
+          <a className="site-page-home-link" href="/"> <AppIcon name="home" size={16} /> <span>Home</span></a>
+        </header>
         <section className="directory-hero" data-reveal="hero">
           <div className="directory-hero-copy">
             <span className="directory-eyebrow">MINI SOCCER EVENTS</span>
