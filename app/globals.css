@@ -3300,3 +3300,24 @@
   color:#fff!important;
   stroke:#fff!important;
 }
+
+/* Pack facility chips tightly and let their natural widths determine each row. */
+.facility-list{
+  display:flex!important;
+  flex-wrap:wrap;
+  justify-content:flex-start!important;
+  align-content:flex-start;
+  align-items:flex-start;
+  gap:8px 9px!important;
+}
+.facility{
+  flex:0 0 auto;
+  width:fit-content;
+  max-width:100%;
+  min-height:42px;
+  padding:8px 11px;
+}
+@media(max-width:640px){
+  .facility-list{gap:7px 8px!important}
+  .facility{min-height:40px;padding:7px 10px}
+}
