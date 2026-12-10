@@ -1,7 +1,7 @@
 import {
   ArrowUpRight, Banana, CalendarDays, Camera, ChartLine, Check, ChevronDown,
   CircleDot, Clock3, Droplets, ExternalLink, Flag, Folder, History, Image,
-  MapPin, Pencil, Play, Plus, Sandwich, ShieldCheck, SlidersHorizontal,
+  Home, MapPin, Pencil, Play, Plus, Sandwich, ShieldCheck, SlidersHorizontal,
   Trash2, UserRound, UsersRound, Video, Wallet, X,
   type LucideIcon,
 } from 'lucide-react';
@@ -10,6 +10,7 @@ import type { SVGProps } from 'react';
 type Props = Omit<SVGProps<SVGSVGElement>, 'name'> & { name: string; size?: number };
 
 const iconMap: Record<string, LucideIcon> = {
+  home: Home,
   calendar: CalendarDays,
   clock: Clock3,
   'map-pin': MapPin,

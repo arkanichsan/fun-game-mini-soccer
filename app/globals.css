@@ -3269,3 +3269,34 @@
 @media(prefers-reduced-motion:reduce){
   .site-page-header,.admin-head,.site-page-header a,.admin-head a,.admin-menu-trigger span{transition:none!important}
 }
+
+/* Final contrast correction for Home controls in every shared top bar. */
+.site-page-header .site-page-home-link,
+.admin-head .admin-head-home{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  opacity:1!important;
+  filter:none!important;
+}
+.site-page-header .site-page-home-link span,
+.site-page-header .site-page-home-link svg,
+.admin-head .admin-head-home span,
+.admin-head .admin-head-home svg{
+  color:#fff!important;
+  stroke:#fff!important;
+  opacity:1!important;
+}
+.site-page-header.is-scrolled .site-page-home-link,
+.admin-head.is-scrolled .admin-head-home{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  background:#182E26!important;
+  border-color:#182E26!important;
+}
+.site-page-header.is-scrolled .site-page-home-link span,
+.site-page-header.is-scrolled .site-page-home-link svg,
+.admin-head.is-scrolled .admin-head-home span,
+.admin-head.is-scrolled .admin-head-home svg{
+  color:#fff!important;
+  stroke:#fff!important;
+}
