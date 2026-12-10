@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Fun Game Mini Soccer",
-  "short_name": "Mini Pitch",
+  "name": "ROUND",
+  "short_name": "ROUND",
   "description": "Mini soccer events, jadwal pertandingan, dan pendaftaran pemain.",
   "start_url": "/",
   "scope": "/",

@@ -682,13 +682,13 @@ export default function AdminPage() {
         <button type="button" className="admin-menu-trigger" aria-label="Open admin menu" aria-expanded={adminMenuOpen} onClick={() => setAdminMenuOpen((value) => !value)}>
           <span></span><span></span><span></span>
         </button>
-        <a className="admin-head-brand" href="/" aria-label="Fun Game Mini Soccer home"><span className="site-page-brand-mark" /><strong>FUN GAME<br />MINI SOCCER</strong></a>
+        <a className="admin-head-brand" href="/" aria-label="ROUND home"><img className="round-brand-logo" src="/round-logo.svg" alt="ROUND" /></a>
         <a className="admin-head-home" href="/"><AppIcon name="home" size={16} /> <span>Home</span></a>
       </header>
       {logged && adminMenuOpen && (
         <div className="admin-menu-backdrop" onClick={() => setAdminMenuOpen(false)}>
           <nav className="admin-side-menu" aria-label="Admin menu" onClick={(event) => event.stopPropagation()}>
-            <div className="admin-side-brand"><strong>Fun Game</strong><span>Mini Soccer</span></div>
+            <div className="admin-side-brand"><img className="round-brand-logo" src="/round-logo.svg" alt="ROUND" /></div>
             <button type="button" className="admin-side-create" onClick={() => { setActiveSection('create'); setShowCreateForm(true); setCreated(''); setAdminMenuOpen(false); }}>+ <span>Create Event</span></button>
             <div className="admin-side-caption">ADMIN MENU</div>
             <button type="button" className={activeSection === 'events' ? "active" : ""} onClick={() => { setActiveSection('events'); setShowCreateForm(false); setAdminMenuOpen(false); }}> <span className="admin-nav-icon"><AdminActionIcon name="calendar" /></span> Active Events</button>

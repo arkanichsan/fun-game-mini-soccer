@@ -170,9 +170,8 @@ export default function Home() {
     <main className="home-page">
       <div className="home-shell">
         <header className={`home-header${headerScrolled ? " is-scrolled" : ""}`}>
-          <a className="home-brand" href="/" aria-label="Fun Game Mini Soccer home">
-            <span className="home-brand-mark" />
-            <strong>FUN GAME<br />MINI SOCCER</strong>
+          <a className="home-brand" href="/" aria-label="ROUND home">
+            <img className="round-brand-logo" src="/round-logo.svg" alt="ROUND" />
           </a>
           <nav className="home-nav" aria-label="Navigasi utama">
             <a href="#upcoming">EVENT</a>

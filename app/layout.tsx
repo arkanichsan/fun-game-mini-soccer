@@ -3,13 +3,13 @@ import type { Metadata, Viewport } from 'next';
 import PWARegister from './PWARegister';
 
 export const metadata: Metadata = {
-  title: 'Fun Game Mini Soccer',
+  title: 'ROUND',
   description: 'Registrasi fun game mini soccer',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
-    title: 'Fun Game',
+    title: 'ROUND',
   },
   icons: {
     icon: '/icons/icon.svg',
