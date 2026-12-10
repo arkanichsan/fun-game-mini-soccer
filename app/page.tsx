@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { trackPageView } from '@/lib/analytics';
 import { getEventLifecycle } from '@/lib/event-status';
 import AppIcon from '@/lib/AppIcon';
+import HomeRecapSections from './HomeRecapSections';
 
 type EventItem = {
   id: string;
@@ -232,6 +233,8 @@ export default function Home() {
             )}
           </div>
         </section>
+
+        <HomeRecapSections />
 
         <section className="home-section home-history" id="history" data-reveal="section">
           <div className="home-section-card">

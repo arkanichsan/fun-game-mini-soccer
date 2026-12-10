@@ -3,6 +3,7 @@
 
 import SlotUpdateGenerator from './SlotUpdateGenerator';
 import FinancialPanel from './FinancialPanel';
+import ResultsAwardsPanel from './ResultsAwardsPanel';
 import { getEventLifecycle } from '@/lib/event-status';
 import { useEffect, useState, type FormEvent } from 'react';
 import AppIcon from '@/lib/AppIcon';
@@ -44,7 +45,7 @@ export default function AdminPage() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [error, setError] = useState('');
   const [adminMenuOpen, setAdminMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<'events' | 'history' | 'create' | 'financial' | 'participants' | 'analytics'>('events');
+  const [activeSection, setActiveSection] = useState<'events' | 'history' | 'create' | 'financial' | 'participants' | 'analytics' | 'results'>('events');
   const showArchivedEvents = activeSection === 'history';
 
   useEffect(() => {
@@ -694,6 +695,7 @@ export default function AdminPage() {
             <button type="button" className={activeSection === 'history' ? "active" : ""} onClick={() => { setActiveSection('history'); setShowCreateForm(false); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="history" /></span> Event History</button>
             <button type="button" className={activeSection === 'financial' ? "active" : ""} onClick={() => { setActiveSection('financial'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="wallet" /></span> Financial Overview</button>
             <button type="button" className={activeSection === 'participants' ? "active" : ""} onClick={() => { setActiveSection('participants'); setHistoryEvent('all'); loadParticipantHistory(1, 'all'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="players" /></span> Participant History</button>
+            <button type="button" className={activeSection === 'results' ? "active" : ""} onClick={() => { setActiveSection('results'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="trophy" /></span> Results & Awards</button>
             <button type="button" className={activeSection === 'analytics' ? "active" : ""} onClick={() => { setActiveSection('analytics'); loadAnalytics(); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="analytics" /></span> Website Analytics</button>
             <div className="admin-side-spacer"></div>
             <div className="admin-side-footnote">ADMIN CONTROL</div>
@@ -744,9 +746,9 @@ export default function AdminPage() {
         <section className="admin-form-wrap">
           <div className="admin-dashboard-toolbar">
             <div className="admin-dashboard-heading">
-              <span className="eyebrow">{activeSection === 'history' ? 'EVENT ARCHIVE' : activeSection === 'create' ? 'NEW MATCHDAY' : activeSection === 'financial' ? 'FINANCE & REPORTING' : activeSection === 'participants' ? 'PARTICIPANT RECORDS' : activeSection === 'analytics' ? 'TRAFFIC & PERFORMANCE' : 'EVENT MANAGEMENT'}</span>
-              <h1>{activeSection === 'history' ? 'Event History' : activeSection === 'create' ? 'Create Event' : activeSection === 'financial' ? 'Financial Overview' : activeSection === 'participants' ? 'Participant History' : activeSection === 'analytics' ? 'Website Analytics' : 'Active Events'}</h1>
-              <p className="muted">{activeSection === 'history' ? 'Browse completed events and revisit their records.' : activeSection === 'create' ? 'Set up a new event and prepare your matchday.' : activeSection === 'financial' ? 'Track income, expenses, and balances across all events.' : activeSection === 'participants' ? 'Review participant activity across every event.' : activeSection === 'analytics' ? 'Monitor website visits and event engagement.' : 'Manage your upcoming events, participants, and matchday operations.'}</p>
+              <span className="eyebrow">{activeSection === 'history' ? 'EVENT ARCHIVE' : activeSection === 'create' ? 'NEW MATCHDAY' : activeSection === 'financial' ? 'FINANCE & REPORTING' : activeSection === 'participants' ? 'PARTICIPANT RECORDS' : activeSection === 'analytics' ? 'TRAFFIC & PERFORMANCE' : activeSection === 'results' ? 'MATCH RESULTS & AWARDS' : 'EVENT MANAGEMENT'}</span>
+              <h1>{activeSection === 'history' ? 'Event History' : activeSection === 'create' ? 'Create Event' : activeSection === 'financial' ? 'Financial Overview' : activeSection === 'participants' ? 'Participant History' : activeSection === 'analytics' ? 'Website Analytics' : activeSection === 'results' ? 'Results & Awards' : 'Active Events'}</h1>
+              <p className="muted">{activeSection === 'history' ? 'Browse completed events and revisit their records.' : activeSection === 'create' ? 'Set up a new event and prepare your matchday.' : activeSection === 'financial' ? 'Track income, expenses, and balances across all events.' : activeSection === 'participants' ? 'Review participant activity across every event.' : activeSection === 'analytics' ? 'Monitor website visits and event engagement.' : activeSection === 'results' ? 'Enter match scores, manage award winners, and publish event recaps.' : 'Manage your upcoming events, participants, and matchday operations.'}</p>
             </div>
           </div>
           {activeSection === 'analytics' && (
@@ -765,6 +767,7 @@ export default function AdminPage() {
             </section>
           )}
           {activeSection === 'financial' && <FinancialPanel />}
+          {activeSection === 'results' && <ResultsAwardsPanel events={events} />}
 
           
           {activeSection === 'participants' && (
