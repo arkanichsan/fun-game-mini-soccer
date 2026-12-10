@@ -3511,4 +3511,4 @@
 .round-brand-logo{display:block;width:115px;height:auto;max-height:44px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .28s ease}
 .home-header.is-scrolled .round-brand-logo,.site-page-header.is-scrolled .round-brand-logo,.admin-head.is-scrolled .round-brand-logo{filter:none}
 .admin-side-brand .round-brand-logo{width:150px;max-height:74px}
-@media(max-width:760px){.round-brand-logo{width:122px;max-height:48px}}
+@media(max-width:760px){.round-brand-logo{width:88px;max-height:36px}}
