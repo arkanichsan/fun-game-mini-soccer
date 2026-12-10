@@ -3351,3 +3351,11 @@
   margin-right:5px!important;
 }
 .facility>i svg{width:17px!important;height:17px!important}
+
+/* Remove the shell's top padding from sticky navigation so it reaches viewport top. */
+.event-shell>.site-page-header{margin-top:-34px}
+.admin-shell>.admin-head{margin-top:-28px}
+@media(max-width:760px){
+  .event-shell>.site-page-header{margin-top:-14px}
+  .admin-shell>.admin-head{margin-top:0}
+}
