@@ -3508,7 +3508,7 @@
 
 
 /* ROUND brand mark: white on forest navigation, green after the light transition. */
-.round-brand-logo{display:block;width:160px;height:auto;max-height:60px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .28s ease}
+.round-brand-logo{display:block;width:145px;height:auto;max-height:54px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .28s ease}
 .home-header.is-scrolled .round-brand-logo,.site-page-header.is-scrolled .round-brand-logo,.admin-head.is-scrolled .round-brand-logo{filter:none}
 .admin-side-brand .round-brand-logo{width:150px;max-height:74px}
 @media(max-width:760px){.round-brand-logo{width:122px;max-height:48px}}
