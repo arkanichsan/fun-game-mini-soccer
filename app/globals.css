@@ -3513,8 +3513,12 @@
   background:linear-gradient(145deg,#fffaf0 0%,#f7eedb 100%)!important;
   box-shadow:0 12px 30px rgba(125,91,43,.08)!important;
 }
-.round-home-awards .round-heading-icon{background:#a87832;color:#fff}
-.round-home-awards .round-heading-icon svg{stroke:#fff}
+.round-home-awards .round-heading-icon{background:#fff;color:#70421f}
+.round-home-awards .round-heading-icon svg{stroke:#70421f}
+.round-home-awards .round-award-public-label{color:#70421f}
+.round-home-awards .round-award-public-label svg{stroke:#70421f}
+.round-home-awards .round-public-standings h3{color:#70421f}
+.round-home-awards .round-public-standings h3 svg{stroke:#70421f}
 .round-home-awards .round-event-badge{background:#f0dfbd;color:#735526}
 .round-home-awards .round-award-public{border-color:#eee2cb;background:rgba(255,255,255,.76)}
 .round-home-awards .round-award-public-placeholder{background:#edf3e4;color:#71926d}
