@@ -10,6 +10,6 @@
   "background_color": "#F0F2EC",
   "theme_color": "#182E26",
   "icons": [
-    { "src": "/icons/icon.svg?v=round-brand-1", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "/icons/icon.svg?v=round-brand-2", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

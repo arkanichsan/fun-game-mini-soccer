@@ -12,9 +12,9 @@ export const metadata: Metadata = {
     title: 'ROUND',
   },
   icons: {
-    icon: '/icons/icon.svg?v=round-brand-1',
-    shortcut: '/icons/icon.svg?v=round-brand-1',
-    apple: '/icons/icon.svg?v=round-brand-1',
+    icon: '/icons/icon.svg?v=round-brand-2',
+    shortcut: '/icons/icon.svg?v=round-brand-2',
+    apple: '/icons/icon.svg?v=round-brand-2',
   },
 };
 
