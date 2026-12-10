@@ -54,15 +54,6 @@ export default function EventPage() {
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
 
-  useEffect(() => {
-    const header = document.querySelector('.site-page-header');
-    if (!header) return;
-    const update = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    return () => window.removeEventListener('scroll', update);
-  }, []);
-
   const [event, setEvent] = useState<EventData | null>(null);
   const [people, setPeople] = useState<Participant[]>([]);
   const [waitingList, setWaitingList] = useState<WaitingEntry[]>([]);
@@ -72,6 +63,16 @@ export default function EventPage() {
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState('');
   const [activeGalleryImage, setActiveGalleryImage] = useState(0);
+
+  useEffect(() => {
+    if (loading) return;
+    const header = document.querySelector('.site-page-header');
+    if (!header) return;
+    const update = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [loading]);
 
   async function refresh() {
     const r = await fetch(`/api/events/${slug}`, { cache: 'no-store' });
