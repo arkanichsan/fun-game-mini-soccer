@@ -132,9 +132,9 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
               <select value={match.team_a} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, team_a: e.target.value } : item))}>{TEAMS.map((team) => <option key={team}>{team}</option>)}</select>
               <b>VS</b>
               <select value={match.team_b} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, team_b: e.target.value } : item))}>{TEAMS.filter((team) => team !== match.team_a).map((team) => <option key={team}>{team}</option>)}</select>
-              <input aria-label="Skor tim pertama" type="number" min="0" value={match.score_a} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, score_a: Number(e.target.value) } : item))}/>
+              <input aria-label="Skor tim pertama" type="number" min="0" value={match.score_a} onFocus={(e) => e.currentTarget.select()} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, score_a: Number(e.target.value) } : item))}/>
               <span>–</span>
-              <input aria-label="Skor tim kedua" type="number" min="0" value={match.score_b} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, score_b: Number(e.target.value) } : item))}/>
+              <input aria-label="Skor tim kedua" type="number" min="0" value={match.score_b} onFocus={(e) => e.currentTarget.select()} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, score_b: Number(e.target.value) } : item))}/>
               <button type="button" className="round-remove" aria-label="Hapus pertandingan" onClick={() => setMatches((current) => current.filter((_, i) => i !== index))}><AppIcon name="trash" size={16}/></button>
             </div>)}
             {!matches.length && <p className="round-empty">Belum ada pertandingan. Tambahkan pertandingan untuk mulai menghitung standings.</p>}
