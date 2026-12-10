@@ -2882,8 +2882,8 @@
 .home-event-facts>span>svg{flex:0 0 18px}
 .facility-section .panel{display:flex;flex-direction:column;justify-content:center}
 .facility-section .section-heading{margin-bottom:14px}
-.facility-list{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));justify-content:center;align-content:center;gap:10px 12px}
-.facility{display:inline-flex;align-items:center;justify-content:flex-start;min-height:46px;white-space:normal}
+.facility-list{display:grid;grid-template-columns:repeat(2,max-content);justify-content:center;justify-items:start;align-content:center;gap:10px 12px}
+.facility{display:inline-flex;justify-self:start;align-items:center;justify-content:flex-start;width:fit-content;max-width:100%;min-height:46px;white-space:normal}
 .directory-event-info{display:flex;flex-direction:column;align-items:stretch}
 .directory-event-info .directory-meta{display:flex;width:100%;justify-content:flex-start;align-items:center;margin:8px 0;text-align:left}
 .history-card-detail{display:flex;flex-direction:column;align-items:flex-start;width:100%}
