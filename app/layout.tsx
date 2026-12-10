@@ -4,7 +4,7 @@ import PWARegister from './PWARegister';
 
 export const metadata: Metadata = {
   title: 'ROUND',
-  description: 'Registrasi fun game mini soccer',
+  description: 'ROUND — Mini Soccer Events',
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
@@ -12,9 +12,9 @@ export const metadata: Metadata = {
     title: 'ROUND',
   },
   icons: {
-    icon: '/icons/icon.svg',
-    shortcut: '/icons/icon.svg',
-    apple: '/icons/icon.svg?v=mini-pitch-2',
+    icon: '/icons/icon.svg?v=round-brand-1',
+    shortcut: '/icons/icon.svg?v=round-brand-1',
+    apple: '/icons/icon.svg?v=round-brand-1',
   },
 };
 

@@ -2,7 +2,7 @@
   "id": "/",
   "name": "ROUND",
   "short_name": "ROUND",
-  "description": "Mini soccer events, jadwal pertandingan, dan pendaftaran pemain.",
+  "description": "ROUND — Mini Soccer Events.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,6 +10,6 @@
   "background_color": "#F0F2EC",
   "theme_color": "#182E26",
   "icons": [
-    { "src": "/icons/icon.svg?v=mini-pitch-2", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/icons/icon.svg?v=round-brand-1", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'fun-game-shell-v3';
+﻿const CACHE_NAME = 'round-shell-v4';
 const APP_SHELL = ['/'];
 
 self.addEventListener('install', (event) => {
