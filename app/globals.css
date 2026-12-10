@@ -3192,3 +3192,23 @@
 .admin-head-home{order:2;margin-left:auto}
 .admin-head .admin-menu-trigger span{background:#fff}
 @media(max-width:760px){.admin-head{min-height:76px;margin:0 -14px 22px;padding:12px 18px}.admin-head-home{min-width:104px;min-height:46px;padding:0 14px;border-radius:13px;font-size:13px}}
+
+/* Match the public-page and admin navigation bar height to the homepage header. */
+.site-page-header,.admin-head{height:72px;min-height:72px;padding-top:0;padding-bottom:0;box-sizing:border-box}
+@media(max-width:760px){
+  .site-page-header,.admin-head{height:64px;min-height:64px;padding-top:0;padding-bottom:0}
+}
+
+/* Match the public Event and Admin mastheads to the homepage header dimensions and identity. */
+.site-page-header,.admin-head{height:78px;min-height:78px;box-sizing:border-box;padding-top:0;padding-bottom:0;}
+.site-page-brand,.admin-head-brand{gap:11px;}
+.site-page-brand strong,.admin-head-brand strong{font-size:21px;line-height:.88;font-style:italic;font-weight:900;}
+.site-page-brand-mark,.admin-head-brand .site-page-brand-mark{width:9px;height:39px;flex:0 0 9px;border-radius:3px;}
+.site-page-home-link,.admin-head-home{min-width:0;min-height:0;height:auto;padding:10px 15px;border-radius:10px;gap:8px;font:800 11px 'DM Sans',sans-serif;}
+@media(max-width:760px){
+  .site-page-header,.admin-head{height:64px;min-height:64px;padding-top:0;padding-bottom:0;}
+  .site-page-brand,.admin-head-brand{gap:8px;}
+  .site-page-brand strong,.admin-head-brand strong{font-size:17px;}
+  .site-page-brand-mark,.admin-head-brand .site-page-brand-mark{width:7px;height:32px;flex-basis:7px;}
+  .site-page-home-link,.admin-head-home{min-width:0;min-height:0;height:auto;padding:9px 11px;border-radius:10px;font-size:10px;}
+}
