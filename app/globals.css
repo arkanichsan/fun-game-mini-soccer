@@ -3926,3 +3926,84 @@
   border-color:#fffdf7!important;
   box-shadow:0 6px 15px rgba(32,51,37,.14),0 0 0 1px rgba(190,157,92,.48)!important;
 }
+
+
+/* ROUND All-Time Statistics — Ivory Champagne Luxury (homepage palette refinement). */
+.round-home-alltime .round-home-card{
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.98) 0%,transparent 44%),
+    radial-gradient(ellipse at 100% 100%,rgba(213,198,160,.16) 0%,transparent 48%),
+    linear-gradient(145deg,#f8f4e9 0%,#f1ecdf 56%,#e9eadc 100%)!important;
+  border:1px solid rgba(183,151,91,.48)!important;
+  box-shadow:0 15px 34px rgba(55,62,43,.10),0 3px 9px rgba(164,133,75,.08),inset 0 1px 0 rgba(255,255,255,.98)!important;
+}
+.round-home-alltime .round-home-card::before{
+  border-color:rgba(255,255,255,.76)!important;
+}
+.round-home-alltime .round-home-heading .round-heading-icon{
+  background:linear-gradient(145deg,#244b37 0%,#153526 100%)!important;
+  color:#f3e8cf!important;
+  border:1px solid rgba(191,157,95,.72)!important;
+  box-shadow:0 4px 11px rgba(29,58,40,.18),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+.round-home-alltime .round-home-title h2{color:#173b2b!important}
+.round-home-alltime .round-home-title p{color:#817e70!important}
+.round-home-alltime .round-alltime-row{
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.98) 0%,transparent 48%),
+    linear-gradient(145deg,#fffdf7 0%,#f8f3e8 58%,#eeeade 100%)!important;
+  border:1px solid rgba(190,158,101,.56)!important;
+  box-shadow:0 8px 19px rgba(57,61,43,.075),0 2px 5px rgba(168,137,81,.07),inset 0 1px 0 #fff!important;
+}
+.round-home-alltime .round-alltime-row::before{border-color:rgba(255,255,255,.88)!important}
+.round-home-alltime .round-alltime-row::after{
+  background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(177,139,68,.15) 13px 15px,transparent 16px 26px)!important;
+}
+.round-home-alltime .round-alltime-icon{
+  background:linear-gradient(145deg,#244b37 0%,#173727 100%)!important;
+  color:#ead9b3!important;
+  border:1px solid rgba(190,157,97,.76)!important;
+  box-shadow:0 4px 10px rgba(28,57,39,.18),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+.round-home-alltime .round-alltime-card-head>b{color:#234632!important}
+.round-home-alltime .round-alltime-photo,
+.round-home-alltime .round-alltime-avatar{
+  border:2px solid #fffdf7!important;
+  box-shadow:0 6px 14px rgba(35,49,36,.14),0 0 0 1px rgba(188,154,94,.55)!important;
+}
+.round-home-alltime .round-alltime-count{color:#214b34!important}
+.round-home-alltime .round-alltime-count small{color:#98713a!important}
+.round-home-alltime .round-alltime-name{
+  color:#183b2b!important;
+  border-top-color:rgba(184,151,91,.36)!important;
+}
+.round-home-alltime .round-home-alltime-standings{
+  background:linear-gradient(145deg,#fffdf8 0%,#f5efe2 100%)!important;
+  border:1px solid rgba(190,158,101,.52)!important;
+  box-shadow:0 4px 10px rgba(57,61,43,.055),inset 0 1px 0 #fff!important;
+}
+.round-home-alltime .round-home-alltime-standings h3{color:#92713e!important}
+.round-home-alltime .round-home-alltime-standing{border-top-color:rgba(183,157,111,.25)!important}
+.round-home-alltime .round-home-alltime-standing .round-home-alltime-rank{
+  background:linear-gradient(145deg,#e2eadb,#ccd9c4)!important;
+  color:#496344!important;
+  border:1px solid rgba(116,139,104,.26)!important;
+}
+.round-home-alltime .round-home-alltime-standing.is-leader .round-home-alltime-rank{
+  background:linear-gradient(145deg,#f8e7b5 0%,#dfbf78 52%,#bd9148 100%)!important;
+  color:#563d18!important;
+  border:1px solid rgba(164,124,55,.56)!important;
+  box-shadow:0 2px 6px rgba(164,124,55,.19),inset 0 1px 0 rgba(255,255,255,.7)!important;
+}
+.round-home-alltime .round-home-alltime-standing:nth-child(3) .round-home-alltime-rank,
+.round-home-alltime .round-home-alltime-standing:nth-child(4) .round-home-alltime-rank{
+  background:linear-gradient(145deg,#f7f8f5 0%,#dce1dc 55%,#bfc9c1 100%)!important;
+  color:#536158!important;
+  border:1px solid rgba(130,145,134,.42)!important;
+}
+.round-home-alltime .round-home-alltime-standing:nth-child(n+5) .round-home-alltime-rank{
+  background:linear-gradient(145deg,#e5ecdf,#d0ddc8)!important;
+  color:#4d6947!important;
+}
+.round-home-alltime .round-home-alltime-standing>span{color:#294735!important}
+.round-home-alltime .round-home-alltime-standing>strong{color:#806438!important}
