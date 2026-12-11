@@ -4751,3 +4751,18 @@ body {
   border-bottom-left-radius: 18px;
   border-bottom-right-radius: 18px;
 }
+
+/* Event History heading: match the View All button and align the icon/title block vertically. */
+.home-history .home-section-heading {
+  align-items: center !important;
+}
+.home-history .round-home-title {
+  align-items: center !important;
+}
+.home-history .round-heading-icon {
+  background: #A77B3F !important;
+  color: #fff !important;
+}
+.home-history .round-heading-icon svg {
+  stroke: #fff !important;
+}
