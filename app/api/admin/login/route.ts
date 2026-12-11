@@ -7,7 +7,7 @@ export async function GET() {
 }
 export async function POST(req: Request) {
   const { pin } = await req.json().catch(() => ({}));
-  if (typeof pin !== 'string' || !validPin(pin)) return NextResponse.json({ error: 'PIN tidak sesuai.' }, { status: 401 });
+  if (typeof pin !== 'string' || !validPin(pin)) return NextResponse.json({ error: 'Incorrect PIN.' }, { status: 401 });
   await setAdminCookie();
   return NextResponse.json({ ok: true });
 }

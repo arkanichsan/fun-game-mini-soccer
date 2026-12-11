@@ -10,9 +10,10 @@ type Award = { category: string; winner_name: string; photo_url: string; winner_
 type PlayerStat = { participant_id?: string; player_name: string; photo_url: string; goals: number; assists: number; saves: number; role?: string };
 type Leader = { player_name: string; photo_url: string | null; goals: number; assists: number };
 const TEAMS = ['Tim Merah', 'Tim Biru', 'Tim Hitam', 'Tim Putih'];
+const TEAM_LABELS: Record<string, string> = { 'Tim Merah': 'Red Team', 'Tim Biru': 'Blue Team', 'Tim Hitam': 'Black Team', 'Tim Putih': 'White Team' };
 const AWARDS = [
-  { category: 'champion', label: 'Champion', hint: 'Foto tim bersama dan nama tim juara.' },
-  { category: 'top_goalkeeper', label: 'Top Goal Keeper', hint: 'Foto dan nama pemain. Pemenang ditentukan manual.' },
+  { category: 'champion', label: 'Champion', hint: 'A team photo and the name of the winning team.' },
+  { category: 'top_goalkeeper', label: 'Top Goal Keeper', hint: 'Player photo and name. Winner is selected manually.' },
 ];
 const emptyAward = (category: string): Award => ({ category, winner_name: '', photo_url: '', winner_stat: '' });
 const keyName = (value: string) => value.trim().toLocaleLowerCase('id-ID').replace(/\s+/g, ' ');
@@ -39,14 +40,14 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
 
   useEffect(() => { if (!eventId && events.length) setEventId(events[0].id); }, [events, eventId]);
   useEffect(() => {
-    fetch('/api/admin/all-time-leaders', { cache: 'no-store' }).then(async (r) => { const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Gagal memuat foto All-Time.'); return d; }).then((d) => setAllTimePhotos(Object.fromEntries((d.photos || []).map((p: any) => [p.leader_type, { player_name: p.player_name, photo_url: p.photo_url }])))).catch((e) => setError(e instanceof Error ? e.message : 'Gagal memuat foto All-Time.'));
+    fetch('/api/admin/all-time-leaders', { cache: 'no-store' }).then(async (r) => { const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Failed to load foto All-Time.'); return d; }).then((d) => setAllTimePhotos(Object.fromEntries((d.photos || []).map((p: any) => [p.leader_type, { player_name: p.player_name, photo_url: p.photo_url }])))).catch((e) => setError(e instanceof Error ? e.message : 'Failed to load foto All-Time.'));
   }, []);
   useEffect(() => {
     if (!eventId) return;
     let active = true;
     setLoading(true); setError(''); setMessage(''); setSaveState('idle');
     fetch(`/api/admin/events/${eventId}/results`, { cache: 'no-store' })
-      .then(async (response) => { const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Gagal memuat hasil event.'); return data; })
+      .then(async (response) => { const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Failed to load hasil event.'); return data; })
       .then((data) => {
         if (!active) return;
         setMatches((data.matches || []).map((m: any) => ({ team_a: m.team_a, team_b: m.team_b, score_a: m.score_a, score_b: m.score_b })));
@@ -70,7 +71,7 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
         setPublished(!!data.recap?.is_published);
         setAllTime(data.allTime || { topScorers: [], topAssists: [] });
       })
-      .catch((err) => { if (active) setError(err instanceof Error ? err.message : 'Terjadi kesalahan.'); })
+      .catch((err) => { if (active) setError(err instanceof Error ? err.message : 'Something went wrong.'); })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [eventId]);
@@ -99,24 +100,24 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
     const form = new FormData(); form.append('files', file);
     const response = await fetch('/api/admin/event-images', { method: 'POST', body: form });
     const data = await response.json();
-    if (!response.ok || !data.urls?.[0]) throw new Error(data.error || 'Upload foto gagal.');
+    if (!response.ok || !data.urls?.[0]) throw new Error(data.error || 'Photo upload failed.');
     if (target.startsWith('award:')) updateAward(target.slice(6), { photo_url: data.urls[0] });
     if (target.startsWith('alltime:')) {
       const leaderType = target.slice(8);
       const leader = leaderType === 'top_scorer' ? allTime.topScorers[0] : allTime.topAssists[0];
-      if (!leader) throw new Error('Belum ada pemain yang memimpin kategori ini.');
+      if (!leader) throw new Error('No player is currently leading this category.');
       const response = await fetch('/api/admin/all-time-leaders', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ leader_type: leaderType, player_name: leader.player_name, photo_url: data.urls[0] }) });
       const saved = await response.json();
-      if (!response.ok) throw new Error(saved.error || 'Gagal menyimpan foto All-Time.');
+      if (!response.ok) throw new Error(saved.error || 'Failed to save foto All-Time.');
       setAllTimePhotos((current) => ({ ...current, [leaderType]: { player_name: leader.player_name, photo_url: data.urls[0] } }));
     }
-    setMessage('Foto berhasil diproses dan diunggah sebagai WebP.');
+    setMessage('Photo processed and uploaded as WebP.');
   }
   async function handleCropSave(file: File) {
     if (!crop) return;
     const target = crop.target; setUploading(target); setError(''); setMessage('');
     try { await uploadCropped(target, file); setCrop(null); }
-    catch (err) { setError(err instanceof Error ? err.message : 'Upload foto gagal.'); }
+    catch (err) { setError(err instanceof Error ? err.message : 'Photo upload failed.'); }
     finally { setUploading(''); }
   }
   async function save(nextPublished = published) {
@@ -139,77 +140,77 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
         body: JSON.stringify({ matches, awards: autoAwards, playerStats, isPublished: nextPublished }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Gagal menyimpan hasil.');
+      if (!response.ok) throw new Error(data.error || 'Failed to save hasil.');
       setPublished(!!data.isPublished); setSaveState('success');
-      setMessage(nextPublished ? 'Berhasil. Data sudah diperbarui di laman publik.' : 'Berhasil. Draft sudah tersimpan.');
+      setMessage(nextPublished ? 'Success. Public page data has been updated.' : 'Success. Draft saved.');
       // Refresh accumulated rankings after server confirmation.
       const refreshed = await fetch(`/api/admin/events/${eventId}/results`, { cache: 'no-store' }).then((r) => r.json());
       if (refreshed.allTime) setAllTime(refreshed.allTime);
-    } catch (err) { setSaveState('error'); setError(err instanceof Error ? err.message : 'Gagal menyimpan hasil.'); }
+    } catch (err) { setSaveState('error'); setError(err instanceof Error ? err.message : 'Failed to save hasil.'); }
     finally { setSaving(false); }
   }
 
-  if (!events.length) return <section className="round-admin-panel"><h2>Results & Awards</h2><p>Belum ada event untuk dikelola.</p></section>;
+  if (!events.length) return <section className="round-admin-panel"><h2>Results & Awards</h2><p>No events available to manage.</p></section>;
   return <section className="round-admin-panel">
-    <div className="round-admin-top"><div><span className="eyebrow">ROUND COMPETITION</span><h2>Results & Awards</h2><p>Kelola skor pertandingan, statistik pemain, dan award event.</p></div><label className="round-event-select">PILIH EVENT<select value={eventId} onChange={(e) => setEventId(e.target.value)}>{events.map((event) => <option key={event.id} value={event.id}>{event.title}</option>)}</select></label></div>
-    {selectedEvent && <div className="round-event-meta"><b>{selectedEvent.title}</b><span>{selectedEvent.event_date || ''}</span><span>{selectedEvent.venue_name || ''}</span><span className={published ? 'round-status published' : 'round-status'}>{published ? 'Published · perubahan langsung tampil' : 'Draft · belum dipublikasikan'}</span></div>}
+    <div className="round-admin-top"><div><span className="eyebrow">ROUND COMPETITION</span><h2>Results & Awards</h2><p>Manage match scores, player statistics, and event awards.</p></div><label className="round-event-select">CHOOSE AN EVENT<select value={eventId} onChange={(e) => setEventId(e.target.value)}>{events.map((event) => <option key={event.id} value={event.id}>{event.title}</option>)}</select></label></div>
+    {selectedEvent && <div className="round-event-meta"><b>{selectedEvent.title}</b><span>{selectedEvent.event_date || ''}</span><span>{selectedEvent.venue_name || ''}</span><span className={published ? 'round-status published' : 'round-status'}>{published ? 'Published · changes are live' : 'Draft · not published'}</span></div>}
     {error && <p className="round-message error">{error}</p>}
-    {loading ? <p className="muted">Memuat data event...</p> : <>
+    {loading ? <p className="muted">Loading event data...</p> : <>
       <div className="round-admin-grid">
         <section className="round-admin-box">
-          <div className="round-box-heading"><div><AppIcon name="trophy" size={19}/><h3>Hasil Pertandingan</h3></div><button type="button" onClick={() => setMatches((current) => [...current, { team_a: 'Tim Merah', team_b: 'Tim Biru', score_a: 0, score_b: 0 }])}>+ Tambah Pertandingan</button></div>
-          <p className="muted">Pilih dua tim dan masukkan skor akhir pertandingan.</p>
-          {matches.map((match, index) => <div className="round-match-row" key={index}><span className="round-match-number">{index + 1}</span><select value={match.team_a} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, team_a: e.target.value } : item))}>{TEAMS.map((team) => <option key={team}>{team}</option>)}</select><b>VS</b><select value={match.team_b} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, team_b: e.target.value } : item))}>{TEAMS.filter((team) => team !== match.team_a).map((team) => <option key={team}>{team}</option>)}</select><input aria-label="Skor tim pertama" type="number" min="0" value={match.score_a} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, score_a: Number(e.target.value) } : item))}/><span>–</span><input aria-label="Skor tim kedua" type="number" min="0" value={match.score_b} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, score_b: Number(e.target.value) } : item))}/><button type="button" className="round-remove" onClick={() => setMatches((current) => current.filter((_, i) => i !== index))}><AppIcon name="trash" size={16}/></button></div>)}
-          {!matches.length && <p className="round-empty">Belum ada pertandingan.</p>}
+          <div className="round-box-heading"><div><AppIcon name="trophy" size={19}/><h3>Match Results</h3></div><button type="button" onClick={() => setMatches((current) => [...current, { team_a: 'Tim Merah', team_b: 'Tim Biru', score_a: 0, score_b: 0 }])}>+ Add Match</button></div>
+          <p className="muted">Select two teams and enter the final score.</p>
+          {matches.map((match, index) => <div className="round-match-row" key={index}><span className="round-match-number">{index + 1}</span><select value={match.team_a} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, team_a: e.target.value } : item))}>{TEAMS.map((team) => <option key={team} value={team}>{TEAM_LABELS[team] || team}</option>)}</select><b>VS</b><select value={match.team_b} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, team_b: e.target.value } : item))}>{TEAMS.filter((team) => team !== match.team_a).map((team) => <option key={team} value={team}>{TEAM_LABELS[team] || team}</option>)}</select><input aria-label="Skor tim pertama" type="number" min="0" value={match.score_a} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, score_a: Number(e.target.value) } : item))}/><span>–</span><input aria-label="Skor tim kedua" type="number" min="0" value={match.score_b} onChange={(e) => setMatches((current) => current.map((item, i) => i === index ? { ...item, score_b: Number(e.target.value) } : item))}/><button type="button" className="round-remove" onClick={() => setMatches((current) => current.filter((_, i) => i !== index))}><AppIcon name="trash" size={16}/></button></div>)}
+          {!matches.length && <p className="round-empty">No matches added yet.</p>}
         </section>
-        <section className="round-admin-box"><div className="round-box-heading"><div><AppIcon name="chart-no-axes-column-increasing" size={19}/><h3>Standings <small>(Otomatis)</small></h3></div></div><p className="muted">Menang 3 poin · Seri 1 poin · Kalah 0 poin</p><div className="round-standing-table"><div className="round-standing-head"><span>#</span><span>Team</span><span>GF</span><span>GA</span><span>GD</span><span>Pts</span></div>{leaders.map((row, index) => <div className="round-standing-line" key={row.team}><b>{index + 1}</b><strong>{row.team}</strong><span>{row.gf}</span><span>{row.ga}</span><span>{row.gd > 0 ? '+' : ''}{row.gd}</span><b>{row.points}</b></div>)}</div></section>
+        <section className="round-admin-box"><div className="round-box-heading"><div><AppIcon name="chart-no-axes-column-increasing" size={19}/><h3>Standings <small>(Automatic)</small></h3></div></div><p className="muted">Win: 3 points · Draw: 1 point · Loss: 0 points</p><div className="round-standing-table"><div className="round-standing-head"><span>#</span><span>Team</span><span>GF</span><span>GA</span><span>GD</span><span>Pts</span></div>{leaders.map((row, index) => <div className="round-standing-line" key={row.team}><b>{index + 1}</b><strong>{TEAM_LABELS[row.team] || row.team}</strong><span>{row.gf}</span><span>{row.ga}</span><span>{row.gd > 0 ? '+' : ''}{row.gd}</span><b>{row.points}</b></div>)}</div></section>
       </div>
 
       <section className="round-admin-box round-player-stats">
-        <div className="round-box-heading"><div><AppIcon name="users" size={19}/><h3>Player Statistics</h3></div><span className="round-status">{playerStats.length} pemain</span></div>
-        <p className="muted">Daftar otomatis dari peserta aktif yang sudah membayar. Periksa kehadiran, edit nama bila perlu, lalu isi gol dan assist. Waiting list tidak dimasukkan.</p>
+        <div className="round-box-heading"><div><AppIcon name="users" size={19}/><h3>Player Statistics</h3></div><span className="round-status">{playerStats.length} players</span></div>
+        <p className="muted">Automatically populated from active participants who have paid. Check attendance, edit names if needed, then enter goals and assists. Waiting list entries are excluded.</p>
         {playerStats.length ? playerStats.map((player, index) => <div className={`round-player-row ${player.role === 'goalkeeper' ? 'is-goalkeeper' : 'is-player'}`} key={player.participant_id || `legacy-${index}`}>
-          <div className="round-player-identity"><input aria-label="Nama pemain" placeholder="Nama pemain" value={player.player_name} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, player_name: e.target.value } : item))}/><small>{player.role === 'goalkeeper' ? 'Goalkeeper' : 'Player'}</small></div>
+          <div className="round-player-identity"><input aria-label="Player name" placeholder="Player name" value={player.player_name} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, player_name: e.target.value } : item))}/><small>{player.role === 'goalkeeper' ? 'Goalkeeper' : 'Player'}</small></div>
           {player.role === 'goalkeeper' ? <label>Saves<input aria-label={`Saves ${player.player_name}`} type="number" min="0" step="1" value={player.saves || 0} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, saves: Math.max(0, Number(e.target.value)) } : item))}/></label> : <>
-            <label>Gol<input aria-label={`Gol ${player.player_name}`} type="number" min="0" step="1" value={player.goals} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, goals: Math.max(0, Number(e.target.value)) } : item))}/></label>
-            <label>Assist<input aria-label={`Assist ${player.player_name}`} type="number" min="0" step="1" value={player.assists} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, assists: Math.max(0, Number(e.target.value)) } : item))}/></label>
+            <label>Goals<input aria-label={`Goals ${player.player_name}`} type="number" min="0" step="1" value={player.goals} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, goals: Math.max(0, Number(e.target.value)) } : item))}/></label>
+            <label>Assists<input aria-label={`Assists ${player.player_name}`} type="number" min="0" step="1" value={player.assists} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, assists: Math.max(0, Number(e.target.value)) } : item))}/></label>
           </>}
-          <label className="round-player-active"><input type="checkbox" defaultChecked aria-label={`Pemain hadir: ${player.player_name}`} onChange={(e) => { if (!e.target.checked) setPlayerStats((current) => current.filter((_, i) => i !== index)); }}/> Hadir</label>
-        </div>) : <p className="round-empty">Belum ada peserta aktif yang sudah membayar untuk event ini.</p>}
+          <label className="round-player-active"><input type="checkbox" defaultChecked aria-label={`Player attendance: ${player.player_name}`} onChange={(e) => { if (!e.target.checked) setPlayerStats((current) => current.filter((_, i) => i !== index)); }}/> Present</label>
+        </div>) : <p className="round-empty">No active paid participants for this event yet.</p>}
       </section>
 
       <section className="round-admin-box round-awards-box">
         <div className="round-box-heading"><div><AppIcon name="award" size={19}/><h3>Event Awards</h3></div></div>
-        <p className="muted">Champion dan Top Goal Keeper tetap dikelola manual. Top Scorer dan Top Assist dihitung dari statistik pemain.</p>
+        <p className="muted">Champion and Top Goalkeeper are managed manually. Top Scorer and Top Assists are calculated from player statistics.</p>
         <div className="round-award-grid">{AWARDS.map((definition) => {
           const award = awards.find((item) => item.category === definition.category) || emptyAward(definition.category);
           return <article className="round-award-edit" key={definition.category}>
             <div className="round-award-edit-head"><b>{definition.label}</b><small>{definition.hint}</small></div>
-            <label className="round-upload">{award.photo_url ? <img src={award.photo_url} alt={`Foto ${definition.label}`}/> : <span><AppIcon name="image-plus" size={23}/><small>Upload foto</small></span>}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], definition.category === 'champion' ? 2 : 4/3, definition.label, `award:${definition.category}`)}/><em>{award.photo_url ? 'Ganti Foto' : 'Pilih Foto'}</em></label>
-            {definition.category === 'champion' ? <select value={award.winner_name} onChange={(e) => updateAward(definition.category, { winner_name: e.target.value })}><option value="">Pilih tim juara</option>{TEAMS.map((team) => <option key={team}>{team}</option>)}</select> : <input placeholder="Nama pemenang" value={award.winner_name} onChange={(e) => updateAward(definition.category, { winner_name: e.target.value })}/>}
-            {definition.category === 'champion' && <input placeholder="Keterangan tambahan (opsional)" value={award.winner_stat} onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value })}/>}
+            <label className="round-upload">{award.photo_url ? <img src={award.photo_url} alt={`Photo ${definition.label}`}/> : <span><AppIcon name="image-plus" size={23}/><small>Upload photo</small></span>}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], definition.category === 'champion' ? 2 : 4/3, definition.label, `award:${definition.category}`)}/><em>{award.photo_url ? 'Change Photo' : 'Choose Photo'}</em></label>
+            {definition.category === 'champion' ? <select value={award.winner_name} onChange={(e) => updateAward(definition.category, { winner_name: e.target.value })}><option value="">Select the winning team</option>{TEAMS.map((team) => <option key={team} value={team}>{TEAM_LABELS[team] || team}</option>)}</select> : <input placeholder="Winner name" value={award.winner_name} onChange={(e) => updateAward(definition.category, { winner_name: e.target.value })}/>}
+            {definition.category === 'champion' && <input placeholder="Additional notes (optional)" value={award.winner_stat} onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value })}/>}
           </article>;
         })}</div>
-        <div className="round-event-award-summary"><div className="round-box-heading"><div><AppIcon name="medal" size={19}/><h3>Event Award Summary</h3></div><small>Otomatis dari Player Statistics</small></div>
+        <div className="round-event-award-summary"><div className="round-box-heading"><div><AppIcon name="medal" size={19}/><h3>Event Award Summary</h3></div><small>Automatically calculated from Player Statistics</small></div>
           <div className="round-award-grid">{[
             { category: 'top_scorer', label: 'Top Goal Scorer', rows: topScorers, field: 'goals' as const, unit: 'Goals' },
             { category: 'top_assist', label: 'Top Assist', rows: topAssists, field: 'assists' as const, unit: 'Assists' },
           ].map((item) => {
             const winner = item.rows[0]; const award = awards.find((a) => a.category === item.category) || emptyAward(item.category);
-            return <article className="round-award-edit" key={item.category}><div className="round-award-edit-head"><b>{item.label}</b><small>{winner ? `${winner.player_name} · ${winner[item.field]} ${item.unit}` : 'Belum ada statistik'}</small></div>
-              <label className="round-upload">{award.photo_url ? <img src={award.photo_url} alt={`Foto ${item.label}`}/> : <span><AppIcon name="image-plus" size={23}/><small>Upload foto pemenang</small></span>}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 4/3, item.label, `award:${item.category}`)}/><em>{award.photo_url ? 'Ganti Foto' : 'Pilih Foto'}</em></label>
-              <input value={winner?.player_name || ''} readOnly placeholder="Nama pemenang otomatis"/>
-              <input value={winner ? `${winner[item.field]} ${item.unit}` : ''} readOnly placeholder="Statistik otomatis"/>
-              {item.rows.length > 1 && item.rows[0][item.field] === item.rows[1][item.field] && <small className="round-tie-note">Seri: {item.rows.filter((p) => p[item.field] === item.rows[0][item.field]).map((p) => p.player_name).join(', ')}</small>}
+            return <article className="round-award-edit" key={item.category}><div className="round-award-edit-head"><b>{item.label}</b><small>{winner ? `${winner.player_name} · ${winner[item.field]} ${item.unit}` : 'No statistics available'}</small></div>
+              <label className="round-upload">{award.photo_url ? <img src={award.photo_url} alt={`Photo ${item.label}`}/> : <span><AppIcon name="image-plus" size={23}/><small>Upload winner photo</small></span>}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 4/3, item.label, `award:${item.category}`)}/><em>{award.photo_url ? 'Change Photo' : 'Choose Photo'}</em></label>
+              <input value={winner?.player_name || ''} readOnly placeholder="Winner name (automatic)"/>
+              <input value={winner ? `${winner[item.field]} ${item.unit}` : ''} readOnly placeholder="Statistics (automatic)"/>
+              {item.rows.length > 1 && item.rows[0][item.field] === item.rows[1][item.field] && <small className="round-tie-note">Tie: {item.rows.filter((p) => p[item.field] === item.rows[0][item.field]).map((p) => p.player_name).join(', ')}</small>}
             </article>;
           })}</div>
         </div>
       </section>
 
-      <section className="round-admin-box round-alltime-admin"><div className="round-box-heading"><div><AppIcon name="chart-no-axes-column-increasing" size={19}/><h3>All-Time Statistics</h3></div><small>Akumulasi event yang sudah dipublikasikan</small></div>
-        <p className="muted">Standings pemain berdasarkan total gol dan assist dari seluruh event yang sudah dipublikasikan. Foto pemimpin tiap kategori dikelola terpisah dari award per event.</p>
+      <section className="round-admin-box round-alltime-admin"><div className="round-box-heading"><div><AppIcon name="chart-no-axes-column-increasing" size={19}/><h3>All-Time Statistics</h3></div><small>Combined stats from all published events</small></div>
+        <p className="muted">Player standings based on total goals and assists across all published events. The leader photo for each category is managed separately from event awards.</p>
         <div className="round-alltime-admin-grid">
-          {[{ type: 'top_scorer', title: 'ALL-TIME TOP SCORER', rows: allTime.topScorers, field: 'goals' as const, unit: 'Gol' }, { type: 'top_assist', title: 'ALL-TIME TOP ASSIST', rows: allTime.topAssists, field: 'assists' as const, unit: 'Assist' }].map((group) => {
+          {[{ type: 'top_scorer', title: 'ALL-TIME TOP SCORER', rows: allTime.topScorers, field: 'goals' as const, unit: 'Goals' }, { type: 'top_assist', title: 'ALL-TIME TOP ASSIST', rows: allTime.topAssists, field: 'assists' as const, unit: 'Assists' }].map((group) => {
             const leader = group.rows[0];
             const savedPhoto = allTimePhotos[group.type];
             const photoMatches = !!leader && !!savedPhoto && keyName(savedPhoto.player_name) === keyName(leader.player_name);
@@ -217,9 +218,9 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
               <h4>{group.title}</h4>
               {leader ? <div className="round-alltime-leader-edit">
                 {photoMatches ? <img src={savedPhoto.photo_url} alt={leader.player_name}/> : <span className="round-alltime-photo-placeholder"><AppIcon name="user-round" size={25}/></span>}
-                <div><b>{leader.player_name}</b><small>PERINGKAT 1 · {leader[group.field]} {group.unit}</small></div>
-                <label className="round-alltime-upload">{photoMatches ? 'Ganti Foto' : 'Upload Foto'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 4/3, `All-Time ${group.title} · ${leader.player_name}`, `alltime:${group.type}`)}/></label>
-              </div> : <p className="muted">Belum ada data pemimpin.</p>}
+                <div><b>{leader.player_name}</b><small>RANK #1 · {leader[group.field]} {group.unit}</small></div>
+                <label className="round-alltime-upload">{photoMatches ? 'Change Photo' : 'Upload Photo'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 4/3, `All-Time ${group.title} · ${leader.player_name}`, `alltime:${group.type}`)}/></label>
+              </div> : <p className="muted">No leader data yet.</p>}
               <div className="round-alltime-admin-standings"><div className="round-alltime-admin-row round-alltime-admin-head"><b>#</b><span>Player</span><strong>{group.unit}</strong></div>
                 {group.rows.map((player, index) => <div className="round-alltime-admin-row" key={keyName(player.player_name)}><b>{index + 1}</b><span>{player.player_name}</span><strong>{player[group.field]}</strong></div>)}
               </div>
@@ -228,7 +229,7 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
         </div>
       </section>
 
-      <div className="round-admin-actions"><div className={`round-save-status ${saveState}`}>{saveState === 'saving' ? 'Menyimpan...' : saveState === 'success' ? message : saveState === 'error' ? error : published ? 'Event sudah dipublikasikan. Simpan akan memperbarui laman publik.' : 'Draft belum dipublikasikan.'}</div><button type="button" className="round-save" disabled={saving} onClick={() => save(published)}>{saving ? 'Menyimpan...' : 'Simpan Perubahan'}</button><button type="button" className="round-publish" disabled={saving} onClick={() => save(true)}>{saving ? 'Memproses...' : published ? 'Simpan & Update Laman Publik' : 'Publish Hasil'}</button></div>
+      <div className="round-admin-actions"><div className={`round-save-status ${saveState}`}>{saveState === 'saving' ? 'Saving...' : saveState === 'success' ? message : saveState === 'error' ? error : published ? 'This event has been published. Saving will update the public page.' : 'This draft has not been published.'}</div><button type="button" className="round-save" disabled={saving} onClick={() => save(published)}>{saving ? 'Saving...' : 'Save Changes'}</button><button type="button" className="round-publish" disabled={saving} onClick={() => save(true)}>{saving ? 'Processing...' : published ? 'Save & Update Public Page' : 'Publish Results'}</button></div>
     </>}
     {crop && <ImageCropper file={crop.file} ratio={crop.ratio} title={crop.title} onCancel={() => setCrop(null)} onSave={handleCropSave}/>}
   </section>;

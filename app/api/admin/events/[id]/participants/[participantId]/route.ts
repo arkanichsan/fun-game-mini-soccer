@@ -42,7 +42,7 @@ export async function PATCH(
         body.name.trim().length > 50
       ) {
         return NextResponse.json(
-          { error: 'Nama tidak valid.' },
+          { error: 'Invalid name.' },
           { status: 400 }
         );
       }
@@ -54,7 +54,7 @@ export async function PATCH(
     if ('paid' in body) {
       if (typeof body.paid !== 'boolean') {
         return NextResponse.json(
-          { error: 'Status pembayaran tidak valid.' },
+          { error: 'Invalid payment status.' },
           { status: 400 }
         );
       }
@@ -66,7 +66,7 @@ export async function PATCH(
     // Check empty update
     if (Object.keys(updates).length === 0) {
       return NextResponse.json(
-        { error: 'Tidak ada perubahan yang dikirim.' },
+        { error: 'No changes were submitted.' },
         { status: 400 }
       );
     }
@@ -95,7 +95,7 @@ export async function PATCH(
     console.error('PATCH participant error:', error);
 
     return NextResponse.json(
-      { error: 'Terjadi kesalahan saat memperbarui peserta.' },
+      { error: 'An error occurred while updating the participant.' },
       { status: 500 }
     );
   }
@@ -136,7 +136,7 @@ export async function DELETE(
     console.error('DELETE participant error:', error);
 
     return NextResponse.json(
-      { error: 'Terjadi kesalahan saat menghapus peserta.' },
+      { error: 'An error occurred while removing the participant.' },
       { status: 500 }
     );
   }

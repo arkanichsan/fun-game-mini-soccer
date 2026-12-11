@@ -6,13 +6,13 @@ export async function POST(req: Request) {
   if (!(await isAdmin())) return NextResponse.json({ error: 'Akses admin diperlukan.' }, { status: 401 });
   const b = await req.json().catch(() => ({}));
   const required = ['title','slug','event_date','start_time','venue_name','venue_address'];
-  if (required.some(k => typeof b[k] !== 'string' || !b[k].trim())) return NextResponse.json({ error: 'Lengkapi nama event, slug, tanggal, jam mulai, venue, dan alamat.' }, { status: 400 });
+  if (required.some(k => typeof b[k] !== 'string' || !b[k].trim())) return NextResponse.json({ error: 'Please provide the event name, slug, date, start time, venue, and address.' }, { status: 400 });
   const player_capacity = Number(b.player_capacity ?? b.capacity ?? 32);
   const goalkeeper_capacity = Number(b.goalkeeper_capacity ?? 0);
-  if (!Number.isInteger(player_capacity) || !Number.isInteger(goalkeeper_capacity) || player_capacity < 0 || goalkeeper_capacity < 0 || player_capacity + goalkeeper_capacity < 1) return NextResponse.json({ error: 'Kuota pemain dan kiper tidak valid.' }, { status: 400 });
+  if (!Number.isInteger(player_capacity) || !Number.isInteger(goalkeeper_capacity) || player_capacity < 0 || goalkeeper_capacity < 0 || player_capacity + goalkeeper_capacity < 1) return NextResponse.json({ error: 'Invalid player or goalkeeper capacity.' }, { status: 400 });
   const facilities = Array.isArray(b.facilities) ? b.facilities.filter((x: unknown) => typeof x === 'string').slice(0,20) : [];
   const posterImageUrl = typeof b.poster_image_url === 'string' && b.poster_image_url.trim() ? b.poster_image_url.trim() : null;
-  if (posterImageUrl && !/^https?:\/\//i.test(posterImageUrl)) return NextResponse.json({ error: 'Poster harus berupa URL HTTP/HTTPS.' }, { status: 400 });
+  if (posterImageUrl && !/^https?:\/\//i.test(posterImageUrl)) return NextResponse.json({ error: 'The poster must be an HTTP/HTTPS URL.' }, { status: 400 });
   const { data, error } = await db().from('events').insert({
     title:b.title.trim(), slug:b.slug.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-'),
     event_date:b.event_date, start_time:b.start_time, end_time:b.end_time || null,

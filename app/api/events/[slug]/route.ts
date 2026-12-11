@@ -19,7 +19,7 @@ export async function GET(
 
   if (error || !event) {
     return NextResponse.json(
-      { error: 'Event tidak ditemukan.' },
+      { error: 'Event not found.' },
       { status: 404 }
     );
   }

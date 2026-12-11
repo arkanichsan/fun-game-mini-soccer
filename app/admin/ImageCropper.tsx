@@ -54,16 +54,16 @@ export default function ImageCropper({ file, ratio, title, onCancel, onSave }: P
       if (!ctx) { setError('Browser tidak mendukung proses crop.'); setBusy(false); return; }
       ctx.drawImage(image, sx, sy, cropW, cropH, 0, 0, canvas.width, canvas.height);
       canvas.toBlob((blob) => {
-        if (!blob) { setError('Gagal membuat foto hasil crop.'); setBusy(false); return; }
+        if (!blob) { setError('Failed to create the cropped image.'); setBusy(false); return; }
         onSave(new File([blob], file.name.replace(/\.[^.]+$/, '') + '.webp', { type: 'image/webp' }));
       }, 'image/webp', .88);
     };
-    image.onerror = () => { setError('Foto tidak dapat dibaca.'); setBusy(false); };
+    image.onerror = () => { setError('Photo tidak dapat dibaca.'); setBusy(false); };
     image.src = src;
   }
   return <div className="round-crop-backdrop" role="dialog" aria-modal="true" aria-label="Crop photo">
     <div className="round-crop-dialog">
-      <div className="round-crop-head"><div><b>Crop Foto</b><small>{title} · rasio {ratio === 2 ? '2:1' : ratio === 1.5 ? '3:2' : '4:3'}</small></div><button type="button" onClick={onCancel} aria-label="Tutup">×</button></div>
+      <div className="round-crop-head"><div><b>Crop Photo</b><small>{title} · rasio {ratio === 2 ? '2:1' : ratio === 1.5 ? '3:2' : '4:3'}</small></div><button type="button" onClick={onCancel} aria-label="Close">×</button></div>
       <div ref={frame} className="round-crop-frame" style={{ aspectRatio: String(ratio) }} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)}>
         {src && <img src={src} alt="Preview crop" style={imageStyle}/>}
         <span className="round-crop-guide"/>
@@ -71,7 +71,7 @@ export default function ImageCropper({ file, ratio, title, onCancel, onSave }: P
       <p className="round-crop-help">Geser foto untuk mengatur posisi. Gunakan slider untuk zoom.</p>
       <label className="round-crop-zoom">ZOOM <input type="range" min="1" max="3" step=".01" value={zoom} onChange={(e) => setZoom(Number(e.target.value))}/><b>{Math.round(zoom * 100)}%</b></label>
       {error && <p className="round-message error">{error}</p>}
-      <div className="round-crop-actions"><button type="button" onClick={() => { setZoom(1); setOffset({ x: 0, y: 0 }); }}>Reset Crop</button><button type="button" onClick={onCancel}>Batal</button><button type="button" disabled={busy || !src} onClick={save}>{busy ? 'Memproses...' : 'Simpan Foto'}</button></div>
+      <div className="round-crop-actions"><button type="button" onClick={() => { setZoom(1); setOffset({ x: 0, y: 0 }); }}>Reset Crop</button><button type="button" onClick={onCancel}>Cancel</button><button type="button" disabled={busy || !src} onClick={save}>{busy ? 'Processing...' : 'Save Photo'}</button></div>
     </div>
   </div>;
 }

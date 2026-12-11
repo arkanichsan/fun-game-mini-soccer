@@ -36,7 +36,7 @@ export async function GET(_: Request, { params }: Params) {
   ]);
   const error = eventError || matchError || awardError || statsError || recapError || participantsError || publishedError;
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  if (!event) return NextResponse.json({ error: 'Event tidak ditemukan.' }, { status: 404 });
+  if (!event) return NextResponse.json({ error: 'Event not found.' }, { status: 404 });
   const eventIds = (publishedEvents || []).map((item: any) => item.event_id);
   let allStats: any[] = [];
   if (eventIds.length) {
@@ -57,17 +57,17 @@ export async function PUT(req: Request, { params }: Params) {
   if (!(await isAdmin())) return NextResponse.json({ error: 'Akses admin diperlukan.' }, { status: 401 });
   const { id } = await params;
   const body = await req.json().catch(() => null);
-  if (!body || !Array.isArray(body.matches) || !Array.isArray(body.awards) || !Array.isArray(body.playerStats)) return NextResponse.json({ error: 'Format data hasil event tidak valid.' }, { status: 400 });
+  if (!body || !Array.isArray(body.matches) || !Array.isArray(body.awards) || !Array.isArray(body.playerStats)) return NextResponse.json({ error: 'Invalid event results data.' }, { status: 400 });
 
   const matches = body.matches.map((item: any, index: number) => ({ event_id: id, team_a: String(item.team_a || ''), team_b: String(item.team_b || ''), score_a: Number(item.score_a), score_b: Number(item.score_b), match_order: index }));
-  if (matches.some((m: any) => !TEAMS.includes(m.team_a) || !TEAMS.includes(m.team_b) || m.team_a === m.team_b || !Number.isInteger(m.score_a) || !Number.isInteger(m.score_b) || m.score_a < 0 || m.score_b < 0)) return NextResponse.json({ error: 'Periksa pilihan tim dan skor setiap pertandingan.' }, { status: 400 });
+  if (matches.some((m: any) => !TEAMS.includes(m.team_a) || !TEAMS.includes(m.team_b) || m.team_a === m.team_b || !Number.isInteger(m.score_a) || !Number.isInteger(m.score_b) || m.score_a < 0 || m.score_b < 0)) return NextResponse.json({ error: 'Check the selected teams and the score for each match.' }, { status: 400 });
 
   const playerStats = body.playerStats.filter((item: any) => String(item.player_name || '').trim()).map((item: any) => ({ event_id: id, player_name: String(item.player_name).trim().replace(/\s+/g, ' '), photo_url: typeof item.photo_url === 'string' && item.photo_url.trim() ? item.photo_url.trim() : null, goals: Number(item.goals || 0), assists: Number(item.assists || 0), saves: Number(item.saves || 0), updated_at: new Date().toISOString() }));
-  if (playerStats.some((s: any) => !Number.isInteger(s.goals) || !Number.isInteger(s.assists) || !Number.isInteger(s.saves) || s.goals < 0 || s.assists < 0 || s.saves < 0)) return NextResponse.json({ error: 'Gol, assist, dan saves harus berupa angka nol atau lebih.' }, { status: 400 });
+  if (playerStats.some((s: any) => !Number.isInteger(s.goals) || !Number.isInteger(s.assists) || !Number.isInteger(s.saves) || s.goals < 0 || s.assists < 0 || s.saves < 0)) return NextResponse.json({ error: 'Goals, assists, and saves must be zero or greater.' }, { status: 400 });
   const duplicateNames = new Set<string>();
   for (const stat of playerStats) {
     const key = stat.player_name.toLocaleLowerCase('id-ID');
-    if (duplicateNames.has(key)) return NextResponse.json({ error: `Nama pemain duplikat: ${stat.player_name}. Periksa nama sebelum menyimpan.` }, { status: 400 });
+    if (duplicateNames.has(key)) return NextResponse.json({ error: `Duplicate player name: ${stat.player_name}. Please check the names before saving.` }, { status: 400 });
     duplicateNames.add(key);
   }
 
@@ -77,9 +77,9 @@ export async function PUT(req: Request, { params }: Params) {
     supabase.from('events').select('id,event_date,start_time,end_time,lifecycle_status').eq('id', id).single(),
   ]);
   if (recapReadError || eventReadError) return NextResponse.json({ error: recapReadError?.message || eventReadError?.message }, { status: 500 });
-  if (!event) return NextResponse.json({ error: 'Event tidak ditemukan.' }, { status: 404 });
+  if (!event) return NextResponse.json({ error: 'Event not found.' }, { status: 404 });
   const isPublished = typeof body.isPublished === 'boolean' ? body.isPublished : !!currentRecap?.is_published;
-  if (isPublished && !currentRecap?.is_published && getEventLifecycle(event) !== 'completed') return NextResponse.json({ error: 'Hasil hanya bisa dipublikasikan setelah event selesai.' }, { status: 400 });
+  if (isPublished && !currentRecap?.is_published && getEventLifecycle(event) !== 'completed') return NextResponse.json({ error: 'Results can only be published after the event has ended.' }, { status: 400 });
 
   const awards = body.awards.filter((item: any) => CATEGORIES.includes(item.category) && String(item.winner_name || '').trim()).map((item: any) => ({ event_id: id, category: item.category, winner_name: String(item.winner_name).trim(), photo_url: typeof item.photo_url === 'string' && item.photo_url.trim() ? item.photo_url.trim() : null, winner_stat: typeof item.winner_stat === 'string' && item.winner_stat.trim() ? item.winner_stat.trim() : null, updated_at: new Date().toISOString() }));
 

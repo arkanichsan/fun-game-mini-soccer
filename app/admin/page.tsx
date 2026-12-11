@@ -15,22 +15,22 @@ function AdminActionIcon({ name }: { name: string }) {
 }
 
 const FACILITY_OPTIONS = [
-  { label: 'Air mineral', icon: 'droplets' },
-  { label: 'Videografer', icon: 'video' },
-  { label: 'Fotografer', icon: 'camera' },
-  { label: 'Wasit', icon: 'whistle' },
-  { label: 'Pisang', icon: 'banana' },
-  { label: 'Snack', icon: 'sandwich' },
+  { label: 'Bottled Water', icon: 'droplets' },
+  { label: 'Videographer', icon: 'video' },
+  { label: 'Photographer', icon: 'camera' },
+  { label: 'Referee', icon: 'whistle' },
+  { label: 'Bananas', icon: 'banana' },
+  { label: 'Snacks', icon: 'sandwich' },
 ];
 
 function normalizeFacilities(value: unknown): string[] {
   const values = Array.isArray(value) ? value : typeof value === 'string' ? value.split(',') : [];
-  const aliases: Record<string, string> = { 'drinking water': 'Air mineral', water: 'Air mineral', photographer: 'Fotografer', videographer: 'Videografer', referee: 'Wasit', banana: 'Pisang', snacks: 'Snack' };
+  const aliases: Record<string, string> = { 'drinking water': 'Bottled Water', water: 'Bottled Water', 'air mineral': 'Bottled Water', 'fotografer': 'Photographer', photographer: 'Photographer', 'videografer': 'Videographer', videographer: 'Videographer', 'wasit': 'Referee', referee: 'Referee', 'pisang': 'Bananas', banana: 'Bananas', 'snack': 'Snacks', snacks: 'Snacks' };
   return Array.from(new Set(values.map((item) => String(item).trim()).filter(Boolean).map((item) => aliases[item.toLowerCase()] || item)));
 }
 
 function FacilityPicker({ value, onChange }: { value: string[]; onChange: (value: string[]) => void }) {
-  return <div className="facility-picker" role="group" aria-label="Pilih fasilitas event">
+  return <div className="facility-picker" role="group" aria-label="Select event facilities">
     {FACILITY_OPTIONS.map((option) => {
       const selected = value.includes(option.label);
       return <button key={option.label} type="button" className={'facility-option' + (selected ? ' selected' : '')} aria-pressed={selected} onClick={() => onChange(selected ? value.filter((item) => item !== option.label) : [...value, option.label])}>
@@ -67,7 +67,7 @@ export default function AdminPage() {
     venue_name: '',
     venue_address: '',
     maps_url: '',
-    facilities: ['Air mineral', 'Fotografer'],
+    facilities: ['Bottled Water', 'Photographer'],
     player_capacity: '28',
     goalkeeper_capacity: '4',
     fee: 'Rp60.000',
@@ -448,7 +448,7 @@ export default function AdminPage() {
     if (!files?.length) return;
     const selected = Array.from(files);
     if (current.length + selected.length > 3) { setError('Maximum 3 photos per event.'); return; }
-    if (selected.some((file) => !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024)) { setError('Foto harus JPG, PNG, atau WebP dengan ukuran maksimal 8 MB.'); return; }
+    if (selected.some((file) => !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024)) { setError('Photos must be JPG, PNG, or WebP and no larger than 8 MB.'); return; }
     setError('');
     setVenueCropQueue({ files: selected, index: 0, current, urls: [], ratio, onChange });
   }
@@ -1137,7 +1137,7 @@ export default function AdminPage() {
                     />
                   </label>
 
-                  <div className="form-section-title">LOKASI</div>
+                  <div className="form-section-title">LOCATION</div>
 
                   <label>
                     Venue name

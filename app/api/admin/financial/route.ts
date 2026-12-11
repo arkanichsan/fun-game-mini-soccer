@@ -15,7 +15,7 @@ export async function GET(req: Request) {
     query,
     client.from('events').select('id,title,slug,event_date,venue_name').order('event_date', { ascending: false }),
   ]);
-  if (error || eventsError) return NextResponse.json({ error: error?.message || eventsError?.message || 'Gagal memuat financial.' }, { status: 500 });
+  if (error || eventsError) return NextResponse.json({ error: error?.message || eventsError?.message || 'Failed to load financial data.' }, { status: 500 });
   const rows = transactions || [];
   const totals = rows.reduce((acc: any, row: any) => { const key = row.transaction_type === 'income' ? 'income' : 'expense'; acc[key] += Number(row.amount); return acc; }, { income: 0, expense: 0 });
   const byEvent = new Map<string, { income: number; expense: number; transactions: number }>();
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const amount = Number(body.amount);
   if (typeof body.event_id !== 'string' || !body.event_id || !['income', 'expense'].includes(body.transaction_type) || typeof body.category !== 'string' || body.category.trim().length < 2 || (body.description != null && typeof body.description !== 'string') || !Number.isSafeInteger(amount) || amount <= 0 || typeof body.transaction_date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(body.transaction_date)) {
-    return NextResponse.json({ error: 'Lengkapi tipe, kategori, nominal, dan tanggal dengan benar.' }, { status: 400 });
+    return NextResponse.json({ error: 'Please provide a valid type, category, amount, and date.' }, { status: 400 });
   }
   const { data, error } = await db().from('event_financial_transactions').insert({ event_id: body.event_id, transaction_type: body.transaction_type, category: body.category.trim().slice(0, 60), description: (body.description || '').trim().slice(0, 180), amount, transaction_date: body.transaction_date }).select().single();
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });

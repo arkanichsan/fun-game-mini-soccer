@@ -20,7 +20,7 @@ export async function PATCH(req: Request, { params }: Params) {
 
   if (!body || typeof body !== 'object') {
     return NextResponse.json(
-      { error: 'Data perubahan tidak valid.' },
+      { error: 'Invalid update data.' },
       { status: 400 }
     );
   }
@@ -29,14 +29,14 @@ export async function PATCH(req: Request, { params }: Params) {
 
   if ('title' in body) {
     if (typeof body.title !== 'string' || !body.title.trim()) {
-      return NextResponse.json({ error: 'Nama event tidak valid.' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid event name.' }, { status: 400 });
     }
     updates.title = body.title.trim();
   }
 
   if ('slug' in body) {
     if (typeof body.slug !== 'string' || !body.slug.trim()) {
-      return NextResponse.json({ error: 'Slug tidak valid.' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid slug.' }, { status: 400 });
     }
     updates.slug = body.slug.trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
   }
@@ -47,26 +47,26 @@ export async function PATCH(req: Request, { params }: Params) {
 
   if ('venue_name' in body) {
     if (typeof body.venue_name !== 'string' || !body.venue_name.trim()) {
-      return NextResponse.json({ error: 'Nama venue tidak valid.' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid venue name.' }, { status: 400 });
     }
     updates.venue_name = body.venue_name.trim();
   }
 
   if ('venue_address' in body) {
     if (typeof body.venue_address !== 'string' || !body.venue_address.trim()) {
-      return NextResponse.json({ error: 'Alamat venue tidak valid.' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid venue address.' }, { status: 400 });
     }
     updates.venue_address = body.venue_address.trim();
   }
 
   if ('maps_url' in body) updates.maps_url = body.maps_url || null;
   if ('event_images' in body) {
-    if (!Array.isArray(body.event_images) || body.event_images.length > 3 || body.event_images.some((url: unknown) => typeof url !== 'string')) return NextResponse.json({ error: 'Maksimal 3 foto event.' }, { status: 400 });
+    if (!Array.isArray(body.event_images) || body.event_images.length > 3 || body.event_images.some((url: unknown) => typeof url !== 'string')) return NextResponse.json({ error: 'A maximum of 3 event photos is allowed.' }, { status: 400 });
     updates.event_images = body.event_images;
   }
   if ('poster_image_url' in body) {
     const value = body.poster_image_url;
-    if (value !== null && value !== '' && (typeof value !== 'string' || !/^https?:\/\//i.test(value.trim()))) return NextResponse.json({ error: 'Poster harus berupa URL HTTP/HTTPS.' }, { status: 400 });
+    if (value !== null && value !== '' && (typeof value !== 'string' || !/^https?:\/\//i.test(value.trim()))) return NextResponse.json({ error: 'The poster must be an HTTP/HTTPS URL.' }, { status: 400 });
     updates.poster_image_url = typeof value === 'string' && value.trim() ? value.trim() : null;
   }
   if ('fee' in body) updates.fee = body.fee || null;
@@ -74,7 +74,7 @@ export async function PATCH(req: Request, { params }: Params) {
     if (field in body) {
       const value = body[field];
       if (value !== null && value !== '' && (typeof value !== 'string' || !/^https?:\/\//i.test(value.trim()))) {
-        return NextResponse.json({ error: 'Link dokumentasi harus berupa URL HTTP/HTTPS.' }, { status: 400 });
+        return NextResponse.json({ error: 'Documentation links must be HTTP/HTTPS URLs.' }, { status: 400 });
       }
       updates[field] = typeof value === 'string' && value.trim() ? value.trim() : null;
     }
@@ -82,20 +82,20 @@ export async function PATCH(req: Request, { params }: Params) {
   if ('description' in body) updates.description = body.description || null;
 
   if ('lifecycle_status' in body) {
-    if (body.lifecycle_status !== 'scheduled' && body.lifecycle_status !== 'cancelled') return NextResponse.json({ error: 'Lifecycle status tidak valid.' }, { status: 400 });
+    if (body.lifecycle_status !== 'scheduled' && body.lifecycle_status !== 'cancelled') return NextResponse.json({ error: 'Invalid event lifecycle status.' }, { status: 400 });
     updates.lifecycle_status = body.lifecycle_status;
   }
 
   if ('status' in body) {
     if (body.status !== 'open' && body.status !== 'closed') {
-      return NextResponse.json({ error: 'Status event tidak valid.' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid event status.' }, { status: 400 });
     }
     updates.status = body.status;
   }
 
   if ('facilities' in body) {
     if (!Array.isArray(body.facilities)) {
-      return NextResponse.json({ error: 'Format fasilitas tidak valid.' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid facilities format.' }, { status: 400 });
     }
     updates.facilities = body.facilities
       .filter((item: unknown) => typeof item === 'string')
@@ -110,7 +110,7 @@ export async function PATCH(req: Request, { params }: Params) {
       .single();
 
     if (fetchError || !current) {
-      return NextResponse.json({ error: 'Event tidak ditemukan.' }, { status: 404 });
+      return NextResponse.json({ error: 'Event not found.' }, { status: 404 });
     }
 
     const playerCapacity = Number(
@@ -127,7 +127,7 @@ export async function PATCH(req: Request, { params }: Params) {
       goalkeeperCapacity < 0 ||
       playerCapacity + goalkeeperCapacity < 1
     ) {
-      return NextResponse.json({ error: 'Kuota pemain dan kiper tidak valid.' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid player or goalkeeper capacity.' }, { status: 400 });
     }
 
     updates.player_capacity = playerCapacity;
@@ -137,7 +137,7 @@ export async function PATCH(req: Request, { params }: Params) {
 
   if (Object.keys(updates).length === 0) {
     return NextResponse.json(
-      { error: 'Tidak ada perubahan yang dikirim.' },
+      { error: 'No changes were submitted.' },
       { status: 400 }
     );
   }

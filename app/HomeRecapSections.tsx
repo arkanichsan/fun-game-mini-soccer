@@ -11,14 +11,15 @@ type RecapData = {
 };
 const awardMeta = [
   { category: 'top_scorer', title: 'Top Goal Scorer', unit: 'Goals', icon: 'ball' },
-  { category: 'top_assist', title: 'Top Assist', unit: 'Assists', icon: 'boot' },
+  { category: 'top_assist', title: 'Top Assists', unit: 'Assists', icon: 'boot' },
   { category: 'top_goalkeeper', title: 'Top Goal Keeper', unit: 'Saves', icon: 'goalkeeper' },
 ];
+const teamLabel: Record<string, string> = { 'Tim Merah': 'Red Team', 'Tim Biru': 'Blue Team', 'Tim Hitam': 'Black Team', 'Tim Putih': 'White Team' };
 const teamColors: Record<string, string> = { 'Tim Merah': '#dc4545', 'Tim Biru': '#3978d5', 'Tim Hitam': '#252525', 'Tim Putih': '#e4e7e3' };
 
 function formatDate(value: string) {
   if (!value) return '';
-  return new Date(`${value}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  return new Date(`${value}T00:00:00`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 export default function HomeRecapSections() {
@@ -34,8 +35,8 @@ export default function HomeRecapSections() {
   if (!data) return null;
   const champion = data.recap?.awards.find((award) => award.category === 'champion');
   const leaders = [
-    { category: 'top_scorer', title: 'All-Time Top Scorer', icon: 'ball', stat: data.allTime.topScorer, standings: data.allTime.topScorers || [], count: data.allTime.topScorer?.goals || 0, unit: 'Goals', rankingUnit: 'Gol', field: 'goals' as const },
-    { category: 'top_assist', title: 'All-Time Top Assist', icon: 'boot', stat: data.allTime.topAssist, standings: data.allTime.topAssists || [], count: data.allTime.topAssist?.assists || 0, unit: 'Assists', rankingUnit: 'Assist', field: 'assists' as const },
+    { category: 'top_scorer', title: 'All-Time Top Scorer', icon: 'ball', stat: data.allTime.topScorer, standings: data.allTime.topScorers || [], count: data.allTime.topScorer?.goals || 0, unit: 'Goals', rankingUnit: 'Goals', field: 'goals' as const },
+    { category: 'top_assist', title: 'All-Time Top Assist', icon: 'boot', stat: data.allTime.topAssist, standings: data.allTime.topAssists || [], count: data.allTime.topAssist?.assists || 0, unit: 'Assists', rankingUnit: 'Assists', field: 'assists' as const },
   ];
   const hasAllTime = !!(data.allTime.topScorer || data.allTime.topAssist);
 
@@ -43,11 +44,11 @@ export default function HomeRecapSections() {
     {data.recap && <section className="home-section round-home-awards" data-reveal="section">
       <div className="home-section-card round-home-card">
         <div className="home-section-heading round-home-heading">
-          <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="trophy" size={22}/></span><div><h2>Award Previous Event</h2><p>Pemenang dan hasil lengkap dari event terakhir.</p></div></div>
+          <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="trophy" size={22}/></span><div><h2>Award Previous Event</h2><p>Winners and full results from the latest event.</p></div></div>
           <span className="round-event-badge"><AppIcon name="calendar" size={14}/>{data.recap.event.title}</span>
         </div>
         {champion && <div className="round-champion-banner">
-          {champion.photo_url ? <img src={champion.photo_url} alt={`Tim juara ${champion.winner_name}`}/> : <div className="round-champion-placeholder"><AppIcon name="trophy" size={42}/><span>CHAMPION</span></div>}
+          {champion.photo_url ? <img src={champion.photo_url} alt={`Winning team ${champion.winner_name}`}/> : <div className="round-champion-placeholder"><AppIcon name="trophy" size={42}/><span>CHAMPION</span></div>}
           <div className="round-champion-fade"/>
           <div className="round-champion-caption"><small><AppIcon name="crown" size={15}/> CHAMPION</small><strong>{champion.winner_name}</strong></div>
         </div>}
@@ -57,7 +58,7 @@ export default function HomeRecapSections() {
             return <article className="round-award-public" key={meta.category}>
               <div className="round-award-public-label"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
               {award?.photo_url ? <div className="round-award-public-photo"><img src={award.photo_url} alt={award.winner_name}/><span aria-hidden="true"/></div> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
-              <strong>{award?.winner_name || 'Belum ditentukan'}</strong>
+              <strong>{award?.winner_name || 'To be announced'}</strong>
               {award?.winner_stat && <span>{/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat}</span>}
             </article>;
           })}
@@ -67,7 +68,7 @@ export default function HomeRecapSections() {
           <div className="round-public-table">
             <div className="round-public-table-head"><span>#</span><span>Team</span><span>GF</span><span>GA</span><span>GD</span><span>Points</span></div>
             {data.recap.standings.map((team, index) => <div className={`round-public-table-row ${index === 0 ? 'is-champion' : ''}`} key={team.team}>
-              <b>{index + 1}</b><strong><i style={{ background: teamColors[team.team] }}/>{team.team}</strong><span>{team.gf}</span><span>{team.ga}</span><span>{team.gd > 0 ? '+' : ''}{team.gd}</span><b>{team.points}</b>
+              <b>{index + 1}</b><strong><i style={{ background: teamColors[team.team] }}/>{teamLabel[team.team] || team.team}</strong><span>{team.gf}</span><span>{team.ga}</span><span>{team.gd > 0 ? '+' : ''}{team.gd}</span><b>{team.points}</b>
             </div>)}
           </div>
         </div>
@@ -76,7 +77,7 @@ export default function HomeRecapSections() {
     {hasAllTime && <section className="home-section round-home-alltime" data-reveal="section">
       <div className="home-section-card round-home-card">
         <div className="home-section-heading round-home-heading">
-          <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="chart-no-axes-column-increasing" size={22}/></span><div><h2>All-Time Statistics</h2><p>Rekap performa pemain sepanjang seluruh event ROUND.</p></div></div>
+          <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="chart-no-axes-column-increasing" size={22}/></span><div><h2>All-Time Statistics</h2><p>Player performance across all ROUND events.</p></div></div>
         </div>
         <div className="round-alltime-list">
           {leaders.map((leader) => leader.stat && <article className="round-alltime-row" key={leader.category}>

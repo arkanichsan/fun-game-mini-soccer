@@ -16,7 +16,7 @@ type EventItem = {
 };
 
 function formatDate(value: string) {
-  return new Date(`${value}T00:00:00`).toLocaleDateString('id-ID', {
+  return new Date(`${value}T00:00:00`).toLocaleDateString('en-US', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   });
 }
@@ -80,10 +80,10 @@ export default function EventDirectoryPage() {
       try {
         const response = await fetch('/api/events', { cache: 'no-store' });
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error || 'Gagal memuat event.');
+        if (!response.ok) throw new Error(result.error || 'Failed to load events.');
         if (mounted) setEvents(Array.isArray(result) ? result : []);
       } catch (err) {
-        if (mounted) setError(err instanceof Error ? err.message : 'Terjadi kesalahan.');
+        if (mounted) setError(err instanceof Error ? err.message : 'Something went wrong.');
       } finally {
         if (mounted) setLoading(false);
       }
@@ -115,8 +115,8 @@ export default function EventDirectoryPage() {
         <section className="directory-hero" data-reveal="hero">
           <div className="directory-hero-copy">
             <span className="directory-eyebrow">MINI SOCCER EVENTS</span>
-            <h1>PILIH EVENT.<br /><em>GABUNG MAIN.</em></h1>
-            <p>Lihat pertandingan yang sedang dibuka atau nostalgia lewat event yang sudah selesai.</p>
+            <h1>CHOOSE AN EVENT.<br /><em>JOIN THE GAME.</em></h1>
+            <p>Browse upcoming matches or revisit completed events.</p>
           </div>
           <div className="directory-hero-mark" aria-hidden="true"><AppIcon name="ball" size={120} /></div>
           <div className="directory-hero-bottom">
@@ -126,7 +126,7 @@ export default function EventDirectoryPage() {
         </section>
 
         <section className="directory-content">
-          <div className="directory-switcher" data-reveal="switcher" role="tablist" aria-label="Kategori event">
+          <div className="directory-switcher" data-reveal="switcher" role="tablist" aria-label="Category event">
             <button className={activeTab === 'ongoing' ? 'active' : ''} onClick={() => { trackPageView('ongoing_tab'); setActiveTab('ongoing'); }} role="tab" aria-selected={activeTab === 'ongoing'}>
               <span className="switch-icon"><AppIcon name="clock" size={17} /></span> ONGOING EVENT <b>{ongoing.length}</b>
             </button>
@@ -139,19 +139,19 @@ export default function EventDirectoryPage() {
             <div>
               <span className="directory-eyebrow">{activeTab === 'ongoing' ? 'UPCOMING MATCHES' : 'PAST MATCHES'}</span>
               <h2>{activeTab === 'ongoing' ? 'ONGOING EVENT' : 'HISTORY EVENT'}</h2>
-              <p>{activeTab === 'ongoing' ? 'Event yang masih dibuka untuk pendaftaran.' : 'Rekap pertandingan yang sudah selesai diselenggarakan.'}</p>
+              <p>{activeTab === 'ongoing' ? 'Events currently open for registration.' : 'Results from completed events.'}</p>
             </div>
           </div>
 
           {loading ? (
-            <div className="directory-empty"><span className="loading-dot" /> MEMUAT EVENT...</div>
+            <div className="directory-empty"><span className="loading-dot" /> LOADING EVENTS...</div>
           ) : error ? (
             <div className="directory-empty">{error}</div>
           ) : visibleEvents.length === 0 ? (
             <div className="directory-empty">
               <span className="empty-ball"><AppIcon name="ball" size={36} /></span>
-              <strong>{activeTab === 'ongoing' ? 'Belum ada event yang dibuka.' : 'Belum ada history event.'}</strong>
-              <p>{activeTab === 'ongoing' ? 'Pantau terus, pertandingan berikutnya segera hadir.' : 'Event yang sudah selesai akan muncul di sini.'}</p>
+              <strong>{activeTab === 'ongoing' ? 'No events are currently open.' : 'No event history yet.'}</strong>
+              <p>{activeTab === 'ongoing' ? 'Stay tuned for the next match.' : 'Completed events will appear here.'}</p>
             </div>
           ) : (
             <div className={activeTab === 'ongoing' ? 'directory-event-list' : 'directory-history-grid'}>
@@ -161,7 +161,7 @@ export default function EventDirectoryPage() {
                 const percentage = capacity > 0 ? Math.min(100, Math.round((filled / capacity) * 100)) : 0;
                 const lifecycle = getEventLifecycle(event);
                 const isOpen = event.status === 'open' && lifecycle === 'upcoming';
-                const eventLabel = lifecycle === 'cancelled' ? 'EVENT DIBATALKAN' : lifecycle === 'completed' ? 'EVENT COMPLETED' : lifecycle === 'ongoing' ? 'MATCH IN PROGRESS' : isOpen ? 'PENDAFTARAN DIBUKA' : 'PENDAFTARAN DITUTUP';
+                const eventLabel = lifecycle === 'cancelled' ? 'EVENT CANCELLED' : lifecycle === 'completed' ? 'EVENT COMPLETED' : lifecycle === 'ongoing' ? 'MATCH IN PROGRESS' : isOpen ? 'REGISTRATION OPEN' : 'REGISTRATION CLOSED';
                 const hasPhotoDoc = Boolean(event.photo_documentation_url?.trim());
                 const hasVideoDoc = Boolean(event.video_documentation_url?.trim());
                 const hasDocs = hasPhotoDoc || hasVideoDoc;
@@ -170,7 +170,7 @@ export default function EventDirectoryPage() {
                 return activeTab === 'ongoing' ? (
                   <article className="directory-event-card" key={event.id} data-reveal="event-card">
                     <div className={`directory-event-visual ${coverImage ? 'has-event-photo' : ''}`}>
-                      {coverImage ? <img className="directory-event-photo" src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <><div className="visual-grid" /><span className="visual-ball"><AppIcon name="ball" size={48} /></span></>}
+                      {coverImage ? <img className="directory-event-photo" src={coverImage} alt={`Venue photo ${event.venue_name}`} /> : <><div className="visual-grid" /><span className="visual-ball"><AppIcon name="ball" size={48} /></span></>}
                       <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)} · <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
                     </div>
                     <div className="directory-event-info">
@@ -188,12 +188,12 @@ export default function EventDirectoryPage() {
                       <div className="directory-progress"><span style={{ width: `${percentage}%` }} /></div>
                       <div className="directory-progress-caption">{percentage}% TERISI</div>
                     </div>
-                    <a className="directory-event-cta" href={`/event/${event.slug}`}>{isOpen ? 'LIHAT & GABUNG' : 'LIHAT DETAIL'} <span>→</span></a>
+                    <a className="directory-event-cta" href={`/event/${event.slug}`}>{isOpen ? 'VIEW & JOIN' : 'VIEW DETAILS'} <span>→</span></a>
                   </article>
                 ) : (
                   <article className="directory-history-card" key={event.id} data-reveal="history-card">
-                    <a className={`history-visual ${coverImage ? 'has-event-photo' : ''}`} href={`/event/${event.slug}`} aria-label={`Detail ${event.title}`}>
-                      {coverImage ? <img src={coverImage} alt={`Foto lapangan ${event.venue_name}`} /> : <span className="history-visual-fallback"><AppIcon name="ball" size={36} /></span>}
+                    <a className={`history-visual ${coverImage ? 'has-event-photo' : ''}`} href={`/event/${event.slug}`} aria-label={`Details ${event.title}`}>
+                      {coverImage ? <img src={coverImage} alt={`Venue photo ${event.venue_name}`} /> : <span className="history-visual-fallback"><AppIcon name="ball" size={36} /></span>}
                       <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)} · <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
                     </a>
                     <div className="history-info">
@@ -201,7 +201,7 @@ export default function EventDirectoryPage() {
                         <span className="history-badge">{lifecycle === 'cancelled' ? 'CANCELLED' : '✓ SELESAI'}</span>
                         <h3>{event.title}</h3>
                         <p><AppIcon name="calendar" size={15} /> {formatDate(event.event_date)}</p>
-                        <p><AppIcon name="players" size={15} /> {filled} PESERTA</p>
+                        <p><AppIcon name="players" size={15} /> {filled} PARTICIPANTS</p>
                       </a>
                       <div className="history-documentation">
                         <button type="button" className="history-doc-toggle" aria-expanded={docsAreOpen} onClick={() => setExpandedDocs((current) => docsAreOpen ? current.filter((id) => id !== event.id) : [...current, event.id])}>
@@ -211,10 +211,10 @@ export default function EventDirectoryPage() {
                         {docsAreOpen && (
                           hasDocs ? (
                             <div className="history-doc-links">
-                              {hasPhotoDoc && <a className="history-doc-photo" href={event.photo_documentation_url!} target="_blank" rel="noopener noreferrer"><AppIcon name="image" size={16} /> Foto</a>}
+                              {hasPhotoDoc && <a className="history-doc-photo" href={event.photo_documentation_url!} target="_blank" rel="noopener noreferrer"><AppIcon name="image" size={16} /> Photo</a>}
                               {hasVideoDoc && <a className="history-doc-video" href={event.video_documentation_url!} target="_blank" rel="noopener noreferrer"><AppIcon name="play" size={16} /> Video</a>}
                             </div>
-                          ) : <p className="history-doc-empty">Dokumentasi belum tersedia.</p>
+                          ) : <p className="history-doc-empty">Documentation is not available yet.</p>
                         )}
                       </div>
                     </div>

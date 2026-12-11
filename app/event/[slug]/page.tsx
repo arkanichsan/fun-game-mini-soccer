@@ -83,7 +83,7 @@ export default function EventPage() {
       setPeople(d.participants || []);
       setWaitingList(d.waiting_list || []);
     } else {
-      setNotice(d.error || 'Event tidak ditemukan.');
+      setNotice(d.error || 'Event not found.');
     }
 
     setLoading(false);
@@ -144,21 +144,21 @@ export default function EventPage() {
     setSending(false);
 
     if (!r.ok) {
-      setNotice(d.error || 'Gagal mendaftar.');
+      setNotice(d.error || 'Registration failed.');
       return;
     }
 
     setName('');
     setNotice(d.waiting_list
-      ? 'Kuota posisi penuh. Nama lo berhasil masuk Waiting List!'
-      : 'Nama berhasil masuk daftar peserta!');
+      ? 'This position is full. You have been added to the waiting list!'
+      : 'You have been added to the participant list!');
     refresh();
   }
 
   if (loading) {
     return (
       <main className="shell">
-        <div className="loading">Memuat event...</div>
+        <div className="loading">Loading event...</div>
       </main>
     );
   }
@@ -166,7 +166,7 @@ export default function EventPage() {
   if (!event) {
     return (
       <main className="shell">
-        <div className="loading">{notice || 'Event tidak ditemukan.'}</div>
+        <div className="loading">{notice || 'Event not found.'}</div>
       </main>
     );
   }
@@ -192,7 +192,7 @@ export default function EventPage() {
   const registrationAvailable = lifecycle === 'upcoming' && event.status === 'open';
 
   const date = new Date(`${event.event_date}T00:00:00`).toLocaleDateString(
-    'id-ID',
+    'en-US',
     {
       weekday: 'long',
       day: 'numeric',
@@ -218,7 +218,7 @@ export default function EventPage() {
         <div className="topline">
           <span className="brand-mark">FG / MATCHDAY</span>
           <span className="status">
-            ● {lifecycle === 'cancelled' ? 'EVENT DIBATALKAN' : lifecycle === 'completed' ? 'EVENT COMPLETED' : lifecycle === 'ongoing' ? 'MATCH IN PROGRESS' : event.status === 'open' ? 'PENDAFTARAN DIBUKA' : 'PENDAFTARAN DITUTUP'}
+            ● {lifecycle === 'cancelled' ? 'EVENT CANCELLED' : lifecycle === 'completed' ? 'EVENT COMPLETED' : lifecycle === 'ongoing' ? 'MATCH IN PROGRESS' : event.status === 'open' ? 'REGISTRATION OPEN' : 'REGISTRATION CLOSED'}
           </span>
         </div>
 
@@ -228,16 +228,16 @@ export default function EventPage() {
         </div>
 
           {!!event.event_images?.length && (
-            <div className="event-photo-gallery" data-reveal="gallery" aria-label="Galeri foto lapangan">
+            <div className="event-photo-gallery" data-reveal="gallery" aria-label="Venue photo gallery">
               <div className="event-photo-main">
-                <img src={event.event_images[Math.min(activeGalleryImage, event.event_images.length - 1)]} alt={`Foto lapangan ${activeGalleryImage + 1}`} />
+                <img src={event.event_images[Math.min(activeGalleryImage, event.event_images.length - 1)]} alt={`Venue photo ${activeGalleryImage + 1}`} />
                 <span className="event-photo-counter">{activeGalleryImage + 1} / {event.event_images.length}</span>
                 {event.event_images.length > 1 && <>
-                  <button type="button" className="event-photo-nav prev" aria-label="Foto sebelumnya" onClick={() => setActiveGalleryImage((activeGalleryImage - 1 + event.event_images!.length) % event.event_images!.length)}>‹</button>
-                  <button type="button" className="event-photo-nav next" aria-label="Foto berikutnya" onClick={() => setActiveGalleryImage((activeGalleryImage + 1) % event.event_images!.length)}>›</button>
+                  <button type="button" className="event-photo-nav prev" aria-label="Previous photo" onClick={() => setActiveGalleryImage((activeGalleryImage - 1 + event.event_images!.length) % event.event_images!.length)}>‹</button>
+                  <button type="button" className="event-photo-nav next" aria-label="Next photo" onClick={() => setActiveGalleryImage((activeGalleryImage + 1) % event.event_images!.length)}>›</button>
                 </>}
               </div>
-              {event.event_images.length > 1 && <div className="event-photo-thumbs">{event.event_images.map((url, index) => <button type="button" key={url} className={activeGalleryImage === index ? 'active' : ''} onClick={() => setActiveGalleryImage(index)} aria-label={`Lihat foto ${index + 1}`}><img src={url} alt={`Thumbnail lapangan ${index + 1}`} /></button>)}</div>}
+              {event.event_images.length > 1 && <div className="event-photo-thumbs">{event.event_images.map((url, index) => <button type="button" key={url} className={activeGalleryImage === index ? 'active' : ''} onClick={() => setActiveGalleryImage(index)} aria-label={`View photo ${index + 1}`}><img src={url} alt={`Venue thumbnail ${index + 1}`} /></button>)}</div>}
             </div>
           )}
 
@@ -246,7 +246,7 @@ export default function EventPage() {
           <div className="hero-match-row">
             <span className="hero-match-icon" aria-hidden="true"><AppIcon name="calendar" size={20} /></span>
             <div>
-              <span className="hero-match-label">TANGGAL PERTANDINGAN</span>
+              <span className="hero-match-label">MATCH DATE</span>
               <strong>{date}</strong>
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function EventPage() {
           <div className="hero-match-row">
             <span className="hero-match-icon" aria-hidden="true"><AppIcon name="clock" size={20} /></span>
             <div>
-              <span className="hero-match-label">WAKTU KICK-OFF</span>
+              <span className="hero-match-label">KICK-OFF TIME</span>
               <strong>
                 {event.start_time.slice(0, 5)} WIB
                 {event.end_time ? ` – ${event.end_time.slice(0, 5)} WIB` : ''}
@@ -265,7 +265,7 @@ export default function EventPage() {
           <div className="hero-match-row">
             <span className="hero-match-icon" aria-hidden="true"><AppIcon name="map-pin" size={20} /></span>
             <div className="hero-match-location">
-              <span className="hero-match-label">LOKASI PERTANDINGAN</span>
+              <span className="hero-match-label">MATCH LOCATION</span>
               <strong>{event.venue_name}</strong>
               <span className="hero-match-address">{event.venue_address}</span>
               {event.maps_url && (
@@ -275,7 +275,7 @@ export default function EventPage() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Buka petunjuk arah ↗
+                  Get directions ↗
                 </a>
               )}
             </div>
@@ -288,11 +288,11 @@ export default function EventPage() {
               {people.length}
               <small>/{event.capacity}</small>
             </b>
-            <span>PESERTA TERDAFTAR</span>
+            <span>REGISTERED PARTICIPANTS</span>
           </div>
           <div>
             <b>{event.fee || '—'}</b>
-            <span>HTM / PEMAIN</span>
+            <span>ENTRY FEE / PLAYER</span>
           </div>
         </div>
       </header>
@@ -301,7 +301,7 @@ export default function EventPage() {
         <article className="panel" data-reveal="panel">
           <div className="section-heading">
 
-            <h2>Fasilitas</h2>
+            <h2>Facilities</h2>
           </div>
           {event.facilities?.length ? (
             <div className="facility-list">
@@ -313,17 +313,17 @@ export default function EventPage() {
               ))}
             </div>
           ) : (
-            <p className="muted">Informasi fasilitas belum ditambahkan.</p>
+            <p className="muted">No facilities have been added yet.</p>
           )}
         </article>
       </section>
 
       {(event.photo_documentation_url || event.video_documentation_url) && (
         <section className="event-documentation-public" data-reveal="section">
-          <div className="event-documentation-heading"><div><h2>Dokumentasi Event</h2><p>Lihat keseruan pertandingan ini.</p></div></div>
+          <div className="event-documentation-heading"><div><h2>Event Documentation</h2><p>Relive the highlights from this match.</p></div></div>
           <div className="event-documentation-actions">
-            {event.photo_documentation_url && <a className="event-documentation-button photo" href={event.photo_documentation_url} target="_blank" rel="noopener noreferrer"><span><AppIcon name="image" size={22} /></span><b>Foto</b><small>Foto pertandingan</small><i><AppIcon name="external-link" size={17} /></i></a>}
-            {event.video_documentation_url && <a className="event-documentation-button video" href={event.video_documentation_url} target="_blank" rel="noopener noreferrer"><span><AppIcon name="play" size={22} /></span><b>Video</b><small>Video pertandingan</small><i><AppIcon name="external-link" size={17} /></i></a>}
+            {event.photo_documentation_url && <a className="event-documentation-button photo" href={event.photo_documentation_url} target="_blank" rel="noopener noreferrer"><span><AppIcon name="image" size={22} /></span><b>Photo</b><small>Match photos</small><i><AppIcon name="external-link" size={17} /></i></a>}
+            {event.video_documentation_url && <a className="event-documentation-button video" href={event.video_documentation_url} target="_blank" rel="noopener noreferrer"><span><AppIcon name="play" size={22} /></span><b>Video</b><small>Match videos</small><i><AppIcon name="external-link" size={17} /></i></a>}
           </div>
         </section>
       )}
@@ -333,15 +333,15 @@ export default function EventPage() {
           <article className="panel" data-reveal="panel">
             <div className="section-heading">
 
-              <h2>Daftar peserta</h2>
+              <h2>Participants</h2>
               <span className="count-pill">
                 {people.length} / {event.capacity}
               </span>
             </div>
 
             <div className="role-summary">
-              <b>Pemain {players.length}/{playerLimit}</b>
-              <b>Kiper {keepers.length}/{keeperLimit}</b>
+              <b>Player {players.length}/{playerLimit}</b>
+              <b>Goalkeeper {keepers.length}/{keeperLimit}</b>
             </div>
 
             <div className="progress">
@@ -356,7 +356,7 @@ export default function EventPage() {
             </div>
 
             <h3 className="list-subtitle">
-              PEMAIN ({players.length}/{playerLimit})
+              PLAYERS ({players.length}/{playerLimit})
             </h3>
             {players.length ? (
               <ol className="players">
@@ -371,18 +371,18 @@ export default function EventPage() {
                         p.paid ? 'is-paid' : 'is-unpaid'
                       }`}
                     >
-                      {p.paid ? 'SUDAH BAYAR' : 'BELUM BAYAR'}
+                      {p.paid ? 'PAID' : 'UNPAID'}
                     </span>
                     <span className="joined">PLAYER</span>
                   </li>
                 ))}
               </ol>
             ) : (
-              <div className="empty">Belum ada pemain.</div>
+              <div className="empty">No players yet.</div>
             )}
 
             <h3 className="list-subtitle">
-              KIPER ({keepers.length}/{keeperLimit})
+              GOALKEEPERS ({keepers.length}/{keeperLimit})
             </h3>
             {keepers.length ? (
               <ol className="players">
@@ -397,21 +397,21 @@ export default function EventPage() {
                         p.paid ? 'is-paid' : 'is-unpaid'
                       }`}
                     >
-                      {p.paid ? 'SUDAH BAYAR' : 'BELUM BAYAR'}
+                      {p.paid ? 'PAID' : 'UNPAID'}
                     </span>
                     <span className="joined">KEEPER</span>
                   </li>
                 ))}
               </ol>
             ) : (
-              <div className="empty">Belum ada kiper.</div>
+              <div className="empty">No goalkeepers yet.</div>
             )}
 
             <div className="public-waiting-list">
               <div className="public-waiting-head">
                 <div>
                   <h3>WAITING LIST</h3>
-                  <span>{waitingList.length} orang mengantre</span>
+                  <span>{waitingList.length} people on the waiting list</span>
                 </div>
                 <span className="waiting-live">● LIVE</span>
               </div>
@@ -419,22 +419,22 @@ export default function EventPage() {
                 <>
                   {waitingPlayers.length > 0 && (
                     <div className="public-waiting-group">
-                      <b>PEMAIN ({waitingPlayers.length})</b>
+                      <b>PLAYERS ({waitingPlayers.length})</b>
                       <ol>
-                        {waitingPlayers.map((p, i) => <li key={p.id} data-reveal="participant"><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><small>{p.paid ? 'SUDAH BAYAR' : 'MENUNGGU SLOT'}</small></li>)}
+                        {waitingPlayers.map((p, i) => <li key={p.id} data-reveal="participant"><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><small>{p.paid ? 'PAID' : 'WAITING FOR A SLOT'}</small></li>)}
                       </ol>
                     </div>
                   )}
                   {waitingKeepers.length > 0 && (
                     <div className="public-waiting-group">
-                      <b>KIPER ({waitingKeepers.length})</b>
+                      <b>GOALKEEPERS ({waitingKeepers.length})</b>
                       <ol>
-                        {waitingKeepers.map((p, i) => <li key={p.id} data-reveal="participant"><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><small>{p.paid ? 'SUDAH BAYAR' : 'MENUNGGU SLOT'}</small></li>)}
+                        {waitingKeepers.map((p, i) => <li key={p.id} data-reveal="participant"><span>{String(i + 1).padStart(2, '0')}</span><strong>{p.name}</strong><small>{p.paid ? 'PAID' : 'WAITING FOR A SLOT'}</small></li>)}
                       </ol>
                     </div>
                   )}
                 </>
-              ) : <p className="empty">Belum ada antrean waiting list.</p>}
+              ) : <p className="empty">The waiting list is empty.</p>}
             </div>
           </article>
         </div>
@@ -447,10 +447,10 @@ export default function EventPage() {
               <br />
               <em>game.</em>
             </h2>
-            <p>Masukkan nama dan posisi. Kalau kuota sudah penuh, pendaftaran otomatis masuk Waiting List.</p>
+            <p>Enter your name and select a role. If the quota is full, you will automatically be added to the waiting list.</p>
 
             <form onSubmit={join}>
-              <label htmlFor="player-role">POSISI</label>
+              <label htmlFor="player-role">POSITION</label>
               <select
                 id="player-role"
                 value={role}
@@ -460,19 +460,19 @@ export default function EventPage() {
                 disabled={event.status !== 'open'}
               >
                 <option value="player">
-                  Pemain ({players.length}/{playerLimit})
+                  Player ({players.length}/{playerLimit})
                 </option>
                 <option value="goalkeeper">
-                  Kiper ({keepers.length}/{keeperLimit})
+                  Goalkeeper ({keepers.length}/{keeperLimit})
                 </option>
               </select>
 
-              <label htmlFor="player-name">NAMA PESERTA</label>
+              <label htmlFor="player-name">PARTICIPANT NAME</label>
               <input
                 id="player-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Contoh: Arkan"
+                placeholder="e.g. Alex"
                 minLength={2}
                 maxLength={50}
                 required
@@ -485,7 +485,7 @@ export default function EventPage() {
                   sending || event.status !== 'open'
                 }
               >
-                {sending ? 'MENDAFTARKAN...' : selectedFull ? 'GABUNG WAITING LIST  →' : 'GABUNG SEKARANG  →'}
+                {sending ? 'REGISTERING...' : selectedFull ? 'JOIN WAITING LIST  →' : 'JOIN NOW  →'}
               </button>
             </form>
 
@@ -495,7 +495,7 @@ export default function EventPage() {
             {registrationNotes.length > 0 && (
               <div className="registration-notes">
                 <span className="registration-notes-title">
-                  CATATAN PENDAFTARAN
+                  REGISTRATION NOTES
                 </span>
                 <ul>
                   {registrationNotes.map((note, index) => (
@@ -506,10 +506,9 @@ export default function EventPage() {
             )}
 
             <div className="privacy">
-              🔒 Peserta tidak bisa mengedit atau menghapus nama yang sudah
-              terdaftar.
+              🔒 Participants cannot edit or remove a name after registering.
             </div>
-          </article> : <article className="join-card event-status-card"><span className="eyebrow">MATCHDAY STATUS</span><h2>{lifecycle === 'cancelled' ? 'Event dibatalkan.' : lifecycle === 'completed' ? 'Event selesai.' : lifecycle === 'ongoing' ? 'Pertandingan sedang berlangsung.' : 'Pendaftaran ditutup.'}</h2><p>{lifecycle === 'cancelled' ? 'Event ini tidak jadi diselenggarakan.' : lifecycle === 'completed' ? 'Terima kasih untuk semua peserta. Dokumentasi pertandingan tersedia di atas jika sudah diunggah.' : lifecycle === 'ongoing' ? 'Pendaftaran sudah ditutup karena pertandingan sedang berlangsung.' : 'Pendaftaran untuk event ini sudah ditutup oleh penyelenggara.'}</p></article>}
+          </article> : <article className="join-card event-status-card"><span className="eyebrow">MATCHDAY STATUS</span><h2>{lifecycle === 'cancelled' ? 'Event cancelled.' : lifecycle === 'completed' ? 'Event completed.' : lifecycle === 'ongoing' ? 'The match is in progress.' : 'Registration is closed.'}</h2><p>{lifecycle === 'cancelled' ? 'This event will not take place.' : lifecycle === 'completed' ? 'Thank you to all participants. Match documentation is available above if it has been uploaded.' : lifecycle === 'ongoing' ? 'Registration is closed because the match is in progress.' : 'Registration for this event has been closed by the organizer.'}</p></article>}
 
         </aside>
       </section>

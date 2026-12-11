@@ -51,7 +51,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
       <section style={styles.wrapper}>
         <span style={styles.eyebrow}>05 / EVENT MANAGEMENT</span>
         <h2 style={styles.sectionTitle}>Slot Update Generator</h2>
-        <p style={styles.description}>Belum ada event untuk dibuatkan poster.</p>
+        <p style={styles.description}>No events available for poster generation.</p>
       </section>
     );
   }
@@ -78,13 +78,13 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
         .filter(Boolean);
 
   function formatDate(date?: string) {
-    if (!date) return 'TANGGAL MENYUSUL';
+    if (!date) return 'DATE TO BE ANNOUNCED';
 
     const parsed = new Date(`${date}T00:00:00`);
     if (Number.isNaN(parsed.getTime())) return date.toUpperCase();
 
     return parsed
-      .toLocaleDateString('id-ID', {
+      .toLocaleDateString('en-US', {
         day: '2-digit',
         month: 'long',
         year: 'numeric',
@@ -114,7 +114,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
         imageWindow.document.write(`<html><head><title>Slot Update</title><meta name="viewport" content="width=device-width, initial-scale=1"></head><body style="margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:100vh"><img src="${posterDataUrl}" alt="Slot Update Poster" style="display:block;max-width:100%;height:auto;object-fit:contain"></body></html>`);
         imageWindow.document.close();
       } else {
-        alert('Popup diblokir. Izinkan pop-up untuk membuka poster, lalu simpan melalui Share > Save Image.');
+        alert('The pop-up was blocked. Allow pop-ups to open the poster, then save it via Share > Save Image.');
       }
       return;
     }
@@ -149,8 +149,8 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
       link.click();
       link.remove();
     } catch (error) {
-      console.error('Gagal membuat poster:', error);
-      alert('Gagal membuat poster. Coba lagi.');
+      console.error('Failed to create poster:', error);
+      alert('Failed to create the poster. Please try again.');
     } finally {
       setDownloading(false);
     }
@@ -160,23 +160,23 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
     const message = [
       `⚽ SLOT UPDATE — ${selectedEvent.title}`,
       '',
-      `PEMAIN: ${players.length}/${playerCapacity}`,
+      `PLAYERS: ${players.length}/${playerCapacity}`,
       playerRemaining === 0 ? 'Status: FULL' : `Sisa ${playerRemaining} slot`,
       '',
-      `KIPER: ${keepers.length}/${keeperCapacity}`,
+      `GOALKEEPERS: ${keepers.length}/${keeperCapacity}`,
       keeperRemaining === 0 ? 'Status: FULL' : `Sisa ${keeperRemaining} slot`,
       '',
-      `Tanggal: ${formatDate(selectedEvent.event_date)}`,
-      `Waktu: ${selectedEvent.start_time || '18:00'} – ${selectedEvent.end_time || '20:00'} WIB`,
-      `Lokasi: ${selectedEvent.venue_name || '-'}`,
-      `HTM: ${selectedEvent.fee ?? '-'}`,
+      `Date: ${formatDate(selectedEvent.event_date)}`,
+      `Time: ${selectedEvent.start_time || '18:00'} – ${selectedEvent.end_time || '20:00'} WIB`,
+      `Location: ${selectedEvent.venue_name || '-'}`,
+      `ENTRY FEE: ${selectedEvent.fee ?? '-'}`,
     ].join('\n');
 
     try {
       await navigator.clipboard.writeText(message);
-      alert('Teks update berhasil disalin!');
+      alert('Update text copied successfully!');
     } catch {
-      alert('Gagal menyalin teks. Pastikan browser mengizinkan akses clipboard.');
+      alert('Failed menyalin teks. Pastikan browser mengizinkan akses clipboard.');
     }
   }
 
@@ -198,8 +198,8 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             <span style={styles.rosterName}>{person.name}</span>
             {person.paid ? (
               <span
-                title="Sudah melakukan pembayaran"
-                aria-label="Sudah melakukan pembayaran"
+                title="Payment completed"
+                aria-label="Payment completed"
                 style={styles.paymentCheck}
               >
                 <AppIcon name="check" size={11} />
@@ -227,7 +227,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
           <span style={styles.eyebrow}>05 / EVENT MANAGEMENT</span>
           <h2 style={styles.sectionTitle}>Slot Update Generator</h2>
           <p style={styles.description}>
-            Buat poster update kuota langsung dari data pendaftaran.
+            Create a slot update poster directly from registration data.
           </p>
         </div>
       </div>
@@ -247,7 +247,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
               cursor: downloading ? 'wait' : 'pointer',
             }}
           >
-            {downloading ? 'MEMBUAT PNG...' : posterDataUrl ? 'BUKA / SIMPAN POSTER ↗' : 'DOWNLOAD POSTER ↓'}
+            {downloading ? 'GENERATING PNG...' : posterDataUrl ? 'OPEN / SAVE POSTER ↗' : 'DOWNLOAD POSTER ↓'}
           </button>
         </div>
       </div>
@@ -269,14 +269,14 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             <div style={styles.totalLabel}>
               TOTAL
               <br />
-              TERDAFTAR
+              REGISTERED
             </div>
           </section>
 
           <section style={styles.rosterSection}>
             <div style={styles.playerColumn}>
               <div style={styles.rosterHeading}>
-                <strong>PEMAIN ({players.length}/{playerCapacity})</strong>
+                <strong>PLAYERS ({players.length}/{playerCapacity})</strong>
                 <span
                   style={{
                     ...styles.remainingBadge,
@@ -291,7 +291,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
 
             <div style={styles.keeperColumn}>
               <div style={styles.rosterHeading}>
-                <strong>KIPER ({keepers.length}/{keeperCapacity})</strong>
+                <strong>GOALKEEPERS ({keepers.length}/{keeperCapacity})</strong>
                 <span
                   style={{
                     ...styles.remainingBadge,
@@ -307,43 +307,43 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
 
           <div style={styles.paymentLegend}>
             <span style={styles.paymentCheck}><AppIcon name="check" size={11} /></span>
-            <span>Sudah melakukan pembayaran</span>
+            <span>Payment completed</span>
           </div>
 
           <section style={styles.waitingSection}>
             <div style={styles.waitingHeader}>
               <strong>WAITING LIST</strong>
-              <span>{waitingEntries.length} PESERTA</span>
+              <span>{waitingEntries.length} PARTICIPANTS</span>
             </div>
             {waitingEntries.length > 0 ? (
               <div style={styles.waitingColumns}>
                 <div style={styles.waitingColumn}>
-                  <b>PEMAIN ({waitingPlayers.length})</b>
+                  <b>PLAYERS ({waitingPlayers.length})</b>
                   {waitingPlayers.length > 0 ? waitingPlayers.map((person, index) => (
                     <div style={styles.waitingRow} key={person.id}>
                       <span style={styles.rosterNumber}>{String(index + 1).padStart(2, '0')}</span>
                       <span style={styles.rosterName}>{person.name}</span>
                     </div>
-                  )) : <span style={styles.emptyWaiting}>Belum ada</span>}
+                  )) : <span style={styles.emptyWaiting}>None yet</span>}
                 </div>
                 <div style={styles.waitingColumn}>
-                  <b>KIPER ({waitingKeepers.length})</b>
+                  <b>GOALKEEPERS ({waitingKeepers.length})</b>
                   {waitingKeepers.length > 0 ? waitingKeepers.map((person, index) => (
                     <div style={styles.waitingRow} key={person.id}>
                       <span style={styles.rosterNumber}>{String(index + 1).padStart(2, '0')}</span>
                       <span style={styles.rosterName}>{person.name}</span>
                     </div>
-                  )) : <span style={styles.emptyWaiting}>Belum ada</span>}
+                  )) : <span style={styles.emptyWaiting}>None yet</span>}
                 </div>
               </div>
-            ) : <span style={styles.emptyWaiting}>Belum ada peserta waiting list</span>}
+            ) : <span style={styles.emptyWaiting}>No participants on the waiting list</span>}
           </section>
 
           <section style={styles.eventInfo}>
             <div style={styles.infoItem}>
               <span style={styles.infoIcon}><AppIcon name="clock" size={17} /></span>
               <div style={styles.infoText}>
-                <b>WAKTU</b>
+                <b>TIME</b>
                 <span>
                   {selectedEvent.start_time || '18:00'} –{' '}
                   {selectedEvent.end_time || '20:00'} WIB
@@ -354,7 +354,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             <div style={styles.infoItem}>
               <span style={styles.infoIcon}><AppIcon name="map-pin" size={17} /></span>
               <div style={styles.infoText}>
-                <b>LOKASI</b>
+                <b>LOCATION</b>
                 <span>{selectedEvent.venue_name || '-'}</span>
                 {selectedEvent.venue_address ? (
                   <small>{selectedEvent.venue_address}</small>
@@ -365,7 +365,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             <div style={{ ...styles.infoItem, borderRight: 'none', paddingRight: 0 }}>
               <span style={styles.infoIcon}><AppIcon name="wallet" size={17} /></span>
               <div style={styles.infoText}>
-                <b>HTM</b>
+                <b>ENTRY FEE</b>
                 <span>{selectedEvent.fee ?? '-'}</span>
               </div>
             </div>

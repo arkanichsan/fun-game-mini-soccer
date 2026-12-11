@@ -15,7 +15,7 @@ export async function PUT(req: Request) {
   const leaderType = String(body?.leader_type || '');
   const playerName = String(body?.player_name || '').trim().replace(/\s+/g, ' ');
   const photoUrl = String(body?.photo_url || '').trim();
-  if (!TYPES.includes(leaderType) || !playerName || !(photoUrl.startsWith('https://') || photoUrl.startsWith('http://'))) return NextResponse.json({ error: 'Data foto All-Time tidak valid.' }, { status: 400 });
+  if (!TYPES.includes(leaderType) || !playerName || !(photoUrl.startsWith('https://') || photoUrl.startsWith('http://'))) return NextResponse.json({ error: 'Invalid All-Time photo data.' }, { status: 400 });
   const { error } = await db().from('all_time_leader_photos').upsert({ leader_type: leaderType, player_name: playerName, photo_url: photoUrl, updated_at: new Date().toISOString() }, { onConflict: 'leader_type' });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   return NextResponse.json({ ok: true });
