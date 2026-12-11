@@ -4537,3 +4537,43 @@
 .round-event-story-footer strong{font-family:'Barlow Condensed',sans-serif;font-size:clamp(10px,2.7vw,13px);letter-spacing:2px}
 .round-event-story-footer span{font-size:clamp(5px,1.25vw,6px);font-weight:700;letter-spacing:.25px}
 @media(max-width:600px){.round-home-heading{align-items:flex-start}.round-event-share-stack{max-width:46%}.round-event-badge{max-width:100%;white-space:normal;text-align:right;justify-content:flex-end}.round-share-event-trigger{font-size:9px;padding:7px 9px}}
+
+/* ROUND event recap poster v2 — editorial hierarchy, photo-led layout. */
+.round-event-story-poster-v2{gap:1.65%;padding:6% 6.5% 4.5%;background:radial-gradient(ellipse at 82% 12%,rgba(190,151,83,.16),transparent 34%),linear-gradient(155deg,#183b2d 0%,#102b21 58%,#0b211a 100%);color:#f7f1e4}
+.round-event-story-poster-v2:before{inset:3.2%;border:1px solid rgba(226,196,137,.48)}
+.round-story-v2-header{height:12%;flex:none;display:grid;grid-template-columns:24% 1fr;align-items:center;gap:5%;border-bottom:1px solid rgba(226,196,137,.42);padding-bottom:3%}
+.round-story-v2-brand{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.round-story-v2-brand img{width:86%;height:48px;object-fit:contain;object-position:left center;filter:brightness(0) invert(1)}
+.round-story-v2-brand span{font-size:clamp(5px,1.15vw,6px);font-weight:900;letter-spacing:1.1px;color:#d8bd83}
+.round-story-v2-event{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.round-story-v2-event>span,.round-story-v2-section-head>span{font-size:clamp(6px,1.45vw,7px);font-weight:900;letter-spacing:1.25px;color:#d9bd82}
+.round-story-v2-event h1{margin:0;color:#fff7e8;font-family:'Barlow Condensed',sans-serif;font-size:clamp(19px,5.3vw,26px);font-weight:1000;line-height:.95;text-transform:uppercase;overflow-wrap:anywhere}
+.round-story-v2-event time{color:#d7d0bf;font-size:clamp(7px,1.55vw,8px);font-weight:700;letter-spacing:.8px}
+.round-story-v2-champion{height:40%;flex:none;min-height:0;display:flex;flex-direction:column;gap:0;overflow:hidden}
+.round-story-v2-champion-photo{position:relative;flex:1;min-height:0;overflow:hidden;background:#243e31}
+.round-story-v2-champion-photo:after{content:'';position:absolute;inset:35% 0 0;background:linear-gradient(180deg,transparent,rgba(5,20,14,.48));pointer-events:none}
+.round-story-v2-champion-photo>img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 34%}
+.round-story-v2-champion-photo>span{position:absolute;z-index:1;left:10px;bottom:9px;color:#fff3d8;font-size:clamp(6px,1.45vw,7px);font-weight:900;letter-spacing:1.4px}
+.round-story-v2-champion-title{padding:8px 0 0;display:flex;flex-direction:column;gap:2px}
+.round-story-v2-champion-title small{display:flex;align-items:center;gap:5px;color:#d8bd82;font-size:clamp(6px,1.45vw,7px);font-weight:900;letter-spacing:1.3px}
+.round-story-v2-champion-title h2{margin:0;color:#f0d18e;font-family:'Barlow Condensed',sans-serif;font-size:clamp(28px,8vw,39px);font-style:italic;font-weight:1000;line-height:.9;text-transform:uppercase;letter-spacing:-.5px}
+.round-story-v2-awards{height:22%;flex:none;min-height:0;display:flex;flex-direction:column;gap:6px}
+.round-story-v2-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:4px;border-bottom:1px solid rgba(226,196,137,.4)}
+.round-story-v2-section-head>b{color:#f4ead7;font-family:'Barlow Condensed',sans-serif;font-size:clamp(11px,2.8vw,14px);font-weight:1000;letter-spacing:1.3px}
+.round-event-story-poster-v2 .round-event-story-award-grid{gap:3%;flex:1;min-height:0}
+.round-event-story-poster-v2 .round-event-story-award-grid article{position:relative;justify-content:flex-start;gap:3px;padding:5px 2px 3px;border:0;border-radius:0;border-top:2px solid #d5b777;background:transparent;color:#f7f1e4;overflow:visible}
+.round-story-v2-award-index{align-self:flex-start;color:#d6b779;font-family:'Barlow Condensed',sans-serif;font-size:clamp(7px,1.7vw,9px);font-weight:900;letter-spacing:1px}
+.round-event-story-poster-v2 .round-event-story-award-grid article>img,.round-event-story-poster-v2 .round-event-story-award-empty{width:56%;max-width:76px;aspect-ratio:1;flex:none;object-fit:cover;border:1px solid rgba(232,207,157,.7);border-radius:50%;background:#294638;color:#e5cf9f}
+.round-event-story-poster-v2 .round-event-story-award-grid article strong{width:100%;font-size:clamp(7px,1.85vw,9px);line-height:1.1;color:#fff8e9}
+.round-event-story-poster-v2 .round-event-story-award-grid article b{font-size:clamp(7px,1.7vw,8px);color:#e3c789}
+.round-event-story-poster-v2 .round-event-story-award-grid article small{font-size:clamp(5px,1.25vw,6px);color:#b9c7b9;letter-spacing:.45px}
+.round-story-v2-standings{flex:1;min-height:0;display:flex;flex-direction:column;gap:5px}
+.round-story-v2-standings .round-event-story-standings{flex:1;min-height:0;display:flex;flex-direction:column;gap:0;padding:0;border-radius:0;background:transparent;color:#f6f0e3}
+.round-story-v2-standings .round-event-story-standing{grid-template-columns:22px 1fr auto;gap:7px;flex:1;min-height:0;border-bottom:1px solid rgba(226,196,137,.2);font-size:clamp(8px,2vw,10px)}
+.round-story-v2-standings .round-event-story-standing>b{color:#d8b979;font-family:'Barlow Condensed',sans-serif;font-size:clamp(10px,2.4vw,12px)}
+.round-story-v2-standings .round-event-story-standing>strong{color:#f6f0e3;font-weight:800}
+.round-story-v2-standings .round-event-story-standing>span{color:#e2c587;font-weight:900}
+.round-story-v2-standings .round-event-story-standing>span small{font-size:.75em}
+.round-event-story-poster-v2 .round-event-story-footer{height:5%;flex:none;border-top:1px solid rgba(226,196,137,.42);color:#e9d7b2}
+.round-event-story-poster-v2 .round-event-story-footer strong{font-size:clamp(11px,3vw,14px);letter-spacing:2.5px}
+.round-event-story-poster-v2 .round-event-story-footer span{font-size:clamp(5px,1.2vw,6px);letter-spacing:.5px}
