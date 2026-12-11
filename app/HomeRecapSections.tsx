@@ -83,12 +83,17 @@ export default function HomeRecapSections() {
     context.fillStyle = background;
     context.fillRect(0, 0, canvas.width, canvas.height);
 
-    const padding = 42;
-    const scale = Math.min((canvas.width - padding * 2) / image.width, (canvas.height - padding * 2) / image.height);
+    // Keep the card inside Instagram Story's unobstructed area:
+    // top profile/name overlay and bottom reply controls must not cover content.
+    const sideSafe = 64;
+    const topSafe = 250;
+    const bottomSafe = 280;
+    const usableHeight = canvas.height - topSafe - bottomSafe;
+    const scale = Math.min((canvas.width - sideSafe * 2) / image.width, usableHeight / image.height);
     const width = image.width * scale;
     const height = image.height * scale;
     const x = (canvas.width - width) / 2;
-    const y = (canvas.height - height) / 2;
+    const y = topSafe + (usableHeight - height) / 2;
     context.save();
     context.shadowColor = 'rgba(0,0,0,.28)';
     context.shadowBlur = 30;
