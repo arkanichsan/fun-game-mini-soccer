@@ -58,7 +58,7 @@ export default function HomeRecapSections() {
               <div className="round-award-public-label"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
               {award?.photo_url ? <div className="round-award-public-photo"><img src={award.photo_url} alt={award.winner_name}/><span aria-hidden="true"/></div> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
               <strong>{award?.winner_name || 'Belum ditentukan'}</strong>
-              {award?.winner_stat && <span>{award.winner_stat}</span>}
+              {award?.winner_stat && <span>{/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat}</span>}
             </article>;
           })}
         </div>

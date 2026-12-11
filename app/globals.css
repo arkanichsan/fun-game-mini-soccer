@@ -3603,3 +3603,9 @@
 .round-home-alltime .round-alltime-photo,.round-home-alltime .round-alltime-avatar{align-self:center}
 .round-home-alltime .round-alltime-count{justify-content:center;width:100%}
 .round-home-alltime .round-alltime-name{width:100%;text-align:center}
+
+
+/* Center the photo-upload icon and label inside the player-stat input. */
+.round-player-photo{line-height:1;vertical-align:middle}
+.round-player-photo>svg{display:block;flex:0 0 auto;align-self:center;vertical-align:middle}
+.round-player-photo>span{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-height:20px}

@@ -15,6 +15,11 @@ const AWARDS = [
   { category: 'top_goalkeeper', label: 'Top Goal Keeper', hint: 'Foto dan nama pemain. Pemenang ditentukan manual.' },
 ];
 const emptyAward = (category: string): Award => ({ category, winner_name: '', photo_url: '', winner_stat: '' });
+const numericAwardCategories = ['top_scorer', 'top_assist', 'top_goalkeeper'];
+function normalizeAwardCount(value: string) {
+  const match = String(value || '').match(/^\s*(\d+)/);
+  return match ? match[1] : '';
+}
 
 export default function ResultsAwardsPanel({ events }: { events: EventOption[] }) {
   const [eventId, setEventId] = useState('');
@@ -41,7 +46,11 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
       .then((data) => {
         if (!active) return;
         setMatches((data.matches || []).map((m: any) => ({ team_a: m.team_a, team_b: m.team_b, score_a: m.score_a, score_b: m.score_b })));
-        setAwards(AWARDS.map((item) => data.awards?.find((award: Award) => award.category === item.category) || emptyAward(item.category)));
+        setAwards(AWARDS.map((item) => {
+          const award = data.awards?.find((entry: Award) => entry.category === item.category);
+          if (!award) return emptyAward(item.category);
+          return { ...award, winner_stat: numericAwardCategories.includes(item.category) ? normalizeAwardCount(award.winner_stat) : award.winner_stat || '' };
+        }));
         setPlayerStats((data.playerStats || []).map((item: any) => ({ player_name: item.player_name, photo_url: item.photo_url || '', goals: item.goals || 0, assists: item.assists || 0 })));
         setPublished(!!data.recap?.is_published);
       })
@@ -172,8 +181,7 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
                   <em>{uploading === definition.category ? 'Mengunggah...' : award.photo_url ? 'Ganti Foto' : 'Pilih Foto'}</em>
                 </label>
                 {definition.category === 'champion' ? <select value={award.winner_name} onChange={(e) => updateAward(definition.category, { winner_name: e.target.value })}><option value="">Pilih tim juara</option>{TEAMS.map((team) => <option key={team}>{team}</option>)}</select> : <input placeholder="Nama pemenang" value={award.winner_name} onChange={(e) => updateAward(definition.category, { winner_name: e.target.value })}/>}
-                {definition.category !== 'top_goalkeeper' && <input placeholder={definition.category === 'top_scorer' ? 'Jumlah gol (contoh: 8 Goals)' : definition.category === 'top_assist' ? 'Jumlah assist (contoh: 6 Assists)' : 'Keterangan tambahan (opsional)'} value={award.winner_stat} onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value })}/>}
-                {definition.category === 'top_goalkeeper' && <input placeholder="Statistik keeper (opsional)" value={award.winner_stat} onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value })}/>}
+                {definition.category === 'champion' ? <input placeholder="Keterangan tambahan (opsional)" value={award.winner_stat} onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value })}/> : <input type="number" min="0" step="1" inputMode="numeric" placeholder={definition.category === 'top_scorer' ? 'Jumlah gol' : definition.category === 'top_assist' ? 'Jumlah assist' : 'Jumlah saves'} value={award.winner_stat} onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value.replace(/[^0-9]/g, '') })}/>}
               </article>;
             })}
           </div>
