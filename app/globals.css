@@ -4278,3 +4278,11 @@
   .round-champion-caption .round-share-award-trigger{right:-24px}
 }
 
+
+/* FINAL OVERRIDE: remove inherited divider above All-Time player names. */
+.round-home-alltime .round-alltime-name{
+  border:0!important;
+  border-top:0!important;
+  padding-top:0!important;
+  margin-top:0!important;
+}
