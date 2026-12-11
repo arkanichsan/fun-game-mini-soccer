@@ -4498,3 +4498,6 @@
 .round-champion-caption strong:before,.round-champion-caption strong:after{content:'';top:50%;width:25px;height:32px;background:radial-gradient(ellipse at 50% 15%,#f1d18b 0 23%,transparent 26%),radial-gradient(ellipse at 50% 42%,#d9b66f 0 23%,transparent 26%),radial-gradient(ellipse at 50% 69%,#f1d18b 0 23%,transparent 26%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.8));opacity:1}
 .round-champion-caption strong:before{right:100%;margin-right:8px;transform:translateY(-50%) rotate(-28deg)}
 .round-champion-caption strong:after{left:100%;margin-left:8px;transform:translateY(-50%) scaleX(-1) rotate(-28deg)}
+
+/* Remove the side laurel ornaments from the champion team headline. */
+.round-champion-caption strong:before,.round-champion-caption strong:after{content:none!important;display:none!important}
