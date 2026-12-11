@@ -3595,3 +3595,11 @@
 .round-home-alltime .round-alltime-count small{font-size:11px;font-weight:800}
 .round-home-alltime .round-alltime-name{padding-top:8px;border-top:1px solid #dce8d4;color:#17382c;font-size:12px;font-weight:900;overflow-wrap:anywhere}
 @media(max-width:380px){.round-home-alltime .round-alltime-list{gap:8px}.round-home-alltime .round-alltime-row{padding:8px}.round-home-alltime .round-alltime-card-head{gap:6px}.round-home-alltime .round-alltime-card-head>b{font-size:9px}}
+
+
+/* Center every element inside the All-Time Scorer and Assist cards. */
+.round-home-alltime .round-alltime-row{align-items:center;text-align:center}
+.round-home-alltime .round-alltime-card-head{width:100%;justify-content:center}
+.round-home-alltime .round-alltime-photo,.round-home-alltime .round-alltime-avatar{align-self:center}
+.round-home-alltime .round-alltime-count{justify-content:center;width:100%}
+.round-home-alltime .round-alltime-name{width:100%;text-align:center}
