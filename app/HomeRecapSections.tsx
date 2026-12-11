@@ -35,11 +35,24 @@ export default function HomeRecapSections() {
   const eventCardRef = useRef<HTMLDivElement>(null);
   const captureEventCard = async () => {
     if (!eventCardRef.current) return null;
-    const cardImageUrl = await toPng(eventCardRef.current, {
-      pixelRatio: 2,
-      cacheBust: true,
-      filter: (node) => !(node instanceof HTMLElement && (node.classList.contains('round-share-event-trigger') || node.classList.contains('round-share-award-trigger'))),
-    });
+    const source = eventCardRef.current;
+    const clone = source.cloneNode(true) as HTMLElement;
+    clone.classList.add('round-export-capture');
+    clone.querySelectorAll('.round-share-event-trigger, .round-share-award-trigger').forEach((button) => button.remove());
+    clone.style.width = source.getBoundingClientRect().width.toString() + 'px';
+    clone.style.maxWidth = 'none';
+    clone.style.margin = '0';
+    clone.style.position = 'fixed';
+    clone.style.left = '-12000px';
+    clone.style.top = '0';
+    clone.style.zIndex = '-1';
+    document.body.appendChild(clone);
+    let cardImageUrl = '';
+    try {
+      cardImageUrl = await toPng(clone, { pixelRatio: 2, cacheBust: true });
+    } finally {
+      clone.remove();
+    }
     const image = new Image();
     image.src = cardImageUrl;
     await new Promise<void>((resolve, reject) => {
@@ -55,9 +68,9 @@ export default function HomeRecapSections() {
     if (!context) throw new Error('Canvas is unavailable');
 
     const background = context.createLinearGradient(0, 0, 1080, 1920);
-    background.addColorStop(0, '#244333');
-    background.addColorStop(0.55, '#183326');
-    background.addColorStop(1, '#10251d');
+    background.addColorStop(0, '#80502b');
+    background.addColorStop(0.52, '#70421f');
+    background.addColorStop(1, '#583319');
     context.fillStyle = background;
     context.fillRect(0, 0, canvas.width, canvas.height);
 
