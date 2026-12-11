@@ -24,6 +24,8 @@ function formatDate(value: string) {
 
 export default function HomeRecapSections() {
   const [data, setData] = useState<RecapData | null>(null);
+  const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+  const [isPhotoClosing, setIsPhotoClosing] = useState(false);
   useEffect(() => {
     let active = true;
     const load = () => fetch('/api/recaps', { cache: 'no-store' }).then((response) => response.ok ? response.json() : null).then((result) => { if (active && result) setData(result); }).catch(() => undefined);
@@ -32,6 +34,22 @@ export default function HomeRecapSections() {
     return () => { active = false; clearInterval(timer); };
   }, []);
 
+  useEffect(() => {
+    if (activePhotoIndex === null) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closePhoto();
+      if (event.key === 'ArrowRight') setActivePhotoIndex((current) => current === null ? null : (current + 1) % gallery.length);
+      if (event.key === 'ArrowLeft') setActivePhotoIndex((current) => current === null ? null : (current - 1 + gallery.length) % gallery.length);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [activePhotoIndex]);
+
   if (!data) return null;
   const champion = data.recap?.awards.find((award) => award.category === 'champion');
   const leaders = [
@@ -39,6 +57,24 @@ export default function HomeRecapSections() {
     { category: 'top_assist', title: 'All-Time Top Assist', icon: 'boot', stat: data.allTime.topAssist, standings: data.allTime.topAssists || [], count: data.allTime.topAssist?.assists || 0, unit: 'Assists', rankingUnit: 'Assists', field: 'assists' as const },
   ];
   const hasAllTime = !!(data.allTime.topScorer || data.allTime.topAssist);
+  const gallery = [
+    ...(champion?.photo_url ? [{ src: champion.photo_url, alt: `Winning team ${champion.winner_name}`, caption: `Champion • ${champion.winner_name}` }] : []),
+    ...awardMeta.flatMap((meta) => {
+      const award = data.recap?.awards.find((item) => item.category === meta.category);
+      return award?.photo_url ? [{ src: award.photo_url, alt: award.winner_name, caption: `${meta.title} • ${award.winner_name}${award.winner_stat ? ` • ${award.winner_stat} ${meta.unit}` : ''}` }] : [];
+    }),
+    ...leaders.flatMap((leader) => leader.stat?.photo_url ? [{ src: leader.stat.photo_url, alt: leader.stat.player_name, caption: `${leader.title} • ${leader.stat.player_name} • ${leader.count} ${leader.unit}` }] : []),
+  ];
+  const openPhoto = (src: string, alt: string) => {
+    const index = gallery.findIndex((photo) => photo.src === src && photo.alt === alt);
+    if (index >= 0) setActivePhotoIndex(index);
+  };
+  const activePhoto = activePhotoIndex === null ? null : gallery[activePhotoIndex];
+  const closePhoto = () => {
+    if (isPhotoClosing) return;
+    setIsPhotoClosing(true);
+    window.setTimeout(() => { setActivePhotoIndex(null); setIsPhotoClosing(false); }, 280);
+  };
 
   return <>
     {data.recap && <section className="home-section round-home-awards" data-reveal="section">
@@ -48,7 +84,7 @@ export default function HomeRecapSections() {
           <span className="round-event-badge"><AppIcon name="calendar" size={14}/>{data.recap.event.title}</span>
         </div>
         {champion && <div className="round-champion-banner">
-          {champion.photo_url ? <img src={champion.photo_url} alt={`Winning team ${champion.winner_name}`}/> : <div className="round-champion-placeholder"><AppIcon name="trophy" size={42}/><span>CHAMPION</span></div>}
+          {champion.photo_url ? <button type="button" className="round-photo-trigger round-champion-photo-trigger" onClick={() => openPhoto(champion.photo_url!, `Winning team ${champion.winner_name}`)} aria-label={`View full photo of ${champion.winner_name}`}><img src={champion.photo_url} alt={`Winning team ${champion.winner_name}`}/><span className="round-photo-hint">View photo</span></button> : <div className="round-champion-placeholder"><AppIcon name="trophy" size={42}/><span>CHAMPION</span></div> }
           <div className="round-champion-fade"/>
           <div className="round-champion-caption"><small><AppIcon name="crown" size={15}/> CHAMPION</small><strong>{champion.winner_name}</strong></div>
         </div>}
@@ -57,7 +93,7 @@ export default function HomeRecapSections() {
             const award = data.recap?.awards.find((item) => item.category === meta.category);
             return <article className="round-award-public" key={meta.category}>
               <div className="round-award-public-label"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
-              {award?.photo_url ? <div className="round-award-public-photo"><img src={award.photo_url} alt={award.winner_name}/><span aria-hidden="true"/></div> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
+              {award?.photo_url ? <button type="button" className="round-award-public-photo round-photo-trigger" onClick={() => openPhoto(award.photo_url!, award.winner_name)} aria-label={`View full photo of ${award.winner_name}`}><img src={award.photo_url} alt={award.winner_name}/><span className="round-photo-hint">View photo</span></button> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
               <strong>{award?.winner_name || 'To be announced'}</strong>
               {award?.winner_stat && <span>{/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat}</span>}
             </article>;
@@ -82,7 +118,7 @@ export default function HomeRecapSections() {
         <div className="round-alltime-list">
           {leaders.map((leader) => leader.stat && <article className="round-alltime-row" key={leader.category}>
             <div className="round-alltime-card-head"><span className="round-alltime-icon"><AppIcon name={leader.icon} size={21}/></span><b>{leader.category === 'top_scorer' ? 'TOP SCORER' : 'TOP ASSIST'}</b></div>
-            {leader.stat.photo_url ? <img className="round-alltime-photo" src={leader.stat.photo_url} alt={leader.stat.player_name}/> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={34}/></span>}
+            {leader.stat.photo_url ? <button type="button" className="round-photo-trigger round-alltime-photo-trigger" onClick={() => openPhoto(leader.stat!.photo_url!, leader.stat!.player_name)} aria-label={`View full photo of ${leader.stat.player_name}`}><img className="round-alltime-photo" src={leader.stat.photo_url} alt={leader.stat.player_name}/><span className="round-photo-hint">View photo</span></button> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={34}/></span>}
             <strong className="round-alltime-count">{leader.count}<small>{leader.unit}</small></strong>
             <b className="round-alltime-name">{leader.stat.player_name}</b>
             <div className="round-home-alltime-standings">
@@ -97,5 +133,15 @@ export default function HomeRecapSections() {
         </div>
       </div>
     </section>}
+    {activePhoto && <div className={`round-photo-lightbox ${isPhotoClosing ? 'is-closing' : ''}`} role="dialog" aria-modal="true" aria-label="Award photo viewer" onClick={closePhoto}>
+      <button type="button" className="round-photo-lightbox-close" onClick={closePhoto} aria-label="Close photo viewer">×</button>
+      <span className="round-photo-lightbox-count">{activePhotoIndex! + 1} / {gallery.length}</span>
+      {gallery.length > 1 && <button type="button" className="round-photo-lightbox-nav is-prev" onClick={(event) => { event.stopPropagation(); setActivePhotoIndex((activePhotoIndex! - 1 + gallery.length) % gallery.length); }} aria-label="Previous photo">‹</button>}
+      <div className="round-photo-lightbox-content" onClick={(event) => event.stopPropagation()}>
+        <img key={activePhoto.src} src={activePhoto.src} alt={activePhoto.alt}/>
+        <div className="round-photo-lightbox-caption"><strong>{activePhoto.alt}</strong><span>{activePhoto.caption}</span></div>
+      </div>
+      {gallery.length > 1 && <button type="button" className="round-photo-lightbox-nav is-next" onClick={(event) => { event.stopPropagation(); setActivePhotoIndex((activePhotoIndex! + 1) % gallery.length); }} aria-label="Next photo">›</button>}
+    </div>}
   </>;
 }

@@ -4042,3 +4042,184 @@
   color:#5b7354!important;
   border:1px solid rgba(116,139,104,.24)!important;
 }
+
+
+/* Homepage award photo lightbox: shared clickable-photo treatment. */
+.round-photo-trigger{
+  position:relative;
+  display:block;
+  min-width:0;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  cursor:zoom-in;
+  -webkit-tap-highlight-color:transparent;
+}
+.round-photo-trigger:focus-visible{
+  outline:3px solid #a3e635;
+  outline-offset:3px;
+}
+.round-photo-hint{
+  position:absolute;
+  right:8px;
+  bottom:8px;
+  z-index:2;
+  padding:5px 8px;
+  border:1px solid rgba(255,255,255,.34);
+  border-radius:99px;
+  background:rgba(18,35,27,.72);
+  color:#fff;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.3px;
+  opacity:0;
+  transform:translateY(4px);
+  transition:opacity .2s ease,transform .2s ease;
+  pointer-events:none;
+}
+.round-photo-trigger:hover .round-photo-hint,
+.round-photo-trigger:focus-visible .round-photo-hint{opacity:1;transform:translateY(0)}
+.round-champion-photo-trigger{width:100%;height:100%;border-radius:inherit;cursor:zoom-in}
+.round-champion-photo-trigger>img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 35%;
+  -webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 100%);
+  transition:transform .35s ease;
+}
+.round-champion-photo-trigger:hover>img,
+.round-award-public-photo:hover img,
+.round-alltime-photo-trigger:hover img{transform:scale(1.035)}
+.round-champion-caption{pointer-events:none}
+.round-award-public-photo{
+  appearance:none;
+  -webkit-appearance:none;
+  cursor:zoom-in;
+  text-align:inherit;
+}
+.round-award-public-photo img{transition:transform .35s ease}
+.round-alltime-photo-trigger{width:100%;border-radius:13px}
+.round-alltime-photo-trigger .round-alltime-photo{display:block}
+.round-alltime-photo-trigger .round-photo-hint{font-size:8px;padding:4px 7px}
+.round-photo-lightbox{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:clamp(14px,3vw,34px);
+  background:rgba(8,13,11,.91);
+  -webkit-backdrop-filter:blur(13px);
+  backdrop-filter:blur(13px);
+  animation:roundPhotoBackdropIn .28s ease both;
+}
+.round-photo-lightbox-content{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:min(100%,1050px);
+  max-height:88vh;
+  animation:roundPhotoZoomIn .36s cubic-bezier(.2,.78,.25,1) both;
+}
+.round-photo-lightbox-content>img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:82vh;
+  object-fit:contain;
+  border:2px solid rgba(255,255,255,.82);
+  border-radius:16px;
+  box-shadow:0 24px 80px rgba(0,0,0,.48),0 0 0 1px rgba(202,174,117,.3);
+}
+.round-photo-lightbox-caption{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  left:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  padding:12px 16px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:13px;
+  background:linear-gradient(180deg,rgba(16,25,20,.58),rgba(10,17,13,.88));
+  color:#fff;
+  text-align:center;
+  -webkit-backdrop-filter:blur(9px);
+  backdrop-filter:blur(9px);
+}
+.round-photo-lightbox-caption strong{font-size:16px;font-weight:900}
+.round-photo-lightbox-caption span{color:#eee5d3;font-size:12px;font-weight:600}
+.round-photo-lightbox-close,
+.round-photo-lightbox-nav{
+  position:absolute;
+  z-index:3;
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:50%;
+  background:rgba(255,255,255,.13);
+  color:#fff;
+  font-size:28px;
+  line-height:1;
+  cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+  transition:background .2s ease,transform .2s ease;
+}
+.round-photo-lightbox-close:hover,
+.round-photo-lightbox-nav:hover{background:rgba(163,230,53,.28);transform:scale(1.06)}
+.round-photo-lightbox-close{top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right))}
+.round-photo-lightbox-nav{top:50%;transform:translateY(-50%);font-size:38px}
+.round-photo-lightbox-nav:hover{transform:translateY(-50%) scale(1.06)}
+.round-photo-lightbox-nav.is-prev{left:max(16px,env(safe-area-inset-left))}
+.round-photo-lightbox-nav.is-next{right:max(16px,env(safe-area-inset-right))}
+.round-photo-lightbox-count{
+  position:absolute;
+  top:max(24px,env(safe-area-inset-top));
+  left:max(20px,env(safe-area-inset-left));
+  z-index:3;
+  padding:8px 12px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:99px;
+  background:rgba(0,0,0,.3);
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.round-photo-lightbox.is-closing{animation:roundPhotoBackdropOut .28s ease both}
+.round-photo-lightbox.is-closing .round-photo-lightbox-content{animation:roundPhotoZoomOut .28s ease both}
+@keyframes roundPhotoBackdropIn{from{opacity:0}to{opacity:1}}
+@keyframes roundPhotoBackdropOut{from{opacity:1}to{opacity:0}}
+@keyframes roundPhotoZoomIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes roundPhotoZoomOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.86)}}
+@media(max-width:600px){
+  .round-photo-lightbox{padding:12px}
+  .round-photo-lightbox-content{width:100%;max-height:86vh}
+  .round-photo-lightbox-content>img{max-height:78vh;border-radius:12px}
+  .round-photo-lightbox-close{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:40px;height:40px}
+  .round-photo-lightbox-nav{width:38px;height:38px;font-size:32px}
+  .round-photo-lightbox-nav.is-prev{left:12px}
+  .round-photo-lightbox-nav.is-next{right:12px}
+  .round-photo-lightbox-caption{right:8px;bottom:8px;left:8px;padding:9px 10px}
+  .round-photo-lightbox-caption strong{font-size:14px}
+  .round-photo-lightbox-caption span{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .round-photo-lightbox,.round-photo-lightbox-content,.round-photo-lightbox.is-closing .round-photo-lightbox-content{animation-duration:.01ms!important}
+  .round-photo-trigger img,.round-photo-hint{transition:none!important}
+}
