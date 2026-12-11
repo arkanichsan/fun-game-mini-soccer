@@ -4501,3 +4501,39 @@
 
 /* Remove the side laurel ornaments from the champion team headline. */
 .round-champion-caption strong:before,.round-champion-caption strong:after{content:none!important;display:none!important}
+
+/* Event recap share: new action sits below the event badge, right-aligned. */
+.round-event-share-stack{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:none}
+.round-share-event-trigger{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 11px;border:1px solid #c5a365;border-radius:8px;background:#70421f;color:#fff;font:800 10px 'DM Sans',sans-serif;cursor:pointer}
+.round-share-event-trigger:hover{background:#82532a}
+.round-event-story-poster{position:relative;isolation:isolate;width:min(100%,360px);aspect-ratio:9/16;align-self:center;overflow:hidden;display:flex;flex-direction:column;gap:2.5%;padding:5.5% 6% 4%;color:#f8f1df;background:linear-gradient(160deg,#76502f 0%,#4c3424 48%,#263d2e 100%);font-family:'DM Sans',sans-serif}
+.round-event-story-poster:before{content:'';position:absolute;inset:3%;border:1px solid rgba(231,203,145,.55);pointer-events:none;z-index:-1}
+.round-event-story-header{height:17%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+.round-event-story-header img{width:24%;height:34%;object-fit:contain;filter:brightness(0) invert(1)}
+.round-event-story-header>span{font-size:clamp(6px,1.7vw,8px);font-weight:900;letter-spacing:2.4px;color:#f0d69a}
+.round-event-story-header h1{margin:0;color:#fff4dc;font-family:'Barlow Condensed',sans-serif;font-size:clamp(16px,4.7vw,23px);font-weight:1000;line-height:1;text-transform:uppercase}
+.round-event-story-header small,.round-event-story-header time{color:#e5d4b4;font-size:clamp(5px,1.35vw,7px);font-weight:800;letter-spacing:1px}
+.round-event-story-champion{height:34%;flex:none;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:2.5%;border:1px solid rgba(230,198,128,.65);border-radius:10px;background:linear-gradient(145deg,#1b4834,#102a20);overflow:hidden}
+.round-event-story-kicker{display:flex;align-items:center;gap:5px;color:#f0d69a;font-size:clamp(7px,1.8vw,9px);font-weight:1000;letter-spacing:1.6px}
+.round-event-story-winner-photo{width:100%;height:70%;min-height:0;object-fit:cover;object-position:center 28%;border-radius:6px}
+.round-event-story-photo-empty{width:100%;height:70%;display:grid;place-items:center;border-radius:6px;background:#294b39;color:#e8cc8d;font-family:'Barlow Condensed',sans-serif;font-size:34px;font-weight:1000}
+.round-event-story-champion h2{margin:0;color:#f4d99a;font-family:'Barlow Condensed',sans-serif;font-size:clamp(22px,6.3vw,31px);font-style:italic;font-weight:1000;line-height:.9;text-shadow:0 3px 8px #0008}
+.round-event-story-awards{height:21%;flex:none;display:flex;flex-direction:column;gap:5px;min-height:0}
+.round-event-story-awards h3,.round-event-story-standings h3{margin:0;color:#f5e7c9;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:clamp(10px,2.8vw,13px);font-weight:1000;letter-spacing:1.5px}
+.round-event-story-award-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-height:0;flex:1}
+.round-event-story-award-grid article{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 3px;border:1px solid #d9c49b;border-radius:6px;background:#f8f4e9;color:#254535;text-align:center;overflow:hidden}
+.round-event-story-award-grid article>img,.round-event-story-award-empty{width:42%;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#dce6db;color:#315542;display:grid;place-items:center}
+.round-event-story-award-grid article strong{max-width:100%;font-size:clamp(6px,1.7vw,8px);font-weight:1000;line-height:1.1;overflow-wrap:anywhere}
+.round-event-story-award-grid article b{color:#9b7a3e;font-size:clamp(6px,1.55vw,7px);line-height:1.1}
+.round-event-story-award-grid article small{font-size:clamp(4px,1.2vw,6px);font-weight:900;line-height:1.1}
+.round-event-story-standings{flex:1;min-height:0;display:flex;flex-direction:column;gap:4px;padding:6px 9px;border-radius:7px;background:#f8f4e9;color:#254535}
+.round-event-story-standings h3{color:#70421f}
+.round-event-story-standing{display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:5px;min-height:0;flex:1;border-bottom:1px solid #e8deca;font-size:clamp(7px,1.8vw,9px)}
+.round-event-story-standing:last-child{border:0}
+.round-event-story-standing>b{color:#9b7a3e}
+.round-event-story-standing>strong{font-weight:900}
+.round-event-story-standing>span{font-weight:900;color:#70421f}
+.round-event-story-footer{height:5%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-top:1px solid rgba(231,203,145,.55);color:#f5e7c9;text-align:center}
+.round-event-story-footer strong{font-family:'Barlow Condensed',sans-serif;font-size:clamp(10px,2.7vw,13px);letter-spacing:2px}
+.round-event-story-footer span{font-size:clamp(5px,1.25vw,6px);font-weight:700;letter-spacing:.25px}
+@media(max-width:600px){.round-home-heading{align-items:flex-start}.round-event-share-stack{max-width:46%}.round-event-badge{max-width:100%;white-space:normal;text-align:right;justify-content:flex-end}.round-share-event-trigger{font-size:9px;padding:7px 9px}}
