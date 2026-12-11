@@ -4718,3 +4718,28 @@ body {
   font-weight: 700 !important;
   letter-spacing: 1.4px !important;
 }
+
+/* Revert the accidental public heading typography change and remove the fake title-card shadow. */
+.home-page .home-section-heading h2,
+.directory-page .directory-section-heading h2 {
+  font-family: 'Barlow Condensed', sans-serif !important;
+  font-weight: 900 !important;
+  letter-spacing: inherit !important;
+  line-height: inherit !important;
+  text-transform: uppercase !important;
+}
+.home-page .home-section-heading .home-eyebrow,
+.directory-page .directory-section-heading .directory-eyebrow {
+  font-family: inherit !important;
+  font-weight: 900 !important;
+  letter-spacing: inherit !important;
+}
+.home-page .home-section-heading,
+.directory-page .directory-section-heading {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  padding: 0 !important;
+}
