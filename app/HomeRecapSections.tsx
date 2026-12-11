@@ -36,22 +36,31 @@ export default function HomeRecapSections() {
   const captureEventCard = async () => {
     if (!eventCardRef.current) return null;
     const source = eventCardRef.current;
-    const clone = source.cloneNode(true) as HTMLElement;
-    clone.classList.add('round-export-capture');
-    clone.querySelectorAll('.round-share-event-trigger, .round-share-award-trigger').forEach((button) => button.remove());
-    clone.style.width = source.getBoundingClientRect().width.toString() + 'px';
-    clone.style.maxWidth = 'none';
-    clone.style.margin = '0';
-    clone.style.position = 'fixed';
-    clone.style.left = '-12000px';
-    clone.style.top = '0';
-    clone.style.zIndex = '-1';
-    document.body.appendChild(clone);
+    // Clone the whole section so scoped ROUND award styles remain active during capture.
+    const section = source.closest('.round-home-awards') as HTMLElement | null;
+    if (!section) throw new Error('Previous Event section is unavailable');
+    const sectionClone = section.cloneNode(true) as HTMLElement;
+    sectionClone.removeAttribute('data-reveal');
+    sectionClone.classList.add('round-export-capture');
+    sectionClone.querySelectorAll('.round-share-event-trigger, .round-share-award-trigger').forEach((button) => button.remove());
+    sectionClone.style.position = 'fixed';
+    sectionClone.style.left = '-12000px';
+    sectionClone.style.top = '0';
+    sectionClone.style.width = section.getBoundingClientRect().width.toString() + 'px';
+    sectionClone.style.maxWidth = 'none';
+    sectionClone.style.opacity = '1';
+    sectionClone.style.transform = 'none';
+    sectionClone.style.visibility = 'visible';
+    sectionClone.style.zIndex = '99999';
+    sectionClone.style.animation = 'none';
+    const clone = sectionClone.querySelector('.round-home-card') as HTMLElement | null;
+    if (!clone) throw new Error('Previous Event card clone is unavailable');
+    document.body.appendChild(sectionClone);
     let cardImageUrl = '';
     try {
       cardImageUrl = await toPng(clone, { pixelRatio: 2, cacheBust: true });
     } finally {
-      clone.remove();
+      sectionClone.remove();
     }
     const image = new Image();
     image.src = cardImageUrl;
