@@ -4254,3 +4254,12 @@
 .round-share-award-actions button+button{background:#244735;border-color:#476d52;color:#fff}
 .round-share-award-actions button:disabled{opacity:.55;cursor:wait}
 @media(max-width:480px){.round-share-award-dialog{width:min(100%,360px);padding:9px}.round-share-award-backdrop{padding:10px}.round-award-story-poster{width:min(100%,330px)}}
+
+/* Keep the ROUND values readable in the Story card footer. */
+.round-award-story-footer span:last-child{max-width:68%;text-align:right;font-size:clamp(5px,1.35vw,7px);letter-spacing:.35px;line-height:1.35}
+
+/* Champion share action sits in the banner corner, clear of player faces. */
+.round-champion-caption{padding-bottom:38px;pointer-events:none}
+.round-champion-caption .round-share-award-trigger{position:absolute;right:0;bottom:0;margin:0;pointer-events:auto}
+.round-award-public .round-share-award-trigger{margin-top:8px}
+

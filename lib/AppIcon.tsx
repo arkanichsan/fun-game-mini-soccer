@@ -1,7 +1,7 @@
 import {
   ArrowUpRight, Award, Banana, CalendarDays, Camera, ChartLine, ChartNoAxesColumnIncreasing, Check, ChevronDown,
   CircleDot, Clock3, Crown, Droplets, ExternalLink, Flag, Folder, Footprints, History, Image, ImagePlus,
-  Home, MapPin, Pencil, Play, Plus, Sandwich, ShieldCheck, SlidersHorizontal, Trophy,
+  Home, MapPin, Pencil, Play, Plus, Sandwich, Share2, ShieldCheck, SlidersHorizontal, Trophy,
   Trash2, UserRound, UsersRound, Video, Wallet, X,
   type LucideIcon,
 } from 'lucide-react';
@@ -49,6 +49,8 @@ const iconMap: Record<string, LucideIcon> = {
   download: ArrowUpRight,
   check: Check,
   plus: Plus,
+  'share-2': Share2,
+  share: Share2,
   ball: CircleDot,
 };
 
