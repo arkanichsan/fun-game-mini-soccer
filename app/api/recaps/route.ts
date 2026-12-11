@@ -32,8 +32,8 @@ export async function GET() {
     existing.goals += Number(stat.goals) || 0; existing.assists += Number(stat.assists) || 0; if (stat.photo_url) existing.photo_url = stat.photo_url; totals.set(key, existing);
   }
   const players = Array.from(totals.values());
-  const topScorer = [...players].filter((p) => p.goals > 0).sort((a, b) => b.goals - a.goals || a.player_name.localeCompare(b.player_name))[0] || null;
-  const topAssist = [...players].filter((p) => p.assists > 0).sort((a, b) => b.assists - a.assists || a.player_name.localeCompare(b.player_name))[0] || null;
+  const topScorer = [...players].filter((p) => p.goals > 0).sort((a, b) => b.goals - a.goals || a.player_name.localeCompare(b.player_name, 'id', { sensitivity: 'base' }))[0] || null;
+  const topAssist = [...players].filter((p) => p.assists > 0).sort((a, b) => b.assists - a.assists || a.player_name.localeCompare(b.player_name, 'id', { sensitivity: 'base' }))[0] || null;
   const { data: leaderPhotos, error: leaderPhotoError } = await supabase.from('all_time_leader_photos').select('leader_type,player_name,photo_url');
   if (leaderPhotoError && leaderPhotoError.code !== '42P01') return NextResponse.json({ error: leaderPhotoError.message }, { status: 500 });
   if (!leaderPhotoError) {
@@ -51,7 +51,9 @@ export async function GET() {
       leader.photo_url = oldPhoto || null;
     }
   }
-  const allTime = { topScorer, topAssist };
+  const topScorers = [...players].filter((p) => p.goals > 0).sort((a, b) => b.goals - a.goals || a.player_name.localeCompare(b.player_name, 'id', { sensitivity: 'base' })).slice(0, 5);
+  const topAssists = [...players].filter((p) => p.assists > 0).sort((a, b) => b.assists - a.assists || a.player_name.localeCompare(b.player_name, 'id', { sensitivity: 'base' })).slice(0, 5);
+  const allTime = { topScorer, topAssist, topScorers, topAssists };
   if (!published?.length) return NextResponse.json({ recap: null, allTime }, { headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate' } });
   const eventId = published[0].event_id;
   const [{ data: matches, error: matchesError }, { data: awards, error: awardsError }] = await Promise.all([supabase.from('event_matches').select('*').eq('event_id', eventId).order('match_order'), supabase.from('event_awards').select('*').eq('event_id', eventId)]);

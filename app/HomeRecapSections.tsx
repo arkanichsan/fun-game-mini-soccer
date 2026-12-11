@@ -7,7 +7,7 @@ type Award = { category: string; winner_name: string; photo_url?: string | null;
 type PlayerLeader = { player_name: string; photo_url?: string | null; goals: number; assists: number };
 type RecapData = {
   recap: null | { event: { title: string; event_date: string; venue_name: string }; awards: Award[]; standings: { team: string; gf: number; ga: number; gd: number; points: number }[] };
-  allTime: { topScorer: PlayerLeader | null; topAssist: PlayerLeader | null };
+  allTime: { topScorer: PlayerLeader | null; topAssist: PlayerLeader | null; topScorers: PlayerLeader[]; topAssists: PlayerLeader[] };
 };
 const awardMeta = [
   { category: 'top_scorer', title: 'Top Goal Scorer', unit: 'Goals', icon: 'ball' },
@@ -34,8 +34,8 @@ export default function HomeRecapSections() {
   if (!data) return null;
   const champion = data.recap?.awards.find((award) => award.category === 'champion');
   const leaders = [
-    { category: 'top_scorer', title: 'All-Time Top Scorer', icon: 'ball', stat: data.allTime.topScorer, count: data.allTime.topScorer?.goals || 0, unit: 'Goals' },
-    { category: 'top_assist', title: 'All-Time Top Assist', icon: 'boot', stat: data.allTime.topAssist, count: data.allTime.topAssist?.assists || 0, unit: 'Assists' },
+    { category: 'top_scorer', title: 'All-Time Top Scorer', icon: 'ball', stat: data.allTime.topScorer, standings: data.allTime.topScorers || [], count: data.allTime.topScorer?.goals || 0, unit: 'Goals', rankingUnit: 'Gol', field: 'goals' as const },
+    { category: 'top_assist', title: 'All-Time Top Assist', icon: 'boot', stat: data.allTime.topAssist, standings: data.allTime.topAssists || [], count: data.allTime.topAssist?.assists || 0, unit: 'Assists', rankingUnit: 'Assist', field: 'assists' as const },
   ];
   const hasAllTime = !!(data.allTime.topScorer || data.allTime.topAssist);
 
@@ -84,6 +84,14 @@ export default function HomeRecapSections() {
             {leader.stat.photo_url ? <img className="round-alltime-photo" src={leader.stat.photo_url} alt={leader.stat.player_name}/> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={34}/></span>}
             <strong className="round-alltime-count">{leader.count}<small>{leader.unit}</small></strong>
             <b className="round-alltime-name">{leader.stat.player_name}</b>
+            <div className="round-home-alltime-standings">
+              <h3>{leader.category === 'top_scorer' ? 'ALL-TIME TOP SCORER' : 'ALL-TIME TOP ASSIST'}</h3>
+              {leader.standings.slice(0, 5).map((player, index) => <div className={`round-home-alltime-standing ${index === 0 ? 'is-leader' : ''}`} key={`${leader.category}-${player.player_name}`}>
+                <b className="round-home-alltime-rank">{index + 1}</b>
+                <span>{player.player_name}</span>
+                <strong>{player[leader.field]} <small>{leader.rankingUnit}</small></strong>
+              </div>)}
+            </div>
           </article>)}
         </div>
       </div>

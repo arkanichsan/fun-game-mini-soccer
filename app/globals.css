@@ -3696,3 +3696,17 @@
 .round-player-stats .round-player-row>label:not(.round-player-active){align-self:start}
 .round-player-stats .round-player-active{align-self:start;min-height:0!important;margin-top:30px!important;justify-content:flex-start}
 @media(max-width:760px){.round-player-stats .round-player-active{margin-top:29px!important}}
+
+
+/* Public All-Time Top 5 standings, directly beneath each leader card. */
+.round-home-alltime-standings{width:100%;margin-top:5px;padding:11px 10px 7px;border:1px solid #dce8d4;border-radius:11px;background:rgba(255,255,255,.56);text-align:left}
+.round-home-alltime-standings h3{margin:0 0 8px;color:#647b5c;font-size:8px;font-weight:900;letter-spacing:.75px;line-height:1.35}
+.round-home-alltime-standing{display:grid;grid-template-columns:19px minmax(0,1fr) auto;align-items:center;gap:6px;min-height:31px;padding:5px 1px;border-top:1px solid #e5eddf;text-align:left}
+.round-home-alltime-standing:first-of-type{border-top:0}
+.round-home-alltime-standing .round-home-alltime-rank{display:grid;width:17px;height:17px;place-items:center;border-radius:50%;background:#edf3e7;color:#718464;font-size:8px;font-weight:900}
+.round-home-alltime-standing>span{min-width:0;overflow-wrap:anywhere;color:#294735;font-size:9px;font-weight:700}
+.round-home-alltime-standing>strong{color:#397a28;font-size:9px;font-weight:900;white-space:nowrap}
+.round-home-alltime-standing>strong small{font-size:7px;font-weight:700}
+.round-home-alltime-standing.is-leader .round-home-alltime-rank{background:#a3e635;color:#17382c}
+.round-home-alltime-standing.is-leader>span{color:#17382c;font-weight:900}
+@media(max-width:380px){.round-home-alltime-standings{padding:9px 7px}.round-home-alltime-standing{grid-template-columns:16px minmax(0,1fr) auto;gap:4px}.round-home-alltime-standing>span{font-size:8px}.round-home-alltime-standing>strong{font-size:8px}}
