@@ -4430,3 +4430,9 @@
   .round-home-alltime .round-alltime-hero-caption .round-alltime-name:before,
   .round-home-alltime .round-alltime-hero-caption .round-alltime-name:after{margin:0 6px}
 }
+
+/* Give All-Time awardee portraits additional vertical room. */
+.round-home-alltime .round-alltime-hero{aspect-ratio:.78/1!important}
+@media(max-width:380px){
+  .round-home-alltime .round-alltime-hero{aspect-ratio:.78/1!important}
+}
