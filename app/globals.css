@@ -3609,3 +3609,39 @@
 .round-player-photo{line-height:1;vertical-align:middle}
 .round-player-photo>svg{display:block;flex:0 0 auto;align-self:center;vertical-align:middle}
 .round-player-photo>span{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-height:20px}
+
+/* Admin awards implementation: crop modal, player stats, summary, and save feedback. */
+.round-crop-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:rgba(8,22,15,.72);backdrop-filter:blur(5px)}
+.round-crop-dialog{width:min(100%,620px);max-height:92vh;overflow:auto;padding:20px;border:1px solid #e3e9df;border-radius:18px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.round-crop-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.round-crop-head>div{display:grid;gap:4px}.round-crop-head b{font-size:17px;color:#173b2b}.round-crop-head small{font-size:11px;color:#7d897e}
+.round-crop-head>button{width:34px;height:34px;border:0;border-radius:50%;background:#edf2e9;color:#173b2b;font-size:24px;cursor:pointer}
+.round-crop-frame{position:relative;width:100%;max-height:58vh;overflow:hidden;border-radius:12px;background:#172d25;touch-action:none;cursor:grab}
+.round-crop-frame:active{cursor:grabbing}.round-crop-frame img{display:block;object-fit:cover}
+.round-crop-guide{position:absolute;inset:0;border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);pointer-events:none}
+.round-crop-help{margin:10px 0;color:#78827c;font-size:11px}
+.round-crop-zoom{display:flex;align-items:center;gap:12px;margin:14px 0;color:#617265;font-size:10px;font-weight:800;letter-spacing:.7px}
+.round-crop-zoom input{flex:1;accent-color:#6e9d3c}.round-crop-zoom b{min-width:42px;text-align:right;color:#173b2b}
+.round-crop-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+.round-crop-actions button{min-height:40px;padding:0 14px;border:1px solid #dce5d8;border-radius:9px;background:#f4f7f1;color:#35513b;font-size:11px;font-weight:800;cursor:pointer}
+.round-crop-actions button:last-child{border-color:#173b2b;background:#173b2b;color:#fff}.round-crop-actions button:disabled{opacity:.55;cursor:wait}
+.round-player-identity{display:flex;min-width:0;flex:1;flex-direction:column;gap:4px}.round-player-identity input{width:100%;min-width:0}.round-player-identity small{color:#879187;font-size:9px}
+.round-player-active{display:flex!important;align-items:center;gap:5px;margin:0!important;white-space:nowrap}.round-player-active input{width:14px!important;min-height:14px!important;accent-color:#5c8d39}
+.round-event-award-summary{margin-top:22px;padding:17px;border:1px solid #e1e8dc;border-radius:13px;background:#f8faf6}
+.round-event-award-summary>.round-box-heading{margin-bottom:14px}
+.round-event-award-summary .round-box-heading>small,.round-alltime-admin>.round-box-heading>small{color:#829084;font-size:10px}
+.round-tie-note{display:block;margin-top:7px;padding:7px 9px;border-radius:7px;background:#f6edda;color:#8b6729;font-size:10px;line-height:1.5}
+.round-alltime-admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.round-alltime-admin-grid>div{min-width:0;padding:14px;border:1px solid #e7ece3;border-radius:12px;background:#fbfcfa}
+.round-alltime-admin-grid h4{margin:0 0 12px;color:#526c4c;font-size:10px;letter-spacing:.9px}
+.round-alltime-admin-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #edf0e9;font-size:11px}
+.round-alltime-admin-row:last-child{border-bottom:0}.round-alltime-admin-row>b{color:#9a8759}.round-alltime-admin-row>span{overflow-wrap:anywhere;font-weight:700}.round-alltime-admin-row>strong{color:#315c39;white-space:nowrap}
+.round-admin-actions{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px}
+.round-save-status{grid-column:1/-1;min-height:16px;font-size:11px;font-weight:700;color:#7b887e}
+.round-save-status.saving{color:#557eae}.round-save-status.success{color:#247343}.round-save-status.error{color:#b34c46}
+
+
+/* Player stat rows use the new name + goals + assists + attendance structure. */
+.round-player-stats .round-player-row{grid-template-columns:minmax(0,1fr) 90px 90px auto}
+.round-player-stats .round-player-active{align-self:end;min-height:40px;justify-content:center}
+@media(max-width:760px){.round-player-stats .round-player-row{grid-template-columns:minmax(0,1fr) 60px 60px auto}}

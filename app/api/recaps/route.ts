@@ -27,12 +27,26 @@ export async function GET() {
   if (eventIds.length) { const { data, error } = await supabase.from('event_player_stats').select('player_name,photo_url,goals,assists,event_id').in('event_id', eventIds); if (error) return NextResponse.json({ error: error.message }, { status: 500 }); allStats = data || []; }
   const totals = new Map<string, any>();
   for (const stat of allStats) {
-    const key = String(stat.player_name).trim().toLocaleLowerCase('id-ID');
+    const key = String(stat.player_name).trim().toLocaleLowerCase('id-ID').replace(/\s+/g, ' ');
     const existing = totals.get(key) || { player_name: stat.player_name, photo_url: stat.photo_url, goals: 0, assists: 0 };
     existing.goals += Number(stat.goals) || 0; existing.assists += Number(stat.assists) || 0; if (stat.photo_url) existing.photo_url = stat.photo_url; totals.set(key, existing);
   }
   const players = Array.from(totals.values());
-  const allTime = { topScorer: [...players].sort((a, b) => b.goals - a.goals || a.player_name.localeCompare(b.player_name))[0] || null, topAssist: [...players].sort((a, b) => b.assists - a.assists || a.player_name.localeCompare(b.player_name))[0] || null };
+  // Prefer the event-award portrait for the current all-time leader; player-stat photos remain a fallback.
+  let publishedAwards: any[] = [];
+  if (eventIds.length) {
+    const { data, error } = await supabase.from('event_awards').select('category,winner_name,photo_url,event_id').in('event_id', eventIds);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    publishedAwards = data || [];
+  }
+  const topScorer = [...players].filter((p) => p.goals > 0).sort((a, b) => b.goals - a.goals || a.player_name.localeCompare(b.player_name))[0] || null;
+  const topAssist = [...players].filter((p) => p.assists > 0).sort((a, b) => b.assists - a.assists || a.player_name.localeCompare(b.player_name))[0] || null;
+  for (const [leader, category] of [[topScorer, 'top_scorer'], [topAssist, 'top_assist']] as const) {
+    if (!leader) continue;
+    const awardPhoto = publishedAwards.find((award) => award.category === category && String(award.winner_name).trim().toLocaleLowerCase('id-ID') === leader.player_name.trim().toLocaleLowerCase('id-ID') && award.photo_url)?.photo_url;
+    if (awardPhoto) leader.photo_url = awardPhoto;
+  }
+  const allTime = { topScorer, topAssist };
   if (!published?.length) return NextResponse.json({ recap: null, allTime }, { headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate' } });
   const eventId = published[0].event_id;
   const [{ data: matches, error: matchesError }, { data: awards, error: awardsError }] = await Promise.all([supabase.from('event_matches').select('*').eq('event_id', eventId).order('match_order'), supabase.from('event_awards').select('*').eq('event_id', eventId)]);

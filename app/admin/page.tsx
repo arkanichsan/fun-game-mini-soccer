@@ -4,6 +4,7 @@
 import SlotUpdateGenerator from './SlotUpdateGenerator';
 import FinancialPanel from './FinancialPanel';
 import ResultsAwardsPanel from './ResultsAwardsPanel';
+import ImageCropper from './ImageCropper';
 import { getEventLifecycle } from '@/lib/event-status';
 import { useEffect, useState, type FormEvent } from 'react';
 import AppIcon from '@/lib/AppIcon';
@@ -77,6 +78,7 @@ export default function AdminPage() {
   const [createEventImages, setCreateEventImages] = useState<string[]>([]);
   const [createPosterImage, setCreatePosterImage] = useState('');
   const [uploadingImages, setUploadingImages] = useState(false);
+  const [venueCropQueue, setVenueCropQueue] = useState<{ files: File[]; index: number; current: string[]; urls: string[]; ratio: number; onChange: (urls: string[]) => void } | null>(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [expandedParticipants, setExpandedParticipants] = useState<string[]>([]);
   const [expandedGenerator, setExpandedGenerator] = useState<string[]>([]);
@@ -442,19 +444,29 @@ export default function AdminPage() {
     setEditForm((current: any) => ({ ...current, [key]: value }));
   }
 
-  async function uploadEventPhotos(files: FileList | null, current: string[], onChange: (urls: string[]) => void) {
+  async function uploadEventPhotos(files: FileList | null, current: string[], onChange: (urls: string[]) => void, ratio = 1.5) {
     if (!files?.length) return;
     const selected = Array.from(files);
     if (current.length + selected.length > 3) { setError('Maximum 3 photos per event.'); return; }
-    const body = new FormData();
-    selected.forEach((file) => body.append('files', file));
+    if (selected.some((file) => !['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024)) { setError('Foto harus JPG, PNG, atau WebP dengan ukuran maksimal 8 MB.'); return; }
+    setError('');
+    setVenueCropQueue({ files: selected, index: 0, current, urls: [], ratio, onChange });
+  }
+
+  async function saveVenueCrop(file: File) {
+    if (!venueCropQueue) return;
     setUploadingImages(true); setError('');
     try {
+      const body = new FormData(); body.append('files', file);
       const response = await fetch('/api/admin/event-images', { method: 'POST', body });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'Failed to upload photo.');
-      onChange([...current, ...(result.urls || [])].slice(0, 3));
-    } catch (err) { setError(err instanceof Error ? err.message : 'Failed to upload photo.'); }
+      if (!response.ok || !result.urls?.[0]) throw new Error(result.error || 'Failed to upload photo.');
+      const urls = [...venueCropQueue.urls, result.urls[0]];
+      if (venueCropQueue.index + 1 >= venueCropQueue.files.length) {
+        venueCropQueue.onChange([...venueCropQueue.current, ...urls].slice(0, 3));
+        setVenueCropQueue(null);
+      } else setVenueCropQueue({ ...venueCropQueue, urls, index: venueCropQueue.index + 1 });
+    } catch (err) { setError(err instanceof Error ? err.message : 'Failed to upload photo.'); setVenueCropQueue(null); }
     finally { setUploadingImages(false); }
   }
 
@@ -943,13 +955,13 @@ export default function AdminPage() {
 
             <div className="form-section-title">EVENT POSTER</div>
             <label>Poster image (optional, JPG/PNG/WebP)
-              <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploadingImages || !!createPosterImage} onChange={(e) => { uploadEventPhotos(e.target.files, [], (urls) => setCreatePosterImage(urls[0] || '')); e.currentTarget.value = ''; }} />
+              <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploadingImages || !!createPosterImage} onChange={(e) => { uploadEventPhotos(e.target.files, [], (urls) => setCreatePosterImage(urls[0] || ''), 2); e.currentTarget.value = ''; }} />
               <small>{uploadingImages ? 'Uploading poster...' : createPosterImage ? 'Poster uploaded. You can replace it by removing this image first.' : 'One image, maximum 8 MB. If empty, the venue photo will be used.'}</small>
             </label>
             {!!createPosterImage && <div className="admin-poster-preview"><img src={createPosterImage} alt="Event poster preview" /><button type="button" onClick={() => setCreatePosterImage('')}>Remove poster</button></div>}
             <div className="form-section-title">VENUE PHOTOS</div>
             <label>Venue photos (up to 3, JPG/PNG/WebP)
-              <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploadingImages || createEventImages.length >= 3} onChange={(e) => { uploadEventPhotos(e.target.files, createEventImages, setCreateEventImages); e.currentTarget.value = ''; }} />
+              <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploadingImages || createEventImages.length >= 3} onChange={(e) => { uploadEventPhotos(e.target.files, createEventImages, setCreateEventImages, 1.5); e.currentTarget.value = ''; }} />
               <small>{uploadingImages ? 'Uploading photos...' : `${createEventImages.length}/3 photos selected  |  Maximum 8 MB per photo.`}</small>
             </label>
             {!!createEventImages.length && <div className="admin-gallery-preview">{createEventImages.map((url, i) => <div key={url}><img src={url} alt={`Field photos ${i + 1}`} /><button type="button" onClick={() => setCreateEventImages(createEventImages.filter((_, index) => index !== i))}>Remove</button>{i === 0 && <small>Cover photo</small>}</div>)}</div>}
@@ -1175,13 +1187,13 @@ export default function AdminPage() {
 
                   <div className="form-section-title">EVENT POSTER</div>
                   <label>Poster image (optional, JPG/PNG/WebP)
-                    <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploadingImages || !!editForm.poster_image_url} onChange={(e) => { uploadEventPhotos(e.target.files, [], (urls) => updateEditForm('poster_image_url', urls[0] || '')); e.currentTarget.value = ''; }} />
+                    <input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploadingImages || !!editForm.poster_image_url} onChange={(e) => { uploadEventPhotos(e.target.files, [], (urls) => updateEditForm('poster_image_url', urls[0] || ''), 2); e.currentTarget.value = ''; }} />
                     <small>{uploadingImages ? 'Uploading poster...' : editForm.poster_image_url ? 'Poster uploaded. Remove it below to choose another.' : 'One image, maximum 8 MB. If empty, the venue photo will be used.'}</small>
                   </label>
                   {!!editForm.poster_image_url && <div className="admin-poster-preview"><img src={editForm.poster_image_url} alt="Event poster preview" /><button type="button" onClick={() => updateEditForm('poster_image_url', '')}>Remove poster</button></div>}
                   <div className="form-section-title">VENUE PHOTOS</div>
                   <label>Add venue photos (up to 3 total, JPG/PNG/WebP)
-                    <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploadingImages || (editForm.event_images || []).length >= 3} onChange={(e) => { uploadEventPhotos(e.target.files, editForm.event_images || [], (urls) => updateEditForm('event_images', urls as any)); e.currentTarget.value = ''; }} />
+                    <input type="file" accept="image/jpeg,image/png,image/webp" multiple disabled={uploadingImages || (editForm.event_images || []).length >= 3} onChange={(e) => { uploadEventPhotos(e.target.files, editForm.event_images || [], (urls) => updateEditForm('event_images', urls as any), 1.5); e.currentTarget.value = ''; }} />
                     <small>{uploadingImages ? 'Uploading photos...' : `${(editForm.event_images || []).length}/3 photos saved | Maximum 8 MB per photo.`}</small>
                   </label>
                   {!!(editForm.event_images || []).length && <div className="admin-gallery-preview">{editForm.event_images.map((url: string, i: number) => <div key={url}><img src={url} alt={`Field photos ${i + 1}`} /><button type="button" onClick={() => updateEditForm('event_images', editForm.event_images.filter((_: string, index: number) => index !== i) as any)}>Remove</button>{i === 0 && <small>Cover photo</small>}</div>)}</div>}
@@ -1383,6 +1395,8 @@ export default function AdminPage() {
 
         </section>
       )}
+
+      {venueCropQueue && <ImageCropper key={venueCropQueue.index} file={venueCropQueue.files[venueCropQueue.index]} ratio={venueCropQueue.ratio} title={venueCropQueue.ratio === 2 ? 'Event poster' : 'Venue photo'} onCancel={() => setVenueCropQueue(null)} onSave={saveVenueCrop} />}
 
       <footer className="event-footer">
         FUN GAME MINI SOCCER
