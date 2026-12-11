@@ -7,7 +7,7 @@ import ImageCropper from './ImageCropper';
 type EventOption = { id: string; title: string; event_date?: string; venue_name?: string };
 type Match = { team_a: string; team_b: string; score_a: number; score_b: number };
 type Award = { category: string; winner_name: string; photo_url: string; winner_stat: string };
-type PlayerStat = { participant_id?: string; player_name: string; photo_url: string; goals: number; assists: number; role?: string };
+type PlayerStat = { participant_id?: string; player_name: string; photo_url: string; goals: number; assists: number; saves: number; role?: string };
 type Leader = { player_name: string; photo_url: string | null; goals: number; assists: number };
 const TEAMS = ['Tim Merah', 'Tim Biru', 'Tim Hitam', 'Tim Putih'];
 const AWARDS = [
@@ -50,12 +50,12 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
         const byName = new Map(savedStats.map((item) => [keyName(item.player_name), item]));
         const roster: PlayerStat[] = (data.participants || []).map((person: any) => {
           const saved = byName.get(keyName(person.name));
-          return { participant_id: person.id, player_name: person.name, role: person.role || 'player', photo_url: saved?.photo_url || '', goals: saved?.goals || 0, assists: saved?.assists || 0 };
+          return { participant_id: person.id, player_name: person.name, role: person.role || 'player', photo_url: saved?.photo_url || '', goals: saved?.goals || 0, assists: saved?.assists || 0, saves: saved?.saves || 0 };
         });
         // Preserve existing historical rows if a participant was removed from the active roster.
         const rosterNames = new Set(roster.map((item) => keyName(item.player_name)));
         const legacy = savedStats.filter((item) => !rosterNames.has(keyName(item.player_name)));
-        setPlayerStats([...roster, ...legacy.map((item) => ({ ...item, role: 'player' }))]);
+        setPlayerStats([...roster, ...legacy.map((item) => ({ ...item, saves: item.saves || 0, role: 'player' }))]);
         setAwards([...AWARDS.map((definition) => {
           const award = data.awards?.find((entry: Award) => entry.category === definition.category);
           return award ? { ...award, winner_stat: award.winner_stat || '' } : emptyAward(definition.category);
@@ -164,10 +164,12 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
       <section className="round-admin-box round-player-stats">
         <div className="round-box-heading"><div><AppIcon name="users" size={19}/><h3>Player Statistics</h3></div><span className="round-status">{playerStats.length} pemain</span></div>
         <p className="muted">Daftar otomatis dari peserta aktif yang sudah membayar. Periksa kehadiran, edit nama bila perlu, lalu isi gol dan assist. Waiting list tidak dimasukkan.</p>
-        {playerStats.length ? playerStats.map((player, index) => <div className="round-player-row" key={player.participant_id || `legacy-${index}`}>
+        {playerStats.length ? playerStats.map((player, index) => <div className={`round-player-row ${player.role === 'goalkeeper' ? 'is-goalkeeper' : 'is-player'}`} key={player.participant_id || `legacy-${index}`}>
           <div className="round-player-identity"><input aria-label="Nama pemain" placeholder="Nama pemain" value={player.player_name} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, player_name: e.target.value } : item))}/><small>{player.role === 'goalkeeper' ? 'Goalkeeper' : 'Player'}</small></div>
-          <label>Gol<input type="number" min="0" step="1" value={player.goals} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, goals: Math.max(0, Number(e.target.value)) } : item))}/></label>
-          <label>Assist<input type="number" min="0" step="1" value={player.assists} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, assists: Math.max(0, Number(e.target.value)) } : item))}/></label>
+          {player.role === 'goalkeeper' ? <label>Saves<input aria-label={`Saves ${player.player_name}`} type="number" min="0" step="1" value={player.saves || 0} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, saves: Math.max(0, Number(e.target.value)) } : item))}/></label> : <>
+            <label>Gol<input aria-label={`Gol ${player.player_name}`} type="number" min="0" step="1" value={player.goals} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, goals: Math.max(0, Number(e.target.value)) } : item))}/></label>
+            <label>Assist<input aria-label={`Assist ${player.player_name}`} type="number" min="0" step="1" value={player.assists} onChange={(e) => setPlayerStats((current) => current.map((item, i) => i === index ? { ...item, assists: Math.max(0, Number(e.target.value)) } : item))}/></label>
+          </>}
           <label className="round-player-active"><input type="checkbox" defaultChecked aria-label={`Pemain hadir: ${player.player_name}`} onChange={(e) => { if (!e.target.checked) setPlayerStats((current) => current.filter((_, i) => i !== index)); }}/> Hadir</label>
         </div>) : <p className="round-empty">Belum ada peserta aktif yang sudah membayar untuk event ini.</p>}
       </section>

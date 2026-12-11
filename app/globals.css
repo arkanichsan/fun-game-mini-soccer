@@ -3666,3 +3666,21 @@
 .round-alltime-admin-head{background:#f6f8f4;color:#829084;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
 .round-alltime-admin-head>b,.round-alltime-admin-head>strong{color:#829084}
 @media(max-width:640px){.round-alltime-admin-grid{grid-template-columns:1fr}.round-alltime-leader-edit{gap:8px;padding:9px}.round-alltime-leader-edit>img,.round-alltime-photo-placeholder{width:48px;height:48px;flex-basis:48px}.round-alltime-upload{padding:8px;font-size:9px}}
+
+
+/* Player statistics rows: consistent field alignment, with a compact goalkeeper variant. */
+.round-player-stats .round-player-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(76px,92px) minmax(76px,92px) 64px;align-items:start;gap:10px;margin-top:14px}
+.round-player-stats .round-player-identity{display:flex;min-width:0;flex-direction:column;gap:5px}
+.round-player-stats .round-player-identity::before{content:'Nama';display:block;color:#78877b;font-size:9px;font-weight:800;line-height:1.2}
+.round-player-stats .round-player-identity input,.round-player-stats .round-player-row>label:not(.round-player-active) input{width:100%;min-width:0;min-height:44px}
+.round-player-stats .round-player-identity small{color:#879187;font-size:9px;line-height:1.2}
+.round-player-stats .round-player-row>label:not(.round-player-active){display:flex;min-width:0;flex-direction:column;gap:5px;color:#78877b;font-size:9px;font-weight:800;line-height:1.2}
+.round-player-stats .round-player-active{display:flex!important;min-width:0;min-height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:0!important;color:#78877b;font-size:9px;font-weight:800;line-height:1.2}
+.round-player-stats .round-player-active input{width:16px!important;height:16px;min-height:16px!important;margin:0;accent-color:#5c8d39}
+.round-player-stats .round-player-row.is-goalkeeper{grid-template-columns:minmax(0,1fr) minmax(76px,92px) 64px}
+@media(max-width:760px){
+ .round-player-stats .round-player-row{grid-template-columns:minmax(0,1fr) minmax(55px,70px) minmax(55px,70px) 48px;gap:7px}
+ .round-player-stats .round-player-row.is-goalkeeper{grid-template-columns:minmax(0,1fr) minmax(65px,82px) 48px}
+ .round-player-stats .round-player-identity input,.round-player-stats .round-player-row>label:not(.round-player-active) input{min-height:42px;padding:8px 7px;font-size:11px}
+ .round-player-stats .round-player-active{font-size:8px}
+}
