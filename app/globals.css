@@ -3602,7 +3602,9 @@
 .round-home-alltime .round-alltime-card-head{width:100%;justify-content:center}
 .round-home-alltime .round-alltime-photo,.round-home-alltime .round-alltime-avatar{align-self:center}
 .round-home-alltime .round-alltime-count{justify-content:center;width:100%}
-.round-home-alltime .round-alltime-name{width:100%;text-align:center}
+.round-home-alltime .round-alltime-name{width:100%;padding:0;border:0!important;text-align:center;color:#173b2b!important;font-size:clamp(18px,4.8vw,23px);font-weight:900;line-height:1.1}
+.round-home-alltime .round-alltime-count{display:inline-flex;width:auto;max-width:100%;align-items:center;justify-content:center;padding:7px 13px;border:1px solid rgba(183,153,96,.28);border-radius:999px;background:#e8d5a9;color:#68421f!important;font-size:clamp(11px,3vw,14px);font-weight:900;line-height:1.2;letter-spacing:.15px;text-shadow:none!important;white-space:normal}
+.round-home-alltime .round-alltime-count small{color:#68421f!important;font-size:inherit;font-weight:900}
 
 
 /* Center the photo-upload icon and label inside the player-stat input. */

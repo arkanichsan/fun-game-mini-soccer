@@ -124,8 +124,8 @@ export default function HomeRecapSections() {
           {leaders.map((leader) => leader.stat && <article className="round-alltime-row" key={leader.category}>
             <div className="round-alltime-card-head"><span className="round-alltime-icon"><AppIcon name={leader.icon} size={21}/></span><b>{leader.category === 'top_scorer' ? 'TOP SCORER' : 'TOP ASSIST'}</b></div>
             {leader.stat.photo_url ? <button type="button" className="round-photo-trigger round-alltime-photo-trigger" onClick={() => openPhoto(leader.stat!.photo_url!, leader.stat!.player_name)} aria-label={`View full photo of ${leader.stat.player_name}`}><img className="round-alltime-photo" src={leader.stat.photo_url} alt={leader.stat.player_name}/><span className="round-photo-hint">View photo</span></button> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={34}/></span>}
-            <strong className="round-alltime-count">{leader.count}<small>{leader.unit}</small></strong>
             <b className="round-alltime-name">{leader.stat.player_name}</b>
+            <strong className="round-alltime-count">{leader.count} {leader.unit}</strong>
             <div className="round-home-alltime-standings">
               <h3>{leader.category === 'top_scorer' ? 'ALL-TIME TOP SCORER' : 'ALL-TIME TOP ASSIST'}</h3>
               {leader.standings.slice(0, 5).map((player, index) => <div className={`round-home-alltime-standing ${index === 0 ? 'is-leader' : ''}`} key={`${leader.category}-${player.player_name}`}>
