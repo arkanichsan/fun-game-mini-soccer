@@ -4577,3 +4577,8 @@
 .round-event-story-poster-v2 .round-event-story-footer{height:5%;flex:none;border-top:1px solid rgba(226,196,137,.42);color:#e9d7b2}
 .round-event-story-poster-v2 .round-event-story-footer strong{font-size:clamp(11px,3vw,14px);letter-spacing:2.5px}
 .round-event-story-poster-v2 .round-event-story-footer span{font-size:clamp(5px,1.2vw,6px);letter-spacing:.5px}
+
+/* Share Event preview displays the captured Previous Event Awards card. */
+.round-event-card-preview{display:block;width:100%;max-height:72vh;object-fit:contain;align-self:center;border-radius:10px;background:#f4f3ed}
+.round-event-card-preview-loading{min-height:240px;display:grid;place-items:center;color:#d9e5dc;font-size:13px;font-weight:800}
+.round-share-event-dialog{max-height:94vh;overflow-y:auto}
