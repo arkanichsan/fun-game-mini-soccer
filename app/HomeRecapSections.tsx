@@ -83,6 +83,86 @@ export default function HomeRecapSections() {
     context.fillStyle = background;
     context.fillRect(0, 0, canvas.width, canvas.height);
 
+    // Vintage sports-editorial backdrop: restrained halftone, pitch geometry,
+    // worn-paper grain and archival match typography. Keep it behind the card.
+    context.save();
+    context.globalAlpha = 0.16;
+    context.fillStyle = '#e8c995';
+    for (let row = 0; row < 13; row++) {
+      for (let col = 0; col < 10; col++) {
+        const radius = 1.5 + ((row + col) % 3) * 0.45;
+        context.beginPath();
+        context.arc(42 + col * 17, 54 + row * 17, radius, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+    for (let row = 0; row < 12; row++) {
+      for (let col = 0; col < 9; col++) {
+        context.beginPath();
+        context.arc(880 + col * 19, 1660 + row * 18, 1.4 + ((row + col) % 2) * 0.6, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+    context.restore();
+
+    context.save();
+    context.strokeStyle = 'rgba(235,207,157,.22)';
+    context.lineWidth = 2;
+    context.setLineDash([10, 13]);
+    context.beginPath();
+    context.moveTo(36, 360);
+    context.lineTo(36, 1510);
+    context.moveTo(1044, 360);
+    context.lineTo(1044, 1510);
+    context.stroke();
+    context.setLineDash([]);
+    context.lineWidth = 3;
+    context.beginPath();
+    context.arc(540, 960, 390, 0.18 * Math.PI, 0.82 * Math.PI);
+    context.stroke();
+    context.beginPath();
+    context.arc(540, 960, 430, 1.18 * Math.PI, 1.82 * Math.PI);
+    context.stroke();
+    context.restore();
+
+    // Subtle diagonal motion marks, like a vintage football programme cover.
+    context.save();
+    context.translate(0, 0);
+    context.strokeStyle = 'rgba(244,222,184,.13)';
+    context.lineWidth = 5;
+    for (let i = 0; i < 5; i++) {
+      context.beginPath();
+      context.moveTo(820 + i * 24, 90);
+      context.lineTo(990 + i * 24, 260);
+      context.stroke();
+    }
+    context.restore();
+
+    // Fine paper grain, deliberately subtle so the card remains the focal point.
+    let seed = 24;
+    const random = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+    context.save();
+    for (let i = 0; i < 2600; i++) {
+      const px = random() * canvas.width;
+      const py = random() * canvas.height;
+      context.fillStyle = random() > 0.5 ? 'rgba(255,235,195,.12)' : 'rgba(35,15,5,.10)';
+      context.fillRect(px, py, 1.5, 1.5);
+    }
+    context.restore();
+
+    // Small archival labels in the side margins, outside the card safe area.
+    context.save();
+    context.fillStyle = 'rgba(244,222,184,.48)';
+    context.font = '700 17px Georgia, serif';
+    context.letterSpacing = '4px';
+    context.fillText('ROUND  /  FOOTBALL CLUB', 64, 180);
+    context.textAlign = 'right';
+    context.fillText('MATCHDAY  •  OFFICIAL RESULTS', 1016, 1740);
+    context.restore();
+
     // Keep the card inside Instagram Story's unobstructed area:
     // top profile/name overlay and bottom reply controls must not cover content.
     const sideSafe = 64;
