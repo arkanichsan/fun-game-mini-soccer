@@ -4596,3 +4596,18 @@
 .round-export-capture .round-award-public>span{color:#9c783d!important}
 .round-export-capture .round-award-public-placeholder{background:#e8d8b9!important;color:#70421f!important}
 .round-export-capture .round-public-standings{background:#f5ead7!important;border-color:#d8c39d!important}
+
+/* ROUND vintage paper background — visual layer only; page content/layout stays unchanged. */
+html, body { min-height: 100%; }
+body {
+  background-color: #eee4d2;
+  background-image: url('/round-vintage-background.png');
+  background-position: center top;
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-attachment: fixed;
+}
+.home-page, .directory-page { background: transparent; }
+@media (max-width: 760px) {
+  body { background-attachment: scroll; background-size: 100% auto; }
+}
