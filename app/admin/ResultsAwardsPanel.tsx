@@ -16,6 +16,10 @@ const AWARDS = [
 ];
 const emptyAward = (category: string): Award => ({ category, winner_name: '', photo_url: '', winner_stat: '' });
 const keyName = (value: string) => value.trim().toLocaleLowerCase('id-ID').replace(/\s+/g, ' ');
+const sortPlayerRows = (rows: PlayerStat[]) => [...rows].sort((a, b) => {
+  const roleOrder = (a.role === 'goalkeeper' ? 0 : 1) - (b.role === 'goalkeeper' ? 0 : 1);
+  return roleOrder || a.player_name.trim().localeCompare(b.player_name.trim(), 'id', { sensitivity: 'base' });
+});
 
 export default function ResultsAwardsPanel({ events }: { events: EventOption[] }) {
   const [eventId, setEventId] = useState('');
@@ -55,7 +59,7 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
         // Preserve existing historical rows if a participant was removed from the active roster.
         const rosterNames = new Set(roster.map((item) => keyName(item.player_name)));
         const legacy = savedStats.filter((item) => !rosterNames.has(keyName(item.player_name)));
-        setPlayerStats([...roster, ...legacy.map((item) => ({ ...item, saves: item.saves || 0, role: 'player' }))]);
+        setPlayerStats(sortPlayerRows([...roster, ...legacy.map((item) => ({ ...item, saves: item.saves || 0, role: 'player' }))]));
         setAwards([...AWARDS.map((definition) => {
           const award = data.awards?.find((entry: Award) => entry.category === definition.category);
           return award ? { ...award, winner_stat: award.winner_stat || '' } : emptyAward(definition.category);

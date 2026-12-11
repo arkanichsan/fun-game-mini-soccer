@@ -3684,3 +3684,15 @@
  .round-player-stats .round-player-identity input,.round-player-stats .round-player-row>label:not(.round-player-active) input{min-height:42px;padding:8px 7px;font-size:11px}
  .round-player-stats .round-player-active{font-size:8px}
 }
+
+
+/* Player Statistics: center attendance controls vertically against the stat inputs. */
+.round-player-stats .round-player-row{align-items:center}
+.round-player-stats .round-player-active{align-self:center;justify-content:center}
+.round-player-stats .round-player-row>label:not(.round-player-active){align-self:center}
+
+/* Final attendance alignment: checkbox center matches the vertical center of each numeric input. */
+.round-player-stats .round-player-row{align-items:start}
+.round-player-stats .round-player-row>label:not(.round-player-active){align-self:start}
+.round-player-stats .round-player-active{align-self:start;min-height:0!important;margin-top:30px!important;justify-content:flex-start}
+@media(max-width:760px){.round-player-stats .round-player-active{margin-top:29px!important}}
