@@ -4662,3 +4662,30 @@ body {
 .directory-page .directory-section-heading {
   filter: drop-shadow(0 4px 5px rgba(74, 51, 27, 0.10));
 }
+
+/* ROUND deeper card elevation — firmer contact shadow and longer warm cast shadow. */
+.home-page .home-section-card,
+.home-page .home-featured-event,
+.home-page .home-history-card,
+.home-page .round-home-card,
+.home-page .round-home-alltime .round-home-card,
+.home-page .round-home-awards .round-home-card,
+.event-shell .event-hero,
+.event-shell .panel,
+.event-shell .join-card,
+.event-shell .side-note,
+.directory-page .directory-event-card,
+.directory-page .directory-history-card,
+.directory-page .directory-section-heading,
+.directory-page .directory-heading-card {
+  box-shadow: 0 3px 6px rgba(48, 31, 14, 0.22),
+              0 10px 18px rgba(48, 31, 14, 0.22),
+              0 22px 38px rgba(48, 31, 14, 0.20),
+              0 36px 58px rgba(48, 31, 14, 0.14) !important;
+}
+
+.home-page .home-section-heading,
+.home-page .round-home-heading,
+.directory-page .directory-section-heading {
+  filter: drop-shadow(0 5px 7px rgba(48, 31, 14, 0.18));
+}
