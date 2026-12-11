@@ -90,7 +90,7 @@ export default function HomeRecapSections() {
         {champion && <div className="round-champion-banner">
           {champion.photo_url ? <button type="button" className="round-photo-trigger round-champion-photo-trigger" onClick={() => openPhoto(champion.photo_url!, `Winning team ${champion.winner_name}`)} aria-label={`View full photo of ${champion.winner_name}`}><img src={champion.photo_url} alt={`Winning team ${champion.winner_name}`}/><span className="round-photo-hint">View photo</span></button> : <div className="round-champion-placeholder"><AppIcon name="trophy" size={42}/><span>CHAMPION</span></div> }
           <div className="round-champion-fade"/>
-          <div className="round-champion-caption"><small><AppIcon name="crown" size={15}/> CHAMPION</small><strong>{champion.winner_name}</strong><button type="button" className="round-share-award-trigger" onClick={() => setShareAward({ title: 'Champion', name: teamLabel[champion.winner_name] || champion.winner_name, stat: data.recap?.event.title || '', photo: champion.photo_url || null })}><AppIcon name="share-2" size={13}/> Share Award</button></div>
+          <div className="round-champion-caption"><small><AppIcon name="crown" size={15}/> CHAMPION</small><strong>{champion.winner_name}</strong><button type="button" className="round-share-award-trigger" onClick={() => setShareAward({ title: 'Champion', name: teamLabel[champion.winner_name] || champion.winner_name, stat: data.recap?.event.title || '', photo: champion.photo_url || null })}><AppIcon name="share-2" size={13}/> Share</button></div>
         </div>}
         <div className="round-award-public-grid">
           {awardMeta.map((meta) => {
@@ -100,7 +100,7 @@ export default function HomeRecapSections() {
               {award?.photo_url ? <button type="button" className="round-award-public-photo round-photo-trigger" onClick={() => openPhoto(award.photo_url!, award.winner_name)} aria-label={`View full photo of ${award.winner_name}`}><img src={award.photo_url} alt={award.winner_name}/><span className="round-photo-hint">View photo</span></button> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
               <strong>{award?.winner_name || 'To be announced'}</strong>
               {award?.winner_stat && <span>{/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat}</span>}
-              {award?.winner_name && <button type="button" className="round-share-award-trigger" onClick={() => setShareAward({ title: meta.title === 'Top Assists' ? 'Top Assist' : meta.title, name: award.winner_name, stat: award.winner_stat ? (/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat) : '', photo: award.photo_url || null })}><AppIcon name="share-2" size={13}/> Share Award</button>}
+              {award?.winner_name && <button type="button" className="round-share-award-trigger" onClick={() => setShareAward({ title: meta.title === 'Top Assists' ? 'Top Assist' : meta.title, name: award.winner_name, stat: award.winner_stat ? (/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat) : '', photo: award.photo_url || null })}><AppIcon name="share-2" size={13}/> Share</button>}
             </article>;
           })}
         </div>
@@ -140,7 +140,7 @@ export default function HomeRecapSections() {
     </section>}
     {shareAward && <div className="round-share-award-backdrop" role="dialog" aria-modal="true" aria-label="Share award poster" onClick={() => !shareBusy && setShareAward(null)}>
       <div className="round-share-award-dialog" onClick={(event) => event.stopPropagation()}>
-        <div className="round-share-award-dialog-head"><strong>Share Award</strong><button type="button" onClick={() => setShareAward(null)} aria-label="Close">×</button></div>
+        <div className="round-share-award-dialog-head"><strong>Share</strong><button type="button" onClick={() => setShareAward(null)} aria-label="Close">×</button></div>
         <div className="round-award-story-poster" ref={awardPosterRef}>
           <div className="round-award-story-top"><img src="/round-logo.svg" alt="ROUND"/><span>{data.recap?.event.title || 'ROUND COMMUNITY'}</span></div>
           <div className="round-award-story-photo">{shareAward.photo ? <img src={shareAward.photo} alt={shareAward.name}/> : <div className="round-award-story-photo-empty">ROUND</div>}</div>

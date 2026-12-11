@@ -4263,3 +4263,9 @@
 .round-champion-caption .round-share-award-trigger{position:absolute;right:0;bottom:0;margin:0;pointer-events:auto}
 .round-award-public .round-share-award-trigger{margin-top:8px}
 
+/* Desktop: lower the champion title and push Share toward the banner edge. */
+@media (min-width: 769px){
+  .round-champion-caption{padding-bottom:22px}
+  .round-champion-caption .round-share-award-trigger{right:-24px}
+}
+
