@@ -3710,3 +3710,33 @@
 .round-home-alltime-standing.is-leader .round-home-alltime-rank{background:#a3e635;color:#17382c}
 .round-home-alltime-standing.is-leader>span{color:#17382c;font-weight:900}
 @media(max-width:380px){.round-home-alltime-standings{padding:9px 7px}.round-home-alltime-standing{grid-template-columns:16px minmax(0,1fr) auto;gap:4px}.round-home-alltime-standing>span{font-size:8px}.round-home-alltime-standing>strong{font-size:8px}}
+
+
+/* Emerald Luxury detail: subtle champagne diagonal corner lines on the two public leader cards. */
+.round-home-alltime .round-alltime-row{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.round-home-alltime .round-alltime-row::after{
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:clamp(58px,18vw,92px);
+  height:clamp(52px,15vw,78px);
+  border-top-right-radius:inherit;
+  background:
+    linear-gradient(135deg,transparent 0 48%,rgba(196,157,75,.10) 48.5% 50%,transparent 50.5%),
+    repeating-linear-gradient(135deg,transparent 0 11px,rgba(196,157,75,.17) 12px 14px,transparent 15px 24px);
+  opacity:.9;
+  pointer-events:none;
+  z-index:0;
+}
+.round-home-alltime .round-alltime-row>*{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:380px){
+  .round-home-alltime .round-alltime-row::after{width:54px;height:48px}
+}
