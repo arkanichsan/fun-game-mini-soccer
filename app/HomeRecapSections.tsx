@@ -35,11 +35,45 @@ export default function HomeRecapSections() {
   const eventCardRef = useRef<HTMLDivElement>(null);
   const captureEventCard = async () => {
     if (!eventCardRef.current) return null;
-    return toPng(eventCardRef.current, {
+    const cardImageUrl = await toPng(eventCardRef.current, {
       pixelRatio: 2,
       cacheBust: true,
       filter: (node) => !(node instanceof HTMLElement && (node.classList.contains('round-share-event-trigger') || node.classList.contains('round-share-award-trigger'))),
     });
+    const image = new Image();
+    image.src = cardImageUrl;
+    await new Promise<void>((resolve, reject) => {
+      image.onload = () => resolve();
+      image.onerror = () => reject(new Error('Unable to load captured event card'));
+    });
+
+    // Instagram Stories uses a fixed 9:16 canvas. Fit the complete card inside it.
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1920;
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Canvas is unavailable');
+
+    const background = context.createLinearGradient(0, 0, 1080, 1920);
+    background.addColorStop(0, '#244333');
+    background.addColorStop(0.55, '#183326');
+    background.addColorStop(1, '#10251d');
+    context.fillStyle = background;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+
+    const padding = 42;
+    const scale = Math.min((canvas.width - padding * 2) / image.width, (canvas.height - padding * 2) / image.height);
+    const width = image.width * scale;
+    const height = image.height * scale;
+    const x = (canvas.width - width) / 2;
+    const y = (canvas.height - height) / 2;
+    context.save();
+    context.shadowColor = 'rgba(0,0,0,.28)';
+    context.shadowBlur = 30;
+    context.shadowOffsetY = 12;
+    context.drawImage(image, x, y, width, height);
+    context.restore();
+    return canvas.toDataURL('image/png');
   };
   const openEventShare = async () => {
     setShareEvent(true);
