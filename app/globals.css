@@ -3577,3 +3577,7 @@
 @media(max-width:480px){
   .round-award-public-photo{height:clamp(68px,21vw,112px)}
 }
+
+
+/* Keep individual award portraits crisp; fade is reserved for the champion hero. */
+.round-award-public-photo span{display:none!important}
