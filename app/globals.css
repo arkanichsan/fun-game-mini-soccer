@@ -4694,3 +4694,11 @@ body {
 .directory-page .directory-history-card {
   box-shadow: none !important;
 }
+
+/* Event History cards are secondary tiles on both homepage and directory. */
+.home-page .home-history-card,
+.home-page .home-history-card:hover,
+.directory-page .directory-history-card,
+.directory-page .directory-history-card:hover {
+  box-shadow: none !important;
+}
