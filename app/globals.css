@@ -4007,3 +4007,19 @@
 }
 .round-home-alltime .round-home-alltime-standing>span{color:#294735!important}
 .round-home-alltime .round-home-alltime-standing>strong{color:#806438!important}
+
+
+/* Award Previous Event: emerald category/name typography with champagne achievement numbers. */
+.round-home-awards .round-award-public-label b{
+  color:#214735!important;
+}
+.round-home-awards .round-award-public-label svg{
+  color:#786344!important;
+}
+.round-home-awards .round-award-public>strong{
+  color:#214735!important;
+}
+.round-home-awards .round-award-public>span{
+  color:#B58A45!important;
+  font-weight:800!important;
+}
