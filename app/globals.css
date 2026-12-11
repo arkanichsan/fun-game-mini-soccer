@@ -4482,3 +4482,11 @@
 .round-champion-caption small svg{stroke:#e4c27b;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
 .round-champion-caption strong{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:clamp(29px,7.2vw,42px);font-style:italic;font-weight:1000;letter-spacing:.8px;line-height:.94;color:#f3dfb0;-webkit-text-stroke:.35px rgba(255,255,255,.32);text-shadow:0 3px 0 rgba(73,43,16,.65),0 5px 14px rgba(0,0,0,.75);transform:skewX(-3deg)}
 
+
+/* Champion-only celebration accents: keep player faces and the central photo unobstructed. */
+.round-champion-confetti{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.72;background-image:radial-gradient(circle at 5% 18%,rgba(232,197,119,.95) 0 1.4px,transparent 2px),radial-gradient(circle at 11% 34%,rgba(232,197,119,.8) 0 1px,transparent 1.8px),radial-gradient(circle at 18% 12%,rgba(255,232,177,.8) 0 1px,transparent 1.8px),radial-gradient(circle at 94% 16%,rgba(232,197,119,.95) 0 1.4px,transparent 2px),radial-gradient(circle at 88% 30%,rgba(232,197,119,.8) 0 1px,transparent 1.8px),radial-gradient(circle at 82% 10%,rgba(255,232,177,.8) 0 1px,transparent 1.8px),radial-gradient(circle at 3% 65%,rgba(232,197,119,.65) 0 1px,transparent 1.8px),radial-gradient(circle at 97% 62%,rgba(232,197,119,.65) 0 1px,transparent 1.8px)}
+.round-champion-caption{z-index:3}
+.round-champion-caption strong{position:relative}
+.round-champion-caption strong:before,.round-champion-caption strong:after{position:absolute;top:50%;color:#d9b66f;font-family:Georgia,serif;font-size:.72em;font-style:normal;font-weight:400;line-height:1;text-shadow:0 2px 5px rgba(0,0,0,.8);opacity:.9}
+.round-champion-caption strong:before{content:'❧';right:100%;margin-right:8px;transform:translateY(-50%) rotate(-24deg)}
+.round-champion-caption strong:after{content:'❧';left:100%;margin-left:8px;transform:translateY(-50%) scaleX(-1) rotate(-24deg)}
