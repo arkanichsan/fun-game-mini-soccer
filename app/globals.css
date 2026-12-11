@@ -4436,3 +4436,42 @@
 @media(max-width:380px){
   .round-home-alltime .round-alltime-hero{aspect-ratio:.78/1!important}
 }
+
+/* Champagne-gold frame for Previous Event individual awardee portraits. */
+.round-home-awards .round-award-public-photo{
+  border:2px solid #c58b19!important;
+  border-radius:10px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 2px 6px rgba(122,86,29,.14)!important;
+  background:linear-gradient(145deg,#f3e4bf,#e8d5a9)!important;
+}
+.round-home-awards .round-award-public-photo img{border-radius:7px}
+
+/* All-Time awardee caption: plain white text over a stronger lower photo fade. */
+.round-home-alltime .round-alltime-hero-caption{
+  gap:3px!important;
+  padding:48px 9px 15px!important;
+  background:linear-gradient(180deg,rgba(13,43,29,0) 0%,rgba(13,43,29,0) 34%,rgba(13,43,29,.28) 54%,rgba(13,43,29,.78) 78%,rgba(13,43,29,.96) 100%)!important;
+}
+.round-home-alltime .round-alltime-hero-caption .round-alltime-name{
+  color:#fff!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.55)!important;
+}
+.round-home-alltime .round-alltime-hero-caption .round-alltime-count{
+  display:block!important;
+  width:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#fff!important;
+  font-size:clamp(12px,3.2vw,15px)!important;
+  font-weight:800!important;
+  line-height:1.2!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.8),0 2px 7px rgba(0,0,0,.55)!important;
+  box-shadow:none!important;
+}
+@media(max-width:380px){
+  .round-home-alltime .round-alltime-hero-caption{gap:2px!important;padding:42px 7px 12px!important}
+}

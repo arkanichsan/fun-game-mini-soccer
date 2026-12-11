@@ -219,7 +219,7 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
               {leader ? <div className="round-alltime-leader-edit">
                 {photoMatches ? <img src={savedPhoto.photo_url} alt={leader.player_name}/> : <span className="round-alltime-photo-placeholder"><AppIcon name="user-round" size={25}/></span>}
                 <div><b>{leader.player_name}</b><small>RANK #1 · {leader[group.field]} {group.unit}</small></div>
-                <label className="round-alltime-upload">{photoMatches ? 'Change Photo' : 'Upload Photo'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 4/3, `All-Time ${group.title} · ${leader.player_name}`, `alltime:${group.type}`)}/></label>
+                <label className="round-alltime-upload">{photoMatches ? 'Change Photo' : 'Upload Photo'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 0.78, `All-Time ${group.title} · ${leader.player_name}`, `alltime:${group.type}`)}/></label>
               </div> : <p className="muted">No leader data yet.</p>}
               <div className="round-alltime-admin-standings"><div className="round-alltime-admin-row round-alltime-admin-head"><b>#</b><span>Player</span><strong>{group.unit}</strong></div>
                 {group.rows.map((player, index) => <div className="round-alltime-admin-row" key={keyName(player.player_name)}><b>{index + 1}</b><span>{player.player_name}</span><strong>{player[group.field]}</strong></div>)}
