@@ -56,7 +56,7 @@ export default function HomeRecapSections() {
             const award = data.recap?.awards.find((item) => item.category === meta.category);
             return <article className="round-award-public" key={meta.category}>
               <div className="round-award-public-label"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
-              {award?.photo_url ? <img src={award.photo_url} alt={award.winner_name}/> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
+              {award?.photo_url ? <div className="round-award-public-photo"><img src={award.photo_url} alt={award.winner_name}/><span aria-hidden="true"/></div> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
               <strong>{award?.winner_name || 'Belum ditentukan'}</strong>
               {award?.winner_stat && <span>{award.winner_stat}</span>}
             </article>;
