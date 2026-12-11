@@ -4743,3 +4743,11 @@ body {
   filter: none !important;
   padding: 0 !important;
 }
+
+/* ROUND navigation bars: soften only the two lower outer corners. */
+.home-header,
+.site-page-header,
+.admin-head {
+  border-bottom-left-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
