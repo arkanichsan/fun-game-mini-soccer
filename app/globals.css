@@ -3740,3 +3740,131 @@
 @media(max-width:380px){
   .round-home-alltime .round-alltime-row::after{width:54px;height:48px}
 }
+
+
+/* ROUND Emerald Luxury — full visual treatment for public All-Time Statistics. */
+.round-home-alltime .round-home-card{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border:1px solid rgba(193,170,112,.38)!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.96) 0%,rgba(255,255,255,0) 42%),
+    radial-gradient(ellipse at 100% 100%,rgba(191,216,157,.28) 0%,rgba(191,216,157,0) 48%),
+    linear-gradient(145deg,#fbfcf2 0%,#f0f5e5 48%,#e7efda 100%)!important;
+  box-shadow:0 18px 42px rgba(43,70,39,.11),0 3px 9px rgba(183,155,94,.09),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.round-home-alltime .round-home-card::before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  z-index:-1;
+  border:1px solid rgba(255,255,255,.62);
+  border-radius:inherit;
+  pointer-events:none;
+}
+.round-home-alltime .round-home-heading{position:relative;z-index:1}
+.round-home-alltime .round-heading-icon{
+  background:linear-gradient(145deg,#214b38 0%,#102e23 100%)!important;
+  color:#f5f8ed!important;
+  border:1px solid rgba(206,181,123,.52);
+  box-shadow:0 5px 13px rgba(17,54,37,.2),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.round-home-alltime .round-home-title h2{
+  color:#173b2b;
+  text-shadow:0 1px 0 rgba(255,255,255,.75);
+  letter-spacing:-.45px;
+}
+.round-home-alltime .round-home-title p{color:#748273}
+.round-home-alltime .round-alltime-row{
+  border:1px solid rgba(193,170,112,.42)!important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.94) 0%,rgba(255,255,255,0) 43%),
+    linear-gradient(155deg,#fffef8 0%,#f5f7e9 52%,#eaf1df 100%)!important;
+  box-shadow:0 9px 22px rgba(50,75,42,.085),0 2px 5px rgba(171,146,91,.07),inset 0 1px 0 #fff!important;
+}
+.round-home-alltime .round-alltime-row::before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  z-index:0;
+  border:1px solid rgba(255,255,255,.78);
+  border-radius:12px;
+  pointer-events:none;
+}
+.round-home-alltime .round-alltime-icon{
+  background:linear-gradient(145deg,#baf15d 0%,#8ed52d 48%,#6eaa2a 100%)!important;
+  color:#153b2b!important;
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 4px 10px rgba(103,151,43,.2),inset 0 1px 0 rgba(255,255,255,.62);
+}
+.round-home-alltime .round-alltime-card-head>b{
+  color:#244b35;
+  letter-spacing:1.05px;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+.round-home-alltime .round-alltime-photo,
+.round-home-alltime .round-alltime-avatar{
+  border:2px solid rgba(255,255,255,.96);
+  border-radius:13px;
+  box-shadow:0 7px 17px rgba(25,49,35,.16),0 0 0 1px rgba(190,164,103,.32);
+}
+.round-home-alltime .round-alltime-count{
+  color:#28633a!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.9);
+  letter-spacing:-1px;
+}
+.round-home-alltime .round-alltime-count small{
+  color:#99753b;
+  letter-spacing:0;
+}
+.round-home-alltime .round-alltime-name{
+  border-top:1px solid rgba(185,166,119,.34)!important;
+  color:#173b2b!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.85);
+}
+.round-home-alltime .round-home-alltime-standings{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(191,170,119,.43);
+  border-radius:13px;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 56%),
+    linear-gradient(145deg,rgba(255,255,250,.96),rgba(239,245,229,.94));
+  box-shadow:0 4px 11px rgba(50,75,42,.06),inset 0 1px 0 #fff;
+}
+.round-home-alltime .round-home-alltime-standings h3{
+  color:#987641;
+  letter-spacing:1px;
+  font-size:8px;
+  text-shadow:0 1px 0 #fff;
+}
+.round-home-alltime .round-home-alltime-standing{
+  border-top:1px solid rgba(185,174,143,.25);
+}
+.round-home-alltime .round-home-alltime-standing .round-home-alltime-rank{
+  width:20px;
+  height:20px;
+  background:linear-gradient(145deg,#e5eddf,#d5e2cd);
+  color:#60775d;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+}
+/* Medal finishes: gold leader, silver second and third, muted green for the rest. */
+.round-home-alltime .round-home-alltime-standing.is-leader .round-home-alltime-rank{
+  background:linear-gradient(145deg,#f5dfa0 0%,#d9b66c 54%,#b98b3f 100%);
+  color:#553d19;
+  border:1px solid rgba(168,126,50,.42);
+  box-shadow:0 2px 7px rgba(171,132,58,.2),inset 0 1px 0 rgba(255,255,255,.72);
+}
+.round-home-alltime .round-home-alltime-standing:nth-child(3) .round-home-alltime-rank,
+.round-home-alltime .round-home-alltime-standing:nth-child(4) .round-home-alltime-rank{
+  background:linear-gradient(145deg,#f4f5f1 0%,#d7ddd8 55%,#b8c2bb 100%);
+  color:#536158;
+  border:1px solid rgba(133,147,137,.32);
+}
+.round-home-alltime .round-home-alltime-standing>span{color:#294735}
+.round-home-alltime .round-home-alltime-standing>strong{color:#527344}
+@media(max-width:380px){
+  .round-home-alltime .round-home-card{box-shadow:0 12px 28px rgba(43,70,39,.1),inset 0 1px 0 rgba(255,255,255,.95)!important}
+  .round-home-alltime .round-alltime-row{box-shadow:0 6px 15px rgba(50,75,42,.075),inset 0 1px 0 #fff!important}
+}
