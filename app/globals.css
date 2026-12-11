@@ -4609,5 +4609,5 @@ body {
 }
 .home-page, .directory-page { background: transparent; }
 @media (max-width: 760px) {
-  body { background-attachment: scroll; background-size: 100% auto; }
+  body { background-attachment: fixed; background-size: 100% auto; }
 }
