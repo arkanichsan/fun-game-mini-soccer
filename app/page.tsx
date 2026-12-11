@@ -237,8 +237,8 @@ export default function Home() {
 
         <section className="home-section home-history" id="history" data-reveal="section">
           <div className="home-section-card">
-            <div className="home-section-heading">
-              <div><span className="home-eyebrow">PAST MATCHES</span><h2>Event History</h2><p>Highlights from previous matches.</p></div>
+            <div className="home-section-heading round-home-heading">
+              <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="history" size={22}/></span><div><h2>Event History</h2><p>Highlights from previous matches.</p></div></div>
               <a href="/event?tab=history">View All <span>→</span></a>
             </div>
             {loading ? <div className="home-state">Loading event history...</div> : history.length ? (
