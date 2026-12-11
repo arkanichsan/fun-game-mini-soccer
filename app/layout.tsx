@@ -12,14 +12,14 @@ export const metadata: Metadata = {
     title: 'ROUND',
   },
   icons: {
-    icon: '/icons/icon.svg?v=round-brand-2',
-    shortcut: '/icons/icon.svg?v=round-brand-2',
-    apple: '/icons/icon.svg?v=round-brand-2',
+    icon: '/icons/icon.svg?v=round-brand-3',
+    shortcut: '/icons/icon.svg?v=round-brand-3',
+    apple: '/icons/icon.svg?v=round-brand-3',
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#182E26',
+  themeColor: '#F4EDDA',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
