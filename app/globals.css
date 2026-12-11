@@ -4475,3 +4475,10 @@
 @media(max-width:380px){
   .round-home-alltime .round-alltime-hero-caption{gap:2px!important;padding:42px 7px 12px!important}
 }
+
+/* Athletic Championship typography for the winning team name. */
+.round-champion-caption{gap:5px}
+.round-champion-caption small{align-items:center;color:#f0d69a;font-size:10px;font-weight:1000;letter-spacing:2.2px;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+.round-champion-caption small svg{stroke:#e4c27b;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.round-champion-caption strong{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:clamp(29px,7.2vw,42px);font-style:italic;font-weight:1000;letter-spacing:.8px;line-height:.94;color:#f3dfb0;-webkit-text-stroke:.35px rgba(255,255,255,.32);text-shadow:0 3px 0 rgba(73,43,16,.65),0 5px 14px rgba(0,0,0,.75);transform:skewX(-3deg)}
+
