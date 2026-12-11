@@ -4634,3 +4634,31 @@ body {
 .home-section-card .home-section-heading {
   text-shadow: none;
 }
+
+
+/* ROUND card depth pass — stronger visible elevation on all public-page card surfaces. */
+.home-page .home-section-card,
+.home-page .home-featured-event,
+.home-page .home-history-card,
+.home-page .round-home-card,
+.home-page .round-home-alltime .round-home-card,
+.home-page .round-home-awards .round-home-card,
+.event-shell .event-hero,
+.event-shell .panel,
+.event-shell .join-card,
+.event-shell .side-note,
+.directory-page .directory-event-card,
+.directory-page .directory-history-card,
+.directory-page .directory-section-heading,
+.directory-page .directory-heading-card {
+  box-shadow: 0 2px 4px rgba(74, 51, 27, 0.10),
+              0 8px 16px rgba(74, 51, 27, 0.12),
+              0 18px 34px rgba(74, 51, 27, 0.10) !important;
+}
+
+/* Card-like title/header surfaces on the homepage and event directory. */
+.home-page .home-section-heading,
+.home-page .round-home-heading,
+.directory-page .directory-section-heading {
+  filter: drop-shadow(0 4px 5px rgba(74, 51, 27, 0.10));
+}
