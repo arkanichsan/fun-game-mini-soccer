@@ -135,16 +135,6 @@ export default function EventDirectoryPage() {
             </button>
           </div>
 
-          {activeTab === 'ongoing' && (
-            <div className="directory-section-heading" data-reveal="heading">
-              <div>
-                <span className="directory-eyebrow">UPCOMING MATCHES</span>
-                <h2>ONGOING EVENT</h2>
-                <p>Events currently open for registration.</p>
-              </div>
-            </div>
-          )}
-
           {loading ? (
             <div className="directory-empty"><span className="loading-dot" /> LOADING EVENTS...</div>
           ) : error ? (
