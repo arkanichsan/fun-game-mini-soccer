@@ -3447,10 +3447,10 @@
 .round-heading-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:11px;background:#17382c;color:#fff}
 .round-heading-icon svg{stroke:#fff}
 .round-event-badge{display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border-radius:99px;background:#edf5e6;color:#345a37;font-size:9px;font-weight:900;white-space:nowrap}
-.round-champion-banner{position:relative;height:clamp(155px,45vw,235px);overflow:hidden;border-radius:14px;background:#17382c}
-.round-champion-banner>img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.round-champion-placeholder{height:100%;display:flex;align-items:center;justify-content:center;gap:10px;color:#d6f5b2;font-weight:900}
-.round-champion-fade{position:absolute;inset:35% 0 0;background:linear-gradient(180deg,rgba(15,45,31,0),rgba(15,45,31,.92))}
+.round-champion-banner{position:relative;height:clamp(155px,45vw,235px);overflow:hidden;border-radius:14px;background:#70421f}
+.round-champion-banner>img{width:100%;height:100%;object-fit:cover;object-position:center 35%;-webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 100%);mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 100%)}
+.round-champion-placeholder{height:100%;display:flex;align-items:center;justify-content:center;gap:10px;color:#f0dfc9;font-weight:900}
+.round-champion-fade{display:none}
 .round-champion-caption{position:absolute;right:12px;bottom:12px;left:12px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;text-align:center}
 .round-champion-caption small{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:1px}
 .round-champion-caption strong{font-size:clamp(21px,6vw,32px);font-weight:1000;line-height:1;text-transform:uppercase}
