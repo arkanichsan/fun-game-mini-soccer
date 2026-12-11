@@ -4766,3 +4766,9 @@ body {
 .home-history .round-heading-icon svg {
   stroke: #fff !important;
 }
+
+/* Keep Event History action at the same vertical center as its icon/title group. */
+.home-history .home-section-heading > a {
+  align-self: center !important;
+  margin-top: 0 !important;
+}
