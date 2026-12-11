@@ -4772,3 +4772,9 @@ body {
   align-self: center !important;
   margin-top: 0 !important;
 }
+
+/* Match the homepage masthead's lower corners to the softer Event-page header. */
+.home-header {
+  border-bottom-left-radius: 28px !important;
+  border-bottom-right-radius: 28px !important;
+}
