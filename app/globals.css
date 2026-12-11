@@ -4611,3 +4611,26 @@ body {
 @media (max-width: 760px) {
   body { background-attachment: fixed; background-size: 100% auto; }
 }
+
+
+/* ROUND public pages: consistent soft elevated vintage-paper card treatment. */
+.home-section-card,
+.round-home-card,
+.panel,
+.join-card,
+.directory-event-card,
+.directory-history-card,
+.home-history-card,
+.event-admin-card,
+.event-status-card,
+.event-hero,
+.hero {
+  box-shadow: 0 3px 7px rgba(82, 61, 35, 0.055),
+              0 12px 26px rgba(82, 61, 35, 0.095),
+              0 1px 2px rgba(82, 61, 35, 0.06);
+}
+
+/* Keep nested content surfaces subtle so the main cards retain the depth hierarchy. */
+.home-section-card .home-section-heading {
+  text-shadow: none;
+}
