@@ -4023,3 +4023,22 @@
   color:#B58A45!important;
   font-weight:800!important;
 }
+
+
+/* All-Time medal colors: #1 gold, #2 silver, #3 muted green, remaining ranks sage. */
+.round-home-alltime .round-home-alltime-standing:nth-child(3) .round-home-alltime-rank{
+  background:linear-gradient(145deg,#f7f8f5 0%,#dce1dc 55%,#bfc9c1 100%)!important;
+  color:#536158!important;
+  border:1px solid rgba(130,145,134,.42)!important;
+}
+.round-home-alltime .round-home-alltime-standing:nth-child(4) .round-home-alltime-rank{
+  background:linear-gradient(145deg,#e4eddb 0%,#cbdcc1 58%,#b5c9a9 100%)!important;
+  color:#456442!important;
+  border:1px solid rgba(116,139,104,.38)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82)!important;
+}
+.round-home-alltime .round-home-alltime-standing:nth-child(n+5) .round-home-alltime-rank{
+  background:linear-gradient(145deg,#edf2e8 0%,#dce7d4 100%)!important;
+  color:#5b7354!important;
+  border:1px solid rgba(116,139,104,.24)!important;
+}
