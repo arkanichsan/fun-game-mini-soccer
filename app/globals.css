@@ -4689,3 +4689,8 @@ body {
 .directory-page .directory-section-heading {
   filter: drop-shadow(0 5px 7px rgba(48, 31, 14, 0.18));
 }
+
+/* History event tiles are secondary content, not elevated primary cards. */
+.directory-page .directory-history-card {
+  box-shadow: none !important;
+}
