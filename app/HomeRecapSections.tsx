@@ -44,7 +44,7 @@ export default function HomeRecapSections() {
     {data.recap && <section className="home-section round-home-awards" data-reveal="section">
       <div className="home-section-card round-home-card">
         <div className="home-section-heading round-home-heading">
-          <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="trophy" size={22}/></span><div><h2>Award Previous Event</h2><p>Winners and full results from the latest event.</p></div></div>
+          <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="trophy" size={22}/></span><div><h2>Previous Event Awards</h2><p>Winners and full results from the latest event.</p></div></div>
           <span className="round-event-badge"><AppIcon name="calendar" size={14}/>{data.recap.event.title}</span>
         </div>
         {champion && <div className="round-champion-banner">
