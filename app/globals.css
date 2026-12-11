@@ -4259,13 +4259,12 @@
 .round-award-story-footer span:last-child{max-width:68%;text-align:right;font-size:clamp(5px,1.35vw,7px);letter-spacing:.35px;line-height:1.35}
 
 /* Champion share action sits in the banner corner, clear of player faces. */
-.round-champion-caption{padding-bottom:38px;pointer-events:none}
+.round-champion-caption{padding-bottom:0;pointer-events:none}
 .round-champion-caption .round-share-award-trigger{position:absolute;right:0;bottom:0;margin:0;pointer-events:auto}
 .round-award-public .round-share-award-trigger{margin-top:8px}
 
 /* Desktop: lower the champion title and push Share toward the banner edge. */
 @media (min-width: 769px){
-  .round-champion-caption{padding-bottom:22px}
   .round-champion-caption .round-share-award-trigger{right:-24px}
 }
 
