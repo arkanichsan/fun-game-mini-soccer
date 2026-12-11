@@ -192,7 +192,7 @@ export default function Home() {
         <section className="home-section home-upcoming" id="upcoming" data-reveal="section">
           <div className="home-section-card">
             <div className="home-section-heading">
-              <div><h2>Upcoming Matches</h2></div>
+              <div><h2>Upcoming Matches</h2><p>Find your next game and join the match.</p></div>
               <a href="/event">View All Events <span>→</span></a>
             </div>
             {loading ? <div className="home-state">Loading event...</div> : error ? <div className="home-state">{error}</div> : featured ? (
