@@ -2313,13 +2313,13 @@
   }
 }
 @media(max-width:760px){
-  .home-featured-image .home-artwork-shade{
-    background:linear-gradient(180deg,
-      rgba(9,25,19,0) 38%,
-      rgba(24,46,38,.12) 57%,
-      rgba(24,46,38,.72) 83%,
-      #182E26 100%);
+  /* Let the venue photo fade naturally into the existing card surface. */
+  .home-featured-image .home-event-artwork{background:#182E26}
+  .home-featured-image .home-event-artwork img{
+    -webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,0) 100%);
   }
+  .home-featured-image .home-artwork-shade{display:none}
 }
 
 /* Dark-green primary homepage header, matching the featured event card. */
