@@ -58,12 +58,12 @@ export default function HomeRecapSections() {
   ];
   const hasAllTime = !!(data.allTime.topScorer || data.allTime.topAssist);
   const gallery = [
-    ...(champion?.photo_url ? [{ src: champion.photo_url, alt: `Winning team ${champion.winner_name}`, caption: `Champion • ${champion.winner_name}` }] : []),
+    ...(champion?.photo_url ? [{ src: champion.photo_url, alt: `Winning team ${champion.winner_name}`, title: `Champion • ${teamLabel[champion.winner_name] || champion.winner_name}`, subtitle: data.recap?.event.title || '' }] : []),
     ...awardMeta.flatMap((meta) => {
       const award = data.recap?.awards.find((item) => item.category === meta.category);
-      return award?.photo_url ? [{ src: award.photo_url, alt: award.winner_name, caption: `${meta.title} • ${award.winner_name}${award.winner_stat ? ` • ${award.winner_stat} ${meta.unit}` : ''}` }] : [];
+      return award?.photo_url ? [{ src: award.photo_url, alt: award.winner_name, title: award.winner_name, subtitle: `${meta.title === 'Top Assists' ? 'Top Assist' : meta.title}${award.winner_stat ? ` • ${/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat}` : ''}` }] : [];
     }),
-    ...leaders.flatMap((leader) => leader.stat?.photo_url ? [{ src: leader.stat.photo_url, alt: leader.stat.player_name, caption: `${leader.title} • ${leader.stat.player_name} • ${leader.count} ${leader.unit}` }] : []),
+    ...leaders.flatMap((leader) => leader.stat?.photo_url ? [{ src: leader.stat.photo_url, alt: leader.stat.player_name, title: leader.stat.player_name, subtitle: `${leader.title} • ${leader.count} ${leader.unit}` }] : []),
   ];
   const openPhoto = (src: string, alt: string) => {
     const index = gallery.findIndex((photo) => photo.src === src && photo.alt === alt);
@@ -139,7 +139,7 @@ export default function HomeRecapSections() {
       {gallery.length > 1 && <button type="button" className="round-photo-lightbox-nav is-prev" onClick={(event) => { event.stopPropagation(); setActivePhotoIndex((activePhotoIndex! - 1 + gallery.length) % gallery.length); }} aria-label="Previous photo">‹</button>}
       <div className="round-photo-lightbox-content" onClick={(event) => event.stopPropagation()}>
         <img key={activePhoto.src} src={activePhoto.src} alt={activePhoto.alt}/>
-        <div className="round-photo-lightbox-caption"><strong>{activePhoto.alt}</strong><span>{activePhoto.caption}</span></div>
+        <div className="round-photo-lightbox-caption"><strong>{activePhoto.title}</strong><span>{activePhoto.subtitle}</span></div>
       </div>
       {gallery.length > 1 && <button type="button" className="round-photo-lightbox-nav is-next" onClick={(event) => { event.stopPropagation(); setActivePhotoIndex((activePhotoIndex! + 1) % gallery.length); }} aria-label="Next photo">›</button>}
     </div>}
