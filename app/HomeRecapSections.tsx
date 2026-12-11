@@ -80,9 +80,10 @@ export default function HomeRecapSections() {
         </div>
         <div className="round-alltime-list">
           {leaders.map((leader) => leader.stat && <article className="round-alltime-row" key={leader.category}>
-            <span className="round-alltime-icon"><AppIcon name={leader.icon} size={23}/></span>
-            <div className="round-alltime-label"><b>{leader.title}</b><small>{leader.category === 'top_scorer' ? 'Pencetak gol terbanyak sepanjang event.' : 'Pemberi assist terbanyak sepanjang event.'}</small></div>
-            <div className="round-alltime-player">{leader.stat.photo_url ? <img src={leader.stat.photo_url} alt={leader.stat.player_name}/> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={26}/></span>}<div><b>{leader.stat.player_name}</b><strong>{leader.count} <small>{leader.unit}</small></strong></div></div>
+            <div className="round-alltime-card-head"><span className="round-alltime-icon"><AppIcon name={leader.icon} size={21}/></span><b>{leader.category === 'top_scorer' ? 'TOP SCORER' : 'TOP ASSIST'}</b></div>
+            {leader.stat.photo_url ? <img className="round-alltime-photo" src={leader.stat.photo_url} alt={leader.stat.player_name}/> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={34}/></span>}
+            <strong className="round-alltime-count">{leader.count}<small>{leader.unit}</small></strong>
+            <b className="round-alltime-name">{leader.stat.player_name}</b>
           </article>)}
         </div>
       </div>

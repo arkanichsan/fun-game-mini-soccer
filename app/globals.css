@@ -3581,3 +3581,17 @@
 
 /* Keep individual award portraits crisp; fade is reserved for the champion hero. */
 .round-award-public-photo span{display:none!important}
+
+
+/* All-Time Statistics: side-by-side player leaderboard cards with photo-first hierarchy. */
+.round-home-alltime .round-alltime-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.round-home-alltime .round-alltime-row{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:9px;min-height:0;padding:11px;border:1px solid #dce9d2;border-radius:16px;background:linear-gradient(155deg,#fafff4 0%,#edf6e5 100%);box-shadow:0 4px 12px rgba(47,85,38,.045)}
+.round-home-alltime .round-alltime-card-head{display:flex;align-items:center;gap:8px;min-height:34px}
+.round-home-alltime .round-alltime-icon{width:32px;height:32px;flex:0 0 32px;border-radius:10px}
+.round-home-alltime .round-alltime-card-head>b{color:#315b36;font-size:10px;font-weight:900;letter-spacing:.8px}
+.round-home-alltime .round-alltime-photo,.round-home-alltime .round-alltime-avatar{display:grid;width:100%;height:auto;aspect-ratio:4/3;flex:none;align-self:stretch;object-fit:cover;object-position:center 25%;border-radius:11px;background:#dcebd2;color:#64825d}
+.round-home-alltime .round-alltime-avatar{place-items:center}
+.round-home-alltime .round-alltime-count{display:flex;align-items:baseline;gap:6px;color:#397a28;font-size:clamp(28px,7vw,38px);font-weight:1000;line-height:1}
+.round-home-alltime .round-alltime-count small{font-size:11px;font-weight:800}
+.round-home-alltime .round-alltime-name{padding-top:8px;border-top:1px solid #dce8d4;color:#17382c;font-size:12px;font-weight:900;overflow-wrap:anywhere}
+@media(max-width:380px){.round-home-alltime .round-alltime-list{gap:8px}.round-home-alltime .round-alltime-row{padding:8px}.round-home-alltime .round-alltime-card-head{gap:6px}.round-home-alltime .round-alltime-card-head>b{font-size:9px}}
