@@ -4286,3 +4286,108 @@
   padding-top:0!important;
   margin-top:0!important;
 }
+
+/* All-Time awardee hero: photo, player name and stat badge form one unified card. */
+.round-home-alltime .round-alltime-hero{
+  position:relative;
+  width:100%;
+  aspect-ratio:1.18/1;
+  overflow:hidden;
+  isolation:isolate;
+  border:2px solid #c58b19;
+  border-radius:19px;
+  background:#173b2b;
+  box-shadow:0 5px 13px rgba(79,58,25,.13),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.round-home-alltime .round-alltime-hero .round-alltime-photo-trigger{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  padding:0;
+  overflow:hidden;
+  border:0!important;
+  border-radius:0!important;
+  background:#173b2b;
+  box-shadow:none!important;
+}
+.round-home-alltime .round-alltime-hero .round-alltime-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+  border:0!important;
+  border-radius:0!important;
+  object-fit:cover;
+  object-position:center 25%;
+  box-shadow:none!important;
+}
+.round-home-alltime .round-alltime-hero .round-alltime-avatar{
+  position:absolute;
+  inset:0;
+  display:grid;
+  width:100%;
+  height:100%;
+  place-items:center;
+  border:0!important;
+  border-radius:0!important;
+  background:linear-gradient(145deg,#315b43,#153827);
+  color:#f5edda;
+}
+.round-home-alltime .round-alltime-hero-caption{
+  position:absolute;
+  z-index:2;
+  inset:auto 0 0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  padding:34px 10px 13px;
+  background:linear-gradient(180deg,rgba(13,43,29,0) 0%,rgba(13,43,29,.78) 38%,#123b29 100%);
+  pointer-events:none;
+}
+.round-home-alltime .round-alltime-hero-caption .round-alltime-name{
+  width:100%;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  color:#fffdf4!important;
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(17px,4.4vw,23px);
+  font-weight:800;
+  line-height:1.08;
+  letter-spacing:-.35px;
+  text-align:center;
+  text-shadow:0 1px 5px rgba(0,0,0,.24);
+}
+.round-home-alltime .round-alltime-hero-caption .round-alltime-count{
+  display:inline-flex;
+  width:auto;
+  max-width:100%;
+  min-height:34px;
+  align-items:center;
+  justify-content:center;
+  margin:0;
+  padding:6px 15px;
+  border:2px solid #c58b19!important;
+  border-radius:999px;
+  background:linear-gradient(145deg,#f3e4bf 0%,#e8d5a9 100%)!important;
+  color:#68421f!important;
+  font-family:'DM Sans',sans-serif;
+  font-size:clamp(12px,3.2vw,15px);
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:0;
+  text-shadow:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.82),0 2px 5px rgba(0,0,0,.12)!important;
+  white-space:normal;
+}
+.round-home-alltime .round-alltime-hero .round-photo-hint{z-index:3}
+@media(max-width:380px){
+  .round-home-alltime .round-alltime-hero{border-radius:15px}
+  .round-home-alltime .round-alltime-hero-caption{gap:6px;padding:28px 7px 10px}
+  .round-home-alltime .round-alltime-hero-caption .round-alltime-name{font-size:16px}
+  .round-home-alltime .round-alltime-hero-caption .round-alltime-count{min-height:30px;padding:5px 11px;font-size:11px}
+}
