@@ -3645,3 +3645,24 @@
 .round-player-stats .round-player-row{grid-template-columns:minmax(0,1fr) 90px 90px auto}
 .round-player-stats .round-player-active{align-self:end;min-height:40px;justify-content:center}
 @media(max-width:760px){.round-player-stats .round-player-row{grid-template-columns:minmax(0,1fr) 60px 60px auto}}
+
+
+/* All-time leader portrait controls and full player standings in admin. */
+.round-alltime-ranking{min-width:0;padding:16px;border:1px solid #e3e9e0;border-radius:14px;background:#fbfcf9}
+.round-alltime-ranking h4{margin:0 0 14px;color:#61745f;font-size:11px;letter-spacing:1.2px}
+.round-alltime-leader-edit{display:flex;align-items:center;gap:12px;padding:11px;margin-bottom:12px;border:1px solid #e5ebe2;border-radius:11px;background:#fff}
+.round-alltime-leader-edit>img,.round-alltime-photo-placeholder{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;overflow:hidden;border-radius:9px;background:#edf3e9;color:#7c907d;object-fit:cover}
+.round-alltime-leader-edit>div{display:flex;min-width:0;flex:1;flex-direction:column;gap:5px}
+.round-alltime-leader-edit>div b{overflow-wrap:anywhere;color:#20382a;font-size:13px}
+.round-alltime-leader-edit>div small{color:#839084;font-size:9px;font-weight:800;letter-spacing:.6px}
+.round-alltime-upload{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;padding:9px 11px;border-radius:8px;background:#e5f1df;color:#315b3d;font-size:10px;font-weight:800;cursor:pointer}
+.round-alltime-upload input{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0}
+.round-alltime-admin-standings{overflow:hidden;border:1px solid #e8ede6;border-radius:10px;background:#fff}
+.round-alltime-admin-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px 11px;border-bottom:1px solid #eef1ec;font-size:11px}
+.round-alltime-admin-row:last-child{border-bottom:0}
+.round-alltime-admin-row>b{color:#9a8a57}
+.round-alltime-admin-row>span{min-width:0;overflow-wrap:anywhere;color:#293b30;font-weight:700}
+.round-alltime-admin-row>strong{color:#52745a;font-size:11px;white-space:nowrap}
+.round-alltime-admin-head{background:#f6f8f4;color:#829084;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}
+.round-alltime-admin-head>b,.round-alltime-admin-head>strong{color:#829084}
+@media(max-width:640px){.round-alltime-admin-grid{grid-template-columns:1fr}.round-alltime-leader-edit{gap:8px;padding:9px}.round-alltime-leader-edit>img,.round-alltime-photo-placeholder{width:48px;height:48px;flex-basis:48px}.round-alltime-upload{padding:8px;font-size:9px}}

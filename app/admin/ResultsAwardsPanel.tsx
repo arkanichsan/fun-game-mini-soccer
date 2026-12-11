@@ -30,9 +30,13 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
   const [error, setError] = useState('');
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'success' | 'error'>('idle');
   const [allTime, setAllTime] = useState<{ topScorers: Leader[]; topAssists: Leader[] }>({ topScorers: [], topAssists: [] });
+  const [allTimePhotos, setAllTimePhotos] = useState<Record<string, { player_name: string; photo_url: string }>>({});
   const [crop, setCrop] = useState<{ file: File; ratio: number; title: string; target: string } | null>(null);
 
   useEffect(() => { if (!eventId && events.length) setEventId(events[0].id); }, [events, eventId]);
+  useEffect(() => {
+    fetch('/api/admin/all-time-leaders', { cache: 'no-store' }).then(async (r) => { const d = await r.json(); if (!r.ok) throw new Error(d.error || 'Gagal memuat foto All-Time.'); return d; }).then((d) => setAllTimePhotos(Object.fromEntries((d.photos || []).map((p: any) => [p.leader_type, { player_name: p.player_name, photo_url: p.photo_url }])))).catch((e) => setError(e instanceof Error ? e.message : 'Gagal memuat foto All-Time.'));
+  }, []);
   useEffect(() => {
     if (!eventId) return;
     let active = true;
@@ -93,6 +97,15 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
     const data = await response.json();
     if (!response.ok || !data.urls?.[0]) throw new Error(data.error || 'Upload foto gagal.');
     if (target.startsWith('award:')) updateAward(target.slice(6), { photo_url: data.urls[0] });
+    if (target.startsWith('alltime:')) {
+      const leaderType = target.slice(8);
+      const leader = leaderType === 'top_scorer' ? allTime.topScorers[0] : allTime.topAssists[0];
+      if (!leader) throw new Error('Belum ada pemain yang memimpin kategori ini.');
+      const response = await fetch('/api/admin/all-time-leaders', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ leader_type: leaderType, player_name: leader.player_name, photo_url: data.urls[0] }) });
+      const saved = await response.json();
+      if (!response.ok) throw new Error(saved.error || 'Gagal menyimpan foto All-Time.');
+      setAllTimePhotos((current) => ({ ...current, [leaderType]: { player_name: leader.player_name, photo_url: data.urls[0] } }));
+    }
     setMessage('Foto berhasil diproses dan diunggah sebagai WebP.');
   }
   async function handleCropSave(file: File) {
@@ -188,8 +201,25 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
       </section>
 
       <section className="round-admin-box round-alltime-admin"><div className="round-box-heading"><div><AppIcon name="chart-no-axes-column-increasing" size={19}/><h3>All-Time Statistics</h3></div><small>Akumulasi event yang sudah dipublikasikan</small></div>
-        <div className="round-alltime-admin-grid"><div><h4>ALL-TIME TOP SCORER</h4>{allTime.topScorers.length ? allTime.topScorers.map((p, i) => <div className="round-alltime-admin-row" key={keyName(p.player_name)}><b>{i + 1}</b><span>{p.player_name}</span><strong>{p.goals} Gol</strong></div>) : <p className="muted">Belum ada data.</p>}</div>
-        <div><h4>ALL-TIME TOP ASSIST</h4>{allTime.topAssists.length ? allTime.topAssists.map((p, i) => <div className="round-alltime-admin-row" key={keyName(p.player_name)}><b>{i + 1}</b><span>{p.player_name}</span><strong>{p.assists} Assist</strong></div>) : <p className="muted">Belum ada data.</p>}</div></div>
+        <p className="muted">Standings pemain berdasarkan total gol dan assist dari seluruh event yang sudah dipublikasikan. Foto pemimpin tiap kategori dikelola terpisah dari award per event.</p>
+        <div className="round-alltime-admin-grid">
+          {[{ type: 'top_scorer', title: 'ALL-TIME TOP SCORER', rows: allTime.topScorers, field: 'goals' as const, unit: 'Gol' }, { type: 'top_assist', title: 'ALL-TIME TOP ASSIST', rows: allTime.topAssists, field: 'assists' as const, unit: 'Assist' }].map((group) => {
+            const leader = group.rows[0];
+            const savedPhoto = allTimePhotos[group.type];
+            const photoMatches = !!leader && !!savedPhoto && keyName(savedPhoto.player_name) === keyName(leader.player_name);
+            return <div className="round-alltime-ranking" key={group.type}>
+              <h4>{group.title}</h4>
+              {leader ? <div className="round-alltime-leader-edit">
+                {photoMatches ? <img src={savedPhoto.photo_url} alt={leader.player_name}/> : <span className="round-alltime-photo-placeholder"><AppIcon name="user-round" size={25}/></span>}
+                <div><b>{leader.player_name}</b><small>PERINGKAT 1 · {leader[group.field]} {group.unit}</small></div>
+                <label className="round-alltime-upload">{photoMatches ? 'Ganti Foto' : 'Upload Foto'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 4/3, `All-Time ${group.title} · ${leader.player_name}`, `alltime:${group.type}`)}/></label>
+              </div> : <p className="muted">Belum ada data pemimpin.</p>}
+              <div className="round-alltime-admin-standings"><div className="round-alltime-admin-row round-alltime-admin-head"><b>#</b><span>Player</span><strong>{group.unit}</strong></div>
+                {group.rows.map((player, index) => <div className="round-alltime-admin-row" key={keyName(player.player_name)}><b>{index + 1}</b><span>{player.player_name}</span><strong>{player[group.field]}</strong></div>)}
+              </div>
+            </div>;
+          })}
+        </div>
       </section>
 
       <div className="round-admin-actions"><div className={`round-save-status ${saveState}`}>{saveState === 'saving' ? 'Menyimpan...' : saveState === 'success' ? message : saveState === 'error' ? error : published ? 'Event sudah dipublikasikan. Simpan akan memperbarui laman publik.' : 'Draft belum dipublikasikan.'}</div><button type="button" className="round-save" disabled={saving} onClick={() => save(published)}>{saving ? 'Menyimpan...' : 'Simpan Perubahan'}</button><button type="button" className="round-publish" disabled={saving} onClick={() => save(true)}>{saving ? 'Memproses...' : published ? 'Simpan & Update Laman Publik' : 'Publish Hasil'}</button></div>

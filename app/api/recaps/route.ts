@@ -32,19 +32,24 @@ export async function GET() {
     existing.goals += Number(stat.goals) || 0; existing.assists += Number(stat.assists) || 0; if (stat.photo_url) existing.photo_url = stat.photo_url; totals.set(key, existing);
   }
   const players = Array.from(totals.values());
-  // Prefer the event-award portrait for the current all-time leader; player-stat photos remain a fallback.
-  let publishedAwards: any[] = [];
-  if (eventIds.length) {
-    const { data, error } = await supabase.from('event_awards').select('category,winner_name,photo_url,event_id').in('event_id', eventIds);
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-    publishedAwards = data || [];
-  }
   const topScorer = [...players].filter((p) => p.goals > 0).sort((a, b) => b.goals - a.goals || a.player_name.localeCompare(b.player_name))[0] || null;
   const topAssist = [...players].filter((p) => p.assists > 0).sort((a, b) => b.assists - a.assists || a.player_name.localeCompare(b.player_name))[0] || null;
-  for (const [leader, category] of [[topScorer, 'top_scorer'], [topAssist, 'top_assist']] as const) {
-    if (!leader) continue;
-    const awardPhoto = publishedAwards.find((award) => award.category === category && String(award.winner_name).trim().toLocaleLowerCase('id-ID') === leader.player_name.trim().toLocaleLowerCase('id-ID') && award.photo_url)?.photo_url;
-    if (awardPhoto) leader.photo_url = awardPhoto;
+  const { data: leaderPhotos, error: leaderPhotoError } = await supabase.from('all_time_leader_photos').select('leader_type,player_name,photo_url');
+  if (leaderPhotoError && leaderPhotoError.code !== '42P01') return NextResponse.json({ error: leaderPhotoError.message }, { status: 500 });
+  if (!leaderPhotoError) {
+    for (const [leader, type] of [[topScorer, 'top_scorer'], [topAssist, 'top_assist']] as const) {
+      if (!leader) continue;
+      const saved = (leaderPhotos || []).find((photo: any) => photo.leader_type === type && String(photo.player_name).trim().toLocaleLowerCase('id-ID').replace(/\\s+/g, ' ') === leader.player_name.trim().toLocaleLowerCase('id-ID').replace(/\\s+/g, ' '));
+      leader.photo_url = saved?.photo_url || null;
+    }
+  } else {
+    // Keep the existing homepage functional until the one-time SQL migration is applied.
+    const { data: oldAwards } = await supabase.from('event_awards').select('category,winner_name,photo_url').in('event_id', eventIds);
+    for (const [leader, type] of [[topScorer, 'top_scorer'], [topAssist, 'top_assist']] as const) {
+      if (!leader) continue;
+      const oldPhoto = (oldAwards || []).find((award: any) => award.category === type && String(award.winner_name).trim().toLocaleLowerCase('id-ID') === leader.player_name.trim().toLocaleLowerCase('id-ID'))?.photo_url;
+      leader.photo_url = oldPhoto || null;
+    }
   }
   const allTime = { topScorer, topAssist };
   if (!published?.length) return NextResponse.json({ recap: null, allTime }, { headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate' } });
