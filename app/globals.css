@@ -4223,3 +4223,34 @@
   .round-photo-lightbox,.round-photo-lightbox-content,.round-photo-lightbox.is-closing .round-photo-lightbox-content{animation-duration:.01ms!important}
   .round-photo-trigger img,.round-photo-hint{transition:none!important}
 }
+
+/* ROUND award sharing: 9:16 Story poster and responsive preview. */
+.round-share-award-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding:7px 10px;border:1px solid #d9c49b;border-radius:8px;background:#f7efdf;color:#70421f;font:800 9px 'DM Sans',sans-serif;cursor:pointer}
+.round-share-award-trigger:hover{background:#efe0c2}
+.round-champion-caption .round-share-award-trigger{margin-top:5px;border-color:rgba(255,255,255,.5);background:rgba(20,48,35,.82);color:#f7e8c4}
+.round-share-award-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;overflow:auto;padding:18px;background:rgba(7,20,14,.82);backdrop-filter:blur(10px)}
+.round-share-award-dialog{width:min(100%,430px);max-height:calc(100dvh - 36px);display:flex;flex-direction:column;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:#10291f;box-shadow:0 24px 80px rgba(0,0,0,.4);overflow:auto}
+.round-share-award-dialog-head{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:13px;font-weight:800}
+.round-share-award-dialog-head button{width:32px;height:32px;border:0;border-radius:50%;background:#254536;color:#fff;font-size:23px;cursor:pointer}
+.round-award-story-poster{position:relative;isolation:isolate;width:min(100%,360px);aspect-ratio:9/16;align-self:center;overflow:hidden;display:flex;flex-direction:column;padding:7% 7% 5%;color:#f8f1df;background:radial-gradient(ellipse at 50% 43%,#28543d 0%,#123524 48%,#09271c 100%);font-family:'DM Sans',sans-serif}
+.round-award-story-poster:before,.round-award-story-poster:after{content:'';position:absolute;z-index:-1;width:120%;height:22%;border:1px solid rgba(205,169,95,.38);transform:rotate(-34deg);pointer-events:none}
+.round-award-story-poster:before{top:1%;left:-52%;background:linear-gradient(90deg,transparent,rgba(198,163,91,.13),transparent)}
+.round-award-story-poster:after{right:-55%;bottom:3%;background:linear-gradient(90deg,transparent,rgba(198,163,91,.16),transparent)}
+.round-award-story-top{height:13%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;flex:none}
+.round-award-story-top img{width:39%;height:58%;object-fit:contain;filter:brightness(0) invert(1)}
+.round-award-story-top span{font-size:clamp(7px,2.1vw,10px);font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#e9d7ad;text-align:center}
+.round-award-story-photo{height:46%;flex:none;overflow:hidden;border:1px solid rgba(224,190,119,.6);border-radius:10px;background:linear-gradient(140deg,#345c42,#10291f);box-shadow:0 12px 25px rgba(0,0,0,.24)}
+.round-award-story-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.round-award-story-photo-empty{height:100%;display:grid;place-items:center;color:#c6a767;font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;letter-spacing:5px}
+.round-award-story-content{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3% 0}
+.round-award-story-kicker{color:#e7c77f;font-size:clamp(6px,1.8vw,9px);font-weight:900;letter-spacing:2px}
+.round-award-story-content h2{margin:5px 0 0;color:#f5e8c8;font-family:'Barlow Condensed',sans-serif;font-size:clamp(24px,7vw,39px);font-weight:900;line-height:.92;letter-spacing:.5px;text-transform:uppercase}
+.round-award-story-divider{width:75%;margin:7px 0;color:#d6b36e;font-size:17px;text-align:center}
+.round-award-story-name{max-width:100%;color:#fff8e8;font-family:'Barlow Condensed',sans-serif;font-size:clamp(25px,8vw,43px);font-weight:900;line-height:.95;text-transform:uppercase;overflow-wrap:anywhere}
+.round-award-story-stat{margin-top:9px;padding:7px 22px;background:linear-gradient(100deg,#b98b43,#f1d99c,#b98b43);color:#173626;font-family:'Barlow Condensed',sans-serif;font-size:clamp(15px,4.8vw,23px);font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.round-award-story-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:4%;border-top:1px solid rgba(218,184,112,.5);color:#e9dfc7;font-size:clamp(6px,1.7vw,8px);font-weight:800;letter-spacing:1.3px}
+.round-share-award-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.round-share-award-actions button{min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #c5a365;border-radius:10px;background:#e6c985;color:#173626;font:900 12px 'DM Sans',sans-serif;cursor:pointer}
+.round-share-award-actions button+button{background:#244735;border-color:#476d52;color:#fff}
+.round-share-award-actions button:disabled{opacity:.55;cursor:wait}
+@media(max-width:480px){.round-share-award-dialog{width:min(100%,360px);padding:9px}.round-share-award-backdrop{padding:10px}.round-award-story-poster{width:min(100%,330px)}}
