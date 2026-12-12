@@ -5322,3 +5322,10 @@ body {
   outline-offset: -3px;
   border-radius: inherit;
 }
+
+/* Featured event: remove the darker left-side color band so the full card reads as one surface. */
+.home-page .home-featured-event {
+  background-color: #102f25 !important;
+  background-image: none !important;
+  border-left-color: #102f25 !important;
+}
