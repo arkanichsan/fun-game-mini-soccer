@@ -552,7 +552,7 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: '50%',
-    background: '#d8f58a',
+    background: '#b8df55',
     color: '#24451f',
     fontSize: 14,
     fontWeight: 900,
