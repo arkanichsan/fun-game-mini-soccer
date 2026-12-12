@@ -3213,6 +3213,11 @@
   .site-page-home-link,.admin-head-home{min-width:0;min-height:0;height:auto;padding:9px 11px;border-radius:10px;font-size:10px;}
 }
 
+/* Keep the admin drawer below the sticky masthead so its first action is never covered. */
+.admin-menu-backdrop { top:78px; height:calc(100dvh - 78px); }
+.admin-side-menu { padding-top:16px; }
+.admin-side-menu > .admin-side-create { margin-top:8px; }
+
 /* Shared sticky masthead system: Event and Admin follow the homepage palette and scroll transition. */
 .site-page-header,.admin-head{
   position:sticky;top:0;z-index:100;
@@ -4851,3 +4856,11 @@ body {
   box-shadow: 0 7px 18px rgba(18,43,31,.10) !important;
 }
 .home-header.is-scrolled .round-brand-logo { filter: none; }
+
+/* Admin drawer starts directly below the sticky 78px desktop / 64px mobile header. */
+.admin-menu-backdrop { top:78px; height:calc(100dvh - 78px); }
+.admin-side-menu { padding-top:16px; }
+.admin-side-menu > .admin-side-create { margin-top:8px; }
+@media(max-width:760px) {
+  .admin-menu-backdrop { top:64px; height:calc(100dvh - 64px); }
+}
