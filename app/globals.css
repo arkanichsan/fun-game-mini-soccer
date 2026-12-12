@@ -5329,3 +5329,8 @@ body {
   background-image: none !important;
   border-left-color: #102f25 !important;
 }
+
+/* Keep the homepage footer visually separated from the Event History card. */
+.home-page .home-history {
+  padding-bottom: 36px;
+}
