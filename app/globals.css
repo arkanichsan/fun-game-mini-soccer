@@ -5080,3 +5080,16 @@ body {
 .directory-page .directory-history-card:hover {
   box-shadow: none !important;
 }
+
+/* All-Time Statistics prototype: stronger physical lift with a defined lower edge. */
+.home-page .round-home-alltime > .round-home-card,
+.home-page .round-home-alltime > .round-home-card:hover {
+  box-shadow:
+    0 2px 3px rgba(64, 52, 34, .10),
+    0 8px 0 -3px rgba(139, 116, 75, .18),
+    0 14px 20px rgba(64, 52, 34, .13),
+    0 26px 34px rgba(64, 52, 34, .075),
+    inset 0 1px 0 rgba(255, 255, 255, .98) !important;
+  border-color: rgba(143, 119, 79, .28) !important;
+  transform: none !important;
+}
