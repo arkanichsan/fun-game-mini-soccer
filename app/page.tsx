@@ -182,9 +182,8 @@ export default function Home() {
 
         <section className="home-hero" data-reveal="hero">
           <div className="home-hero-copy">
-            <span className="home-eyebrow">MATCHDAY • EVENT</span>
-            <h1>FUN GAME<br /><em>MINI SOCCER</em></h1>
-            <p>Find your next match, explore previous events, and sign up to play.</p>
+            <h1>WHERE PEOPLE<br /><em>COME TOGETHER</em></h1>
+            <p>Discover activities, meet new people, and create meaningful experiences.</p>
           </div>
           <div className="home-hero-watermark" aria-hidden="true"><AppIcon name="ball" size={150} /></div>
         </section>
