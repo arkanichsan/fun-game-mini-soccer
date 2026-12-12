@@ -3586,6 +3586,11 @@
 }
 .round-home-alltime .round-alltime-icon{background:#a3e635;color:#17382c}
 
+/* Top Defender tackle count: highlight the field itself instead of a separate label. */
+.round-award-stat-field{display:block;margin-top:10px}
+.round-award-stat-input{width:100%;min-height:54px;padding:0 16px!important;border:1.5px solid #c7a45e!important;border-radius:12px!important;background:linear-gradient(145deg,#fff9e9,#f4e7c8)!important;color:#70421f!important;font-weight:800!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 6px rgba(112,66,31,.08)!important}
+.round-award-stat-input::placeholder{color:#9a7740!important;font-size:12px;font-weight:900;letter-spacing:.8px;opacity:1}
+
 /* ROUND brand mark: white on forest navigation, green after the light transition. */
 .round-brand-logo{display:block;width:115px;height:auto;max-height:44px;object-fit:contain;filter:brightness(0) invert(1);transition:filter .28s ease}
 .home-header.is-scrolled .round-brand-logo,.site-page-header.is-scrolled .round-brand-logo,.admin-head.is-scrolled .round-brand-logo{filter:none}
