@@ -4864,3 +4864,57 @@ body {
 @media(max-width:760px) {
   .admin-menu-backdrop { top:64px; height:calc(100dvh - 64px); }
 }
+
+/* ROUND Soft Editorial Elevation — quiet depth for primary cards across the app. */
+.home-page .home-section-card,
+.home-page .home-featured-event,
+.home-page .round-home-card,
+.home-page .round-home-alltime,
+.home-page .round-home-awards,
+.directory-page .directory-event-card,
+.event-shell .event-hero,
+.event-shell > .panel,
+.event-shell > .join-card,
+.event-shell > .side-note,
+.register-shell .register-card,
+.register-page .register-card,
+.admin-page .admin-card,
+.admin-page .admin-panel,
+.admin-page .admin-section-card,
+.admin-dashboard .admin-card,
+.admin-dashboard .admin-panel {
+  box-shadow:
+    0 4px 12px rgba(16, 24, 40, 0.06),
+    0 2px 4px rgba(16, 40, 24, 0.04) !important;
+  border: 1px solid rgba(16, 40, 24, 0.04) !important;
+}
+
+/* Avoid exaggerated hover lift: the depth should remain calm and consistent. */
+.home-page .home-section-card:hover,
+.home-page .home-featured-event:hover,
+.home-page .round-home-card:hover,
+.home-page .round-home-alltime:hover,
+.home-page .round-home-awards:hover,
+.directory-page .directory-event-card:hover,
+.event-shell .event-hero:hover,
+.event-shell > .panel:hover,
+.event-shell > .join-card:hover,
+.register-shell .register-card:hover,
+.register-page .register-card:hover,
+.admin-page .admin-card:hover,
+.admin-page .admin-panel:hover,
+.admin-page .admin-section-card:hover,
+.admin-dashboard .admin-card:hover,
+.admin-dashboard .admin-panel:hover {
+  box-shadow:
+    0 5px 14px rgba(16, 24, 40, 0.07),
+    0 2px 5px rgba(16, 40, 24, 0.045) !important;
+}
+
+/* Inner cards are secondary surfaces: keep them flat or use their existing inset treatment. */
+.home-page .home-history-card,
+.home-page .home-history-card:hover,
+.directory-page .directory-history-card,
+.directory-page .directory-history-card:hover {
+  box-shadow: none !important;
+}
