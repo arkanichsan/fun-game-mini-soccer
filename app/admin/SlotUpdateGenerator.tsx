@@ -454,7 +454,7 @@ const styles: Record<string, React.CSSProperties> = {
     margin: '0 auto',
     padding: '30px 40px 26px',
     backgroundColor: '#eee4d2',
-    backgroundImage: 'url(/round-vintage-background.png)',
+    backgroundImage: 'url(/round-vintage-background.webp)',
     backgroundSize: 'cover',
     backgroundPosition: 'center center',
     backgroundRepeat: 'no-repeat',
