@@ -700,7 +700,6 @@ export default function AdminPage() {
       {logged && adminMenuOpen && (
         <div className="admin-menu-backdrop" onClick={() => setAdminMenuOpen(false)}>
           <nav className="admin-side-menu" aria-label="Admin menu" onClick={(event) => event.stopPropagation()}>
-            <div className="admin-side-brand"><img className="round-brand-logo" src="/round-logo.svg" alt="ROUND" /></div>
             <button type="button" className="admin-side-create" onClick={() => { setActiveSection('create'); setShowCreateForm(true); setCreated(''); setAdminMenuOpen(false); }}>+ <span>Create Event</span></button>
             <div className="admin-side-caption">ADMIN MENU</div>
             <button type="button" className={activeSection === 'events' ? "active" : ""} onClick={() => { setActiveSection('events'); setShowCreateForm(false); setAdminMenuOpen(false); }}> <span className="admin-nav-icon"><AdminActionIcon name="calendar" /></span> Active Events</button>
