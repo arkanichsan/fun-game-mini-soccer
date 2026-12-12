@@ -263,17 +263,6 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             </div>
           </header>
 
-          <section style={styles.totalSection}>
-            <div style={styles.totalNumber}>
-              {totalRegistered}/{totalCapacity}
-            </div>
-            <div style={styles.totalLabel}>
-              TOTAL
-              <br />
-              REGISTERED
-            </div>
-          </section>
-
           <section style={styles.rosterSection}>
             <div style={styles.playerColumn}>
               <div style={styles.rosterHeading}>
@@ -389,13 +378,13 @@ const styles: Record<string, React.CSSProperties> = {
   },
   sectionHeader: { marginBottom: 20 },
   eyebrow: {
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: 800,
     letterSpacing: 2,
     color: '#829087',
   },
   sectionTitle: { fontSize: 25, margin: '8px 0', fontWeight: 800 },
-  description: { fontSize: 13, color: '#7c8780', margin: 0 },
+  description: { fontSize: 16, color: '#7c8780', margin: 0 },
   controls: {
     display: 'flex',
     flexWrap: 'wrap',
@@ -407,7 +396,7 @@ const styles: Record<string, React.CSSProperties> = {
   label: {
     display: 'grid',
     gap: 8,
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: 800,
     letterSpacing: 1,
     flex: '1 1 220px',
@@ -419,7 +408,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: 8,
     background: '#fff',
     color: '#153b30',
-    fontSize: 13,
+    fontSize: 16,
   },
   buttonRow: { display: 'flex', flexWrap: 'wrap', gap: 8 },
   primaryButton: {
@@ -429,7 +418,7 @@ const styles: Record<string, React.CSSProperties> = {
     color: '#fff',
     padding: '12px 16px',
     fontWeight: 800,
-    fontSize: 13,
+    fontSize: 16,
   },
   secondaryButton: {
     border: '1px solid #dce3dc',
@@ -438,7 +427,7 @@ const styles: Record<string, React.CSSProperties> = {
     color: '#153b30',
     padding: '12px 16px',
     fontWeight: 800,
-    fontSize: 13,
+    fontSize: 16,
     cursor: 'pointer',
   },
   previewArea: {
@@ -481,14 +470,14 @@ const styles: Record<string, React.CSSProperties> = {
     letterSpacing: 3,
   },
   kicker: {
-    fontSize: 13,
+    fontSize: 16,
     fontWeight: 800,
     letterSpacing: 3,
     textTransform: 'uppercase',
   },
   posterTitle: {
     margin: '18px 0 9px',
-    fontSize: 72,
+    fontSize: 82,
     lineHeight: 0.98,
     fontWeight: 900,
     letterSpacing: -2.8,
@@ -496,20 +485,20 @@ const styles: Record<string, React.CSSProperties> = {
     textTransform: 'uppercase',
     whiteSpace: 'nowrap',
   },
-  dateText: { fontSize: 13, fontWeight: 800, letterSpacing: 2.2, marginTop: 10 },
+  dateText: { fontSize: 16, fontWeight: 800, letterSpacing: 2.2, marginTop: 10 },
   totalSection: {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
     gap: 22,
-    padding: '24px 0',
+    padding: '28px 0',
     borderBottom: '1px solid #b7c5bd',
   },
-  totalNumber: { fontSize: 72, lineHeight: 1, fontWeight: 900, letterSpacing: -2.5 },
+  totalNumber: { fontSize: 82, lineHeight: 1, fontWeight: 900, letterSpacing: -2.5 },
   totalLabel: {
     borderLeft: '1px solid #b7c5bd',
     paddingLeft: 20,
-    fontSize: 14,
+    fontSize: 16,
     fontWeight: 900,
     letterSpacing: 3,
     lineHeight: 1.5,
@@ -518,13 +507,13 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'grid',
     gridTemplateColumns: '1.65fr 1fr',
     gap: 18,
-    padding: '26px 0',
+    padding: '18px 0',
     borderBottom: '1px solid #b7c5bd',
   },
   playerColumn: { paddingRight: 16, borderRight: '1px solid #b7c5bd', minWidth: 0 },
   keeperColumn: { minWidth: 0 },
   waitingSection: {
-    padding: '20px 0',
+    padding: '22px 0',
     borderBottom: '1px solid #b7c5bd',
   },
   waitingHeader: {
@@ -537,7 +526,7 @@ const styles: Record<string, React.CSSProperties> = {
     background: '#123b2e',
     color: '#f4ead3',
     borderBottom: '2px solid #8ca34b',
-    fontSize: 14,
+    fontSize: 16,
     letterSpacing: 1,
   },
   waitingColumns: {
@@ -545,19 +534,19 @@ const styles: Record<string, React.CSSProperties> = {
     gridTemplateColumns: '1fr 1fr',
     gap: 18,
   },
-  waitingColumn: { display: 'grid', alignContent: 'start', gap: 5, minWidth: 0, fontSize: 10 },
+  waitingColumn: { display: 'grid', alignContent: 'start', gap: 7, minWidth: 0, fontSize: 14 },
   waitingRow: {
     display: 'flex',
     alignItems: 'center',
     gap: 7,
     minWidth: 0,
-    minHeight: 28,
+    minHeight: 36,
     borderBottom: '1px solid #edf0ec',
-    fontSize: 12,
+    fontSize: 14,
   },
   paymentCheck: {
-    width: 17,
-    height: 17,
+    width: 19,
+    height: 19,
     flexShrink: 0,
     display: 'inline-flex',
     alignItems: 'center',
@@ -565,7 +554,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: '50%',
     background: '#d8f58a',
     color: '#24451f',
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: 900,
     lineHeight: 1,
   },
@@ -575,10 +564,10 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 7,
     padding: '9px 0 14px',
     color: '#536253',
-    fontSize: 12,
+    fontSize: 14,
     fontWeight: 700,
   },
-  emptyWaiting: { color: '#89948d', fontSize: 12, padding: '5px 0' },
+  emptyWaiting: { color: '#89948d', fontSize: 14, padding: '5px 0' },
   rosterHeading: {
     display: 'flex',
     flexWrap: 'wrap',
@@ -590,7 +579,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderBottom: '2px solid #8ca34b',
     padding: '11px 13px',
     marginBottom: 9,
-    fontSize: 14,
+    fontSize: 16,
   },
   remainingBadge: {
     borderRadius: 20,
@@ -606,11 +595,11 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 8,
     alignItems: 'center',
     minWidth: 0,
-    minHeight: 28,
+    minHeight: 36,
     borderBottom: '1px solid #edf0ec',
-    fontSize: 13,
+    fontSize: 16,
   },
-  rosterNumber: { width: 20, flexShrink: 0, color: '#53665c', fontSize: 10 },
+  rosterNumber: { width: 26, flexShrink: 0, color: '#53665c', fontSize: 13 },
   rosterName: {
     minWidth: 0,
     fontWeight: 700,
@@ -622,7 +611,7 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'grid',
     gridTemplateColumns: '0.95fr 1.25fr 0.8fr',
     alignItems: 'stretch',
-    padding: '24px 0',
+    padding: '28px 0',
     borderBottom: '1px solid #b7c5bd',
     gap: 18,
   },
@@ -650,7 +639,7 @@ const styles: Record<string, React.CSSProperties> = {
     flexDirection: 'column',
     gap: 4,
     minWidth: 0,
-    fontSize: 13,
+    fontSize: 16,
     lineHeight: 1.35,
     overflowWrap: 'anywhere',
   },
