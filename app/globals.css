@@ -4918,3 +4918,49 @@ body {
 .directory-page .directory-history-card:hover {
   box-shadow: none !important;
 }
+
+/* Final specificity correction: override the earlier high-specificity shadow rules. */
+.home-page .home-section-card,
+.home-page .home-section-card:hover,
+.home-page .home-featured-event,
+.home-page .home-featured-event:hover,
+.home-page .round-home-awards .round-home-card,
+.home-page .round-home-awards .round-home-card:hover,
+.home-page .round-home-alltime .round-home-card,
+.home-page .round-home-alltime .round-home-card:hover,
+.home-page .round-home-alltime,
+.home-page .round-home-alltime:hover,
+.directory-page .directory-event-card,
+.directory-page .directory-event-card:hover,
+.event-shell .event-hero,
+.event-shell .event-hero:hover,
+.event-shell .panel,
+.event-shell .panel:hover,
+.event-shell .join-card,
+.event-shell .join-card:hover,
+.event-shell .side-note,
+.event-shell .side-note:hover,
+.register-shell .register-card,
+.register-shell .register-card:hover,
+.register-page .register-card,
+.register-page .register-card:hover,
+.admin-page .admin-card,
+.admin-page .admin-card:hover,
+.admin-page .admin-panel,
+.admin-page .admin-panel:hover,
+.admin-dashboard .admin-card,
+.admin-dashboard .admin-card:hover,
+.admin-dashboard .admin-panel,
+.admin-dashboard .admin-panel:hover {
+  box-shadow:
+    0 2px 5px rgba(67, 53, 34, 0.045),
+    0 7px 15px rgba(67, 53, 34, 0.055) !important;
+}
+
+/* Event History remains flat; only its outer section container carries a faint edge. */
+.home-page .home-history-card,
+.home-page .home-history-card:hover,
+.directory-page .directory-history-card,
+.directory-page .directory-history-card:hover {
+  box-shadow: none !important;
+}
