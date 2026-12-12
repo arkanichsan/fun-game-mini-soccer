@@ -5334,3 +5334,37 @@ body {
 .home-page .home-history {
   padding-bottom: 36px;
 }
+
+
+/* Admin login: remove the visible outer card so the form sits directly on the paper background. */
+.admin-shell {
+  min-height: 100dvh;
+}
+.admin-shell .admin-login,
+.admin-shell .admin-login:hover {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: clamp(48px, 12vh, 120px) auto 0 !important;
+}
+.admin-shell > .event-footer {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Keep the ROUND identity in the admin drawer, not beside the dashboard hamburger. */
+.admin-side-menu .admin-side-brand {
+  align-items: flex-start;
+  padding: 8px 14px 24px;
+  margin-bottom: 8px;
+}
+.admin-side-menu .admin-side-brand img {
+  display: block;
+  width: 142px;
+  max-width: 100%;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+
