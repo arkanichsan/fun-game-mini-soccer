@@ -5299,3 +5299,26 @@ body {
     0 10px 16px rgba(65,53,36,.095),
     0 20px 28px rgba(65,53,36,.06) !important;
 }
+
+/* Featured event: let the slot information sit directly on the dark card surface. */
+.home-page .home-slot-summary {
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 0;
+  padding: 13px 0;
+}
+
+/* Avoid a rectangular tap-focus artifact around the rounded event poster on touch devices. */
+.home-page .home-featured-image:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.home-page .home-featured-image {
+  border-radius: inherit;
+  overflow: hidden;
+}
+.home-page .home-featured-image:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -3px;
+  border-radius: inherit;
+}
