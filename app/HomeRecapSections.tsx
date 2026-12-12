@@ -257,10 +257,10 @@ export default function HomeRecapSections() {
             const award = data.recap?.awards.find((item) => item.category === meta.category);
             return <article className="round-award-public" key={meta.category}>
               <div className="round-award-public-label"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
-              <div className="round-award-photo-wrap">{award?.photo_url ? <button type="button" className="round-award-public-photo round-photo-trigger" onClick={() => openPhoto(award.photo_url!, award.winner_name)} aria-label={`View full photo of ${award.winner_name}`}><img src={award.photo_url} alt={award.winner_name}/><span className="round-photo-hint">View photo</span></button> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}</div>
+              {award?.photo_url ? <button type="button" className="round-award-public-photo round-photo-trigger" onClick={() => openPhoto(award.photo_url!, award.winner_name)} aria-label={`View full photo of ${award.winner_name}`}><img src={award.photo_url} alt={award.winner_name}/><span className="round-photo-hint">View photo</span></button> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
               <strong>{award?.winner_name || 'To be announced'}</strong>
-              {award?.winner_stat && <span className="round-award-stat-chip">{/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat}</span>}
-              {award?.winner_name && <button type="button" className="round-share-award-trigger round-award-share-button" onClick={() => setShareAward({ title: meta.title === 'Top Assists' ? 'Top Assist' : meta.title, name: award.winner_name, stat: award.winner_stat ? (/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat) : '', photo: award.photo_url || null })}><AppIcon name="share-2" size={13}/> Share</button>}
+              {award?.winner_stat && <span>{/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat}</span>}
+              {award?.winner_name && <button type="button" className="round-share-award-trigger" onClick={() => setShareAward({ title: meta.title === 'Top Assists' ? 'Top Assist' : meta.title, name: award.winner_name, stat: award.winner_stat ? (/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat) : '', photo: award.photo_url || null })}><AppIcon name="share-2" size={13}/> Share</button>}
             </article>;
           })}
         </div>
