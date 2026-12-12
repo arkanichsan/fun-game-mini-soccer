@@ -190,7 +190,7 @@ export default function EventDirectoryPage() {
                     </a>
                     <div className="history-info">
                       <a className="history-card-detail" href={`/event/${event.slug}`}>
-                        <span className="history-badge">{lifecycle === 'cancelled' ? 'CANCELLED' : '✓ SELESAI'}</span>
+                        <span className="history-badge">{lifecycle === 'cancelled' ? 'CANCELLED' : '<><AppIcon name="check" size={12} /> SELESAI</>'}</span>
                         <h3>{event.title}</h3>
                         <p><AppIcon name="calendar" size={15} /> {formatDate(event.event_date)}</p>
                         <p><AppIcon name="players" size={15} /> {filled} PARTICIPANTS</p>

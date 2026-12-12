@@ -1,6 +1,6 @@
 import {
   ArrowUpRight, Award, Banana, CalendarDays, Camera, ChartLine, ChartNoAxesColumnIncreasing, Check, ChevronDown,
-  CircleDot, Clock3, Crown, Droplets, ExternalLink, Flag, Folder, Footprints, History, Image, ImagePlus,
+  CircleDot, Clock3, Crown, Download, Droplets, ExternalLink, Flag, Folder, Footprints, History, Image, ImagePlus,
   Home, MapPin, Pencil, Play, Plus, Sandwich, Share2, ShieldCheck, SlidersHorizontal, Trophy,
   Trash2, UserRound, UsersRound, Video, Wallet, X,
   type LucideIcon,
@@ -46,7 +46,7 @@ const iconMap: Record<string, LucideIcon> = {
   quota: SlidersHorizontal,
   close: X,
   visitor: ExternalLink,
-  download: ArrowUpRight,
+  download: Download,
   check: Check,
   plus: Plus,
   'share-2': Share2,

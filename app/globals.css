@@ -5397,3 +5397,14 @@ body {
   margin-bottom: 0;
   padding-bottom: 8px;
 }
+
+/* Directions link: compact spacing and aligned Lucide icon. */
+.hero-match-location { gap: 1px !important; }
+.hero-match-location .hero-match-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 0;
+  line-height: 1.35;
+}
+.hero-match-location .hero-match-link svg { display: block; flex: 0 0 auto; }

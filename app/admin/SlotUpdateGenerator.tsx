@@ -247,7 +247,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
               cursor: downloading ? 'wait' : 'pointer',
             }}
           >
-            {downloading ? 'GENERATING PNG...' : posterDataUrl ? 'OPEN / SAVE POSTER ↗' : 'DOWNLOAD POSTER ↓'}
+            {downloading ? 'GENERATING PNG...' : posterDataUrl ? <>OPEN / SAVE POSTER <AppIcon name="external-link" size={15} /></> : <>DOWNLOAD POSTER <AppIcon name="download" size={15} /></>}
           </button>
         </div>
       </div>

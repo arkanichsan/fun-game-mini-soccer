@@ -1062,7 +1062,7 @@ export default function AdminPage() {
 
               {!showEventControls ? (
                 <button type="button" className="archived-event-expand" onClick={() => toggleExpanded(expandedArchivedEvents, setExpandedArchivedEvents, ev.id)}>
-                  <span>Completed event | Archive preview</span><b>View event details <span aria-hidden="true">↓</span></b>
+                  <span>Completed event | Archive preview</span><b>View event details <AppIcon name="chevron-down" size={16} /></b>
                 </button>
               ) : (
                 <>
