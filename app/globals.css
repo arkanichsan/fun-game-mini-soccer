@@ -4823,3 +4823,31 @@ body {
   backdrop-filter: blur(12px);
   box-shadow: 0 5px 18px rgba(23, 45, 37, 0.08);
 }
+
+/* Restore the intended ROUND header color transition: forest green at page top, white after scroll. */
+.home-header {
+  background: #18372a !important;
+  border-bottom-color: rgba(255,255,255,.16) !important;
+  box-shadow: 0 0 0 rgba(18,43,31,0) !important;
+  transition: background-color .28s ease, color .28s ease, border-color .28s ease, box-shadow .28s ease !important;
+}
+.home-header:not(.is-scrolled) .round-brand-logo {
+  filter: brightness(0) invert(1);
+}
+.home-header:not(.is-scrolled) .home-nav a,
+.home-header:not(.is-scrolled) .home-brand,
+.home-header:not(.is-scrolled) .home-brand strong {
+  color: #fff !important;
+}
+.home-header:not(.is-scrolled) .home-admin-link {
+  color: #fff !important;
+  border-color: rgba(255,255,255,.45) !important;
+  background: rgba(255,255,255,.08) !important;
+}
+.home-header.is-scrolled {
+  background: rgba(255,255,255,.97) !important;
+  color: #18372a !important;
+  border-bottom-color: #e5ebe4 !important;
+  box-shadow: 0 7px 18px rgba(18,43,31,.10) !important;
+}
+.home-header.is-scrolled .round-brand-logo { filter: none; }
