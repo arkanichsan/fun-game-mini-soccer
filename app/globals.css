@@ -3522,7 +3522,7 @@
 .round-home-awards .round-home-title p{color:#f0dfc9}
 .round-home-awards .round-heading-icon{background:#fff;color:#70421f}
 .round-home-awards .round-heading-icon svg{stroke:#70421f}
-.round-home-awards .round-award-public-label{color:#70421f}
+.round-home-awards .round-award-public-label{color:#70421f;margin-top:4px}
 .round-home-awards .round-award-public-label b{font-size:12px}
 .round-home-awards .round-award-public-label svg{stroke:#70421f}
 .round-home-awards .round-award-public>strong{color:#70421f;font-size:13px}
