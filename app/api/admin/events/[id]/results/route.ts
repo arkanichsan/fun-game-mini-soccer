@@ -4,7 +4,7 @@ import { db } from '@/lib/supabase';
 import { getEventLifecycle } from '@/lib/event-status';
 
 const TEAMS = ['Tim Merah', 'Tim Biru', 'Tim Hitam', 'Tim Putih'];
-const CATEGORIES = ['champion', 'top_scorer', 'top_assist', 'top_goalkeeper'];
+const CATEGORIES = ['champion', 'top_scorer', 'top_assist', 'top_defender', 'top_goalkeeper'];
 type Params = { params: Promise<{ id: string }> };
 
 function aggregate(rows: any[]) {

@@ -1,7 +1,7 @@
 import {
   ArrowUpRight, Award, Banana, CalendarDays, Camera, ChartLine, ChartNoAxesColumnIncreasing, Check, ChevronDown,
   CircleDot, Clock3, Crown, Download, Droplets, ExternalLink, Flag, Folder, Footprints, History, Image, ImagePlus,
-  Home, MapPin, Pencil, Play, Plus, Sandwich, Share2, ShieldCheck, SlidersHorizontal, Trophy,
+  Home, MapPin, Pencil, Play, Plus, Sandwich, Share2, Shield, ShieldCheck, SlidersHorizontal, Trophy,
   Trash2, UserRound, UsersRound, Video, Wallet, X,
   type LucideIcon,
 } from 'lucide-react';
@@ -16,6 +16,7 @@ const iconMap: Record<string, LucideIcon> = {
   'map-pin': MapPin,
   player: UserRound,
   goalkeeper: ShieldCheck,
+  shield: Shield,
   players: UsersRound,
   image: Image,
   camera: Camera,

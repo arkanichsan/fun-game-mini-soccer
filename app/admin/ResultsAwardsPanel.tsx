@@ -13,6 +13,7 @@ const TEAMS = ['Tim Merah', 'Tim Biru', 'Tim Hitam', 'Tim Putih'];
 const TEAM_LABELS: Record<string, string> = { 'Tim Merah': 'Red Team', 'Tim Biru': 'Blue Team', 'Tim Hitam': 'Black Team', 'Tim Putih': 'White Team' };
 const AWARDS = [
   { category: 'champion', label: 'Champion', hint: 'A team photo and the name of the winning team.' },
+  { category: 'top_defender', label: 'Top Defender', hint: 'Player photo and name. Winner is selected manually.' },
   { category: 'top_goalkeeper', label: 'Top Goal Keeper', hint: 'Player photo and name. Winner is selected manually.' },
 ];
 const emptyAward = (category: string): Award => ({ category, winner_name: '', photo_url: '', winner_stat: '' });
@@ -125,7 +126,7 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
     setSaving(true); setSaveState('saving'); setError(''); setMessage('');
     try {
       const autoAwards = [
-        ...awards.filter((item) => item.category === 'champion' || item.category === 'top_goalkeeper'),
+        ...awards.filter((item) => item.category === 'champion' || item.category === 'top_goalkeeper' || item.category === 'top_defender'),
         ...[
           { category: 'top_scorer', rows: topScorers, stat: 'goals' as const },
           { category: 'top_assist', rows: topAssists, stat: 'assists' as const },
@@ -181,7 +182,7 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
 
       <section className="round-admin-box round-awards-box">
         <div className="round-box-heading"><div><AppIcon name="award" size={19}/><h3>Event Awards</h3></div></div>
-        <p className="muted">Champion and Top Goalkeeper are managed manually. Top Scorer and Top Assists are calculated from player statistics.</p>
+        <p className="muted">Champion, Top Defender, and Top Goal Keeper are managed manually. Top Scorer and Top Assists are calculated from player statistics.</p>
         <div className="round-award-grid">{AWARDS.map((definition) => {
           const award = awards.find((item) => item.category === definition.category) || emptyAward(definition.category);
           return <article className="round-award-edit" key={definition.category}>
