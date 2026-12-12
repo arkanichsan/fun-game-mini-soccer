@@ -5368,3 +5368,32 @@ body {
   filter: brightness(0) invert(1);
 }
 
+
+
+/* Admin-only cleanup: title areas and the all-events overview sit directly on the paper background. */
+.admin-shell .admin-dashboard-toolbar,
+.admin-shell .admin-dashboard-toolbar:hover {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  padding: 0 !important;
+}
+.admin-shell .financial-panel,
+.admin-shell .financial-panel:hover {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Keep the admin footer close to the bottom edge without changing content layout. */
+.admin-shell {
+  padding-bottom: 12px !important;
+}
+.admin-shell > .event-footer {
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-bottom: 8px;
+}
