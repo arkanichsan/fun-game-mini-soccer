@@ -3523,8 +3523,13 @@
 .round-home-awards .round-heading-icon{background:#fff;color:#70421f}
 .round-home-awards .round-heading-icon svg{stroke:#70421f}
 .round-home-awards .round-award-public-label{color:#70421f}
+.round-home-awards .round-award-public-label b{font-size:12px}
 .round-home-awards .round-award-public-label svg{stroke:#70421f}
-.round-home-awards .round-award-public>strong{color:#70421f}
+.round-home-awards .round-award-public>strong{color:#70421f;font-size:13px}
+@media(max-width:480px){
+  .round-home-awards .round-award-public-label b{font-size:10px}
+  .round-home-awards .round-award-public>strong{font-size:12px}
+}
 .round-home-awards .round-award-public>span{color:#70421f}
 .round-home-awards .round-public-standings h3{color:#70421f}
 .round-home-awards .round-public-standings h3 svg{stroke:#70421f}
