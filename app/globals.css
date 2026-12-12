@@ -4802,3 +4802,24 @@ body {
   position: relative;
   z-index: 1;
 }
+
+/* ROUND background fit: clean ivory field with only the two corner paper accents. */
+body {
+  background-color: #f8f2e8 !important;
+  background-image: url('/round-vintage-background-soft.svg') !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Keep the homepage navigation visible while scrolling. */
+.home-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  background: rgba(255, 255, 255, 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 5px 18px rgba(23, 45, 37, 0.08);
+}

@@ -1,51 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
 <defs>
-  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fbf5e9"/><stop offset=".52" stop-color="#f7f0e3"/><stop offset="1" stop-color="#f4eddf"/></linearGradient>
-  <linearGradient id="green" x2="0" y2="1"><stop stop-color="#075536"/><stop offset="1" stop-color="#0b6742"/></linearGradient>
-  <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="17"/>
-    <feColorMatrix type="saturate" values="0"/>
-    <feComponentTransfer><feFuncA type="table" tableValues="0 .10"/></feComponentTransfer>
-    <feBlend in="SourceGraphic" mode="soft-light"/>
-  </filter>
-  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
-  <clipPath id="clockA"><circle cx="956" cy="100" r="78"/></clipPath>
-  <clipPath id="clockB"><circle cx="70" cy="1800" r="86"/></clipPath>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbf6ec"/><stop offset=".5" stop-color="#f8f2e8"/><stop offset="1" stop-color="#f5eee2"/></linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07563a"/><stop offset="1" stop-color="#0b6845"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="12"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .08"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
 </defs>
 <rect width="1080" height="1920" fill="url(#paper)"/>
-<rect width="1080" height="1920" fill="#fff" opacity=".13" filter="url(#grain)"/>
-<path d="M0 0H1080V34L1008 30 950 48 880 34 810 58 738 41 666 61 590 42 520 66 450 48 374 71 300 50 224 69 150 45 82 59 0 35Z" fill="url(#green)"/>
-<path d="M0 0H1080V12L1000 10 925 23 850 13 770 30 680 14 600 32 510 17 430 34 340 18 260 37 175 18 90 32 0 15Z" fill="#063f2b" opacity=".5"/>
-<path d="M0 1845L78 1864 152 1847 231 1874 308 1855 388 1882 469 1861 548 1892 630 1872 710 1900 795 1879 876 1906 960 1880 1040 1903 1080 1889V1920H0Z" fill="url(#green)"/>
-<path d="M0 1874L90 1891 170 1875 250 1900 340 1881 430 1908 520 1888 610 1912 700 1894 790 1918 880 1898 970 1917 1080 1902" fill="none" stroke="#073f2c" stroke-width="10" opacity=".38"/>
-<!-- top-right paper photo corner -->
-<g transform="rotate(-10 950 120)">
-  <rect x="817" y="-72" width="320" height="330" rx="4" fill="#6b5739" opacity=".13" filter="url(#shadow)"/>
-  <rect x="806" y="-84" width="320" height="330" fill="#fdf8ed" stroke="#e5d9c3" stroke-width="5"/>
-  <rect x="823" y="-67" width="286" height="296" fill="#0b6844"/>
-  <path d="M855 14Q908 0 935 -41Q927 3 884 28Q935 24 970 -12Q957 32 906 51Q962 53 1004 15Q987 62 930 75" fill="none" stroke="#f8f2e5" stroke-width="15" stroke-linecap="round"/>
-  <g clip-path="url(#clockA)" transform="translate(-4 -2)">
-    <circle cx="956" cy="100" r="78" fill="none" stroke="#f8f2e5" stroke-width="8"/>
-    <g stroke="#f8f2e5" stroke-width="5" stroke-linecap="round">
-      <path d="M956 30V43M956 157V170M886 100H899M1013 100H1026M906 50L915 59M997 141L1006 150M1006 50L997 59M915 141L906 150"/>
-    </g>
-    <path d="M956 100L945 55M956 100L976 125" stroke="#f8f2e5" stroke-width="8" stroke-linecap="round"/>
-    <circle cx="956" cy="100" r="7" fill="#f8f2e5"/>
-  </g>
+<rect width="1080" height="1920" fill="#fff" opacity=".14" filter="url(#grain)"/>
+<!-- upper-right green paper photograph, clean straight edges -->
+<g transform="rotate(-10 940 130)">
+ <rect x="800" y="-90" width="330" height="370" fill="#7b6748" opacity=".15" filter="url(#shadow)"/>
+ <rect x="790" y="-105" width="330" height="370" fill="#fffaf0" stroke="#e4d8c2" stroke-width="7"/>
+ <rect x="807" y="-88" width="296" height="336" fill="url(#green)"/>
+ <path d="M855 16 Q913 -2 940 -48 Q932 2 886 31 Q943 24 980 -17 Q968 32 912 54 Q972 56 1018 16 Q1000 68 941 81" fill="none" stroke="#fbf5e9" stroke-width="15" stroke-linecap="round"/>
+ <circle cx="958" cy="147" r="77" fill="none" stroke="#fbf5e9" stroke-width="8"/>
+ <g stroke="#fbf5e9" stroke-width="5" stroke-linecap="round"><path d="M958 78v13M958 203v13M889 147h13M1014 147h13M909 98l9 9M998 187l9 9M1007 98l-9 9M918 187l-9 9"/></g>
+ <path d="M958 147L945 101M958 147L982 170" stroke="#fbf5e9" stroke-width="8" stroke-linecap="round"/><circle cx="958" cy="147" r="7" fill="#fbf5e9"/>
 </g>
-<!-- bottom-left paper photo corner -->
-<g transform="rotate(11 105 1780)">
-  <rect x="-96" y="1605" width="330" height="390" fill="#6b5739" opacity=".12" filter="url(#shadow)"/>
-  <rect x="-110" y="1590" width="330" height="390" fill="#fcf7eb" stroke="#e5d9c3" stroke-width="5"/>
-  <rect x="-94" y="1606" width="298" height="358" fill="#0a6541"/>
-  <path d="M-42 1694Q12 1674 35 1635Q28 1680 -8 1707Q43 1700 77 1665Q65 1711 16 1731Q70 1732 111 1696Q95 1740 40 1753" fill="none" stroke="#f8f2e5" stroke-width="16" stroke-linecap="round"/>
-  <g clip-path="url(#clockB)">
-    <circle cx="70" cy="1800" r="86" fill="none" stroke="#f8f2e5" stroke-width="8"/>
-    <g stroke="#f8f2e5" stroke-width="5" stroke-linecap="round">
-      <path d="M70 1724V1737M70 1863V1876M-6 1800H7M133 1800H146M16 1746L25 1755M115 1845L124 1854M124 1746L115 1755M25 1845L16 1854"/>
-    </g>
-    <path d="M70 1800L60 1749M70 1800L48 1840" stroke="#f8f2e5" stroke-width="8" stroke-linecap="round"/>
-    <circle cx="70" cy="1800" r="7" fill="#f8f2e5"/>
-  </g>
+<!-- lower-left green paper photograph, clean straight edges -->
+<g transform="rotate(10 110 1790)">
+ <rect x="-100" y="1580" width="350" height="430" fill="#7b6748" opacity=".15" filter="url(#shadow)"/>
+ <rect x="-115" y="1565" width="350" height="430" fill="#fffaf0" stroke="#e4d8c2" stroke-width="7"/>
+ <rect x="-98" y="1582" width="316" height="396" fill="url(#green)"/>
+ <path d="M-50 1686 Q10 1667 38 1620 Q29 1675 -16 1702 Q43 1697 82 1655 Q69 1709 12 1732 Q78 1731 124 1688 Q105 1747 42 1760" fill="none" stroke="#fbf5e9" stroke-width="16" stroke-linecap="round"/>
+ <circle cx="65" cy="1830" r="88" fill="none" stroke="#fbf5e9" stroke-width="8"/>
+ <g stroke="#fbf5e9" stroke-width="5" stroke-linecap="round"><path d="M65 1753v14M65 1893v14M-12 1830h14M128 1830h14M10 1775l10 10M110 1875l10 10M120 1775l-10 10M20 1875l-10 10"/></g>
+ <path d="M65 1830L51 1778M65 1830L43 1870" stroke="#fbf5e9" stroke-width="8" stroke-linecap="round"/><circle cx="65" cy="1830" r="7" fill="#fbf5e9"/>
 </g>
 </svg>
