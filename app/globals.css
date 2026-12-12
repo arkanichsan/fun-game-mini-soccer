@@ -5427,6 +5427,9 @@ body {
 }
 .round-home-awards .round-award-public-label { justify-content: center; text-align: center; }
 .round-home-awards .round-award-public-photo,
-.round-home-awards .round-award-public-placeholder { width: 100%; }
+.round-home-awards .round-award-public-placeholder {
+  width: 88% !important;
+  margin: 5px auto 0 !important;
+}
 .round-home-awards .round-award-public > strong,
 .round-home-awards .round-award-public > span { text-align: center; }
