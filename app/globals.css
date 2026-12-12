@@ -4600,8 +4600,8 @@
 /* ROUND vintage paper background — visual layer only; page content/layout stays unchanged. */
 html, body { min-height: 100%; }
 body {
-  background-color: #eee4d2;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.075)), url('/round-vintage-background.png');
+  background-color: #f7f0e3;
+  background-image: url('/round-vintage-background-soft.svg');
   background-position: center top;
   background-size: 100% auto;
   background-repeat: repeat-y;
