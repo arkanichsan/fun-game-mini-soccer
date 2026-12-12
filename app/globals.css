@@ -3568,6 +3568,7 @@
   z-index:0;
 }
 .round-home-awards .round-award-public>*{position:relative;z-index:1}
+.round-home-awards .round-award-public{padding-bottom:16px}
 .round-home-awards .round-award-public-placeholder{background:#edf3e4;color:#71926d}
 .round-home-awards .round-public-standings{border-color:#eadfc9;background:#fff}
 .round-home-awards .round-public-table-head{color:#70421f}
