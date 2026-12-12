@@ -5009,3 +5009,74 @@ body {
   content: none !important;
   display: none !important;
 }
+
+/* ROUND tactile elevation pass — distinct contact edge, restrained ambient shadow, and top highlight. */
+.home-page .home-section-card,
+.home-page .home-section-card:hover,
+.home-page .home-featured-event,
+.home-page .home-featured-event:hover,
+.home-page .round-home-awards > .round-home-card,
+.home-page .round-home-awards > .round-home-card:hover,
+.home-page .round-home-alltime > .round-home-card,
+.home-page .round-home-alltime > .round-home-card:hover,
+.directory-page .directory-event-card,
+.directory-page .directory-event-card:hover,
+.event-shell .event-hero,
+.event-shell .event-hero:hover,
+.event-shell .panel,
+.event-shell .panel:hover,
+.event-shell .join-card,
+.event-shell .join-card:hover,
+.event-shell .side-note,
+.event-shell .side-note:hover,
+.register-shell .register-card,
+.register-shell .register-card:hover,
+.register-page .register-card,
+.register-page .register-card:hover,
+.admin-page .admin-card,
+.admin-page .admin-card:hover,
+.admin-page .admin-panel,
+.admin-page .admin-panel:hover,
+.admin-page .admin-section-card,
+.admin-page .admin-section-card:hover,
+.admin-dashboard .admin-card,
+.admin-dashboard .admin-card:hover,
+.admin-dashboard .admin-panel,
+.admin-dashboard .admin-panel:hover {
+  box-shadow:
+    0 1px 2px rgba(49, 35, 20, .12),
+    0 5px 9px rgba(49, 35, 20, .10),
+    0 13px 22px rgba(49, 35, 20, .075),
+    inset 0 1px 0 rgba(255, 255, 255, .78) !important;
+  border-color: rgba(118, 91, 53, .16) !important;
+}
+
+/* Awards brown surface gets a warmer, slightly stronger contact edge. */
+.home-page .round-home-awards > .round-home-card,
+.home-page .round-home-awards > .round-home-card:hover {
+  box-shadow:
+    0 1px 2px rgba(42, 23, 10, .18),
+    0 6px 10px rgba(42, 23, 10, .15),
+    0 15px 24px rgba(42, 23, 10, .10),
+    inset 0 1px 0 rgba(255, 238, 212, .22) !important;
+  border-color: rgba(87, 49, 21, .28) !important;
+}
+
+/* All-Time ivory surface gets a clean warm contact shadow and a brighter top rim. */
+.home-page .round-home-alltime > .round-home-card,
+.home-page .round-home-alltime > .round-home-card:hover {
+  box-shadow:
+    0 1px 2px rgba(65, 57, 41, .12),
+    0 6px 11px rgba(65, 57, 41, .10),
+    0 16px 26px rgba(65, 57, 41, .075),
+    inset 0 1px 0 rgba(255, 255, 255, .98) !important;
+  border-color: rgba(143, 119, 79, .22) !important;
+}
+
+/* The Event History item cards remain intentionally flat and secondary. */
+.home-page .home-history-card,
+.home-page .home-history-card:hover,
+.directory-page .directory-history-card,
+.directory-page .directory-history-card:hover {
+  box-shadow: none !important;
+}
