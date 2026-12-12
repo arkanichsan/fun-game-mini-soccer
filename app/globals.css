@@ -3596,9 +3596,10 @@
 .round-award-public-photo{
   position:relative;
   isolation:isolate;
-  width:100%;
-  height:clamp(78px,24vw,128px);
-  margin:5px 0 0;
+  width:88%;
+  aspect-ratio:7 / 4;
+  height:auto;
+  margin:5px auto 0;
   overflow:hidden;
   border-radius:8px;
   background:#fff;
@@ -3618,7 +3619,7 @@
   pointer-events:none;
 }
 @media(max-width:480px){
-  .round-award-public-photo{height:clamp(78px,24vw,128px)}
+  .round-award-public-photo{aspect-ratio:7 / 4;height:auto}
 }
 
 
