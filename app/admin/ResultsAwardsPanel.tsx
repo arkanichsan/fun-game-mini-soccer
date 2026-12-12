@@ -13,7 +13,7 @@ const TEAMS = ['Tim Merah', 'Tim Biru', 'Tim Hitam', 'Tim Putih'];
 const TEAM_LABELS: Record<string, string> = { 'Tim Merah': 'Red Team', 'Tim Biru': 'Blue Team', 'Tim Hitam': 'Black Team', 'Tim Putih': 'White Team' };
 const AWARDS = [
   { category: 'champion', label: 'Champion', hint: 'A team photo and the name of the winning team.' },
-  { category: 'top_defender', label: 'Top Defender', hint: 'Player photo and name. Winner is selected manually.' },
+  { category: 'top_defender', label: 'Top Defender', hint: 'Enter the winner, upload their photo, and record total tackles.' },
   { category: 'top_goalkeeper', label: 'Top Goal Keeper', hint: 'Player photo and name. Winner is selected manually.' },
 ];
 const emptyAward = (category: string): Award => ({ category, winner_name: '', photo_url: '', winner_stat: '' });
@@ -182,14 +182,14 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
 
       <section className="round-admin-box round-awards-box">
         <div className="round-box-heading"><div><AppIcon name="award" size={19}/><h3>Event Awards</h3></div></div>
-        <p className="muted">Champion, Top Defender, and Top Goal Keeper are managed manually. Top Scorer and Top Assists are calculated from player statistics.</p>
+        <p className="muted">Champion and Top Goal Keeper are managed manually. Top Defender is entered manually with total tackles. Top Scorer and Top Assists are calculated from player statistics.</p>
         <div className="round-award-grid">{AWARDS.map((definition) => {
           const award = awards.find((item) => item.category === definition.category) || emptyAward(definition.category);
           return <article className="round-award-edit" key={definition.category}>
             <div className="round-award-edit-head"><b>{definition.label}</b><small>{definition.hint}</small></div>
             <label className="round-upload">{award.photo_url ? <img src={award.photo_url} alt={`Photo ${definition.label}`}/> : <span><AppIcon name="image-plus" size={23}/><small>Upload photo</small></span>}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], definition.category === 'champion' ? 2 : 4/3, definition.label, `award:${definition.category}`)}/><em>{award.photo_url ? 'Change Photo' : 'Choose Photo'}</em></label>
             {definition.category === 'champion' ? <select value={award.winner_name} onChange={(e) => updateAward(definition.category, { winner_name: e.target.value })}><option value="">Select the winning team</option>{TEAMS.map((team) => <option key={team} value={team}>{TEAM_LABELS[team] || team}</option>)}</select> : <input placeholder="Winner name" value={award.winner_name} onChange={(e) => updateAward(definition.category, { winner_name: e.target.value })}/>}
-            {definition.category === 'champion' && <input placeholder="Additional notes (optional)" value={award.winner_stat} onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value })}/>}
+            {definition.category === 'champion' && <input placeholder="Additional notes (optional)" value={award.winner_stat} onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value })}/>}{definition.category === 'top_defender' && <label className="round-award-stat-field">Total Tackles<input aria-label="Top Defender total tackles" type="number" min="0" step="1" required value={award.winner_stat} placeholder="Enter tackles" onChange={(e) => updateAward(definition.category, { winner_stat: e.target.value })}/></label>}
           </article>;
         })}</div>
         <div className="round-event-award-summary"><div className="round-box-heading"><div><AppIcon name="medal" size={19}/><h3>Event Award Summary</h3></div><small>Automatically calculated from Player Statistics</small></div>

@@ -81,6 +81,8 @@ export async function PUT(req: Request, { params }: Params) {
   const isPublished = typeof body.isPublished === 'boolean' ? body.isPublished : !!currentRecap?.is_published;
   if (isPublished && !currentRecap?.is_published && getEventLifecycle(event) !== 'completed') return NextResponse.json({ error: 'Results can only be published after the event has ended.' }, { status: 400 });
 
+  const defenderAward = body.awards.find((item: any) => item.category === 'top_defender' && String(item.winner_name || '').trim());
+  if (defenderAward && (!/^[0-9]+$/.test(String(defenderAward.winner_stat ?? '').trim()))) return NextResponse.json({ error: 'Top Defender requires a valid total tackles value (zero or greater).' }, { status: 400 });
   const awards = body.awards.filter((item: any) => CATEGORIES.includes(item.category) && String(item.winner_name || '').trim()).map((item: any) => ({ event_id: id, category: item.category, winner_name: String(item.winner_name).trim(), photo_url: typeof item.photo_url === 'string' && item.photo_url.trim() ? item.photo_url.trim() : null, winner_stat: typeof item.winner_stat === 'string' && item.winner_stat.trim() ? item.winner_stat.trim() : null, updated_at: new Date().toISOString() }));
 
   const { error: deleteMatchesError } = await supabase.from('event_matches').delete().eq('event_id', id);

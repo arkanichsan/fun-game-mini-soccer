@@ -13,7 +13,7 @@ type RecapData = {
 const awardMeta = [
   { category: 'top_scorer', title: 'Top Scorer', unit: 'Goals', icon: 'ball' },
   { category: 'top_assist', title: 'Top Assists', unit: 'Assists', icon: 'boot' },
-  { category: 'top_defender', title: 'Top Defender', unit: '', icon: 'shield' },
+  { category: 'top_defender', title: 'Top Defender', unit: 'Tackles', icon: 'shield' },
   { category: 'top_goalkeeper', title: 'Top Goal Keeper', unit: 'Saves', icon: 'goalkeeper' },
 ];
 const teamLabel: Record<string, string> = { 'Tim Merah': 'Red Team', 'Tim Biru': 'Blue Team', 'Tim Hitam': 'Black Team', 'Tim Putih': 'White Team' };
