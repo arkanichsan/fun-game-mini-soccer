@@ -275,7 +275,7 @@ export default function EventPage() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Get directions ↗
+                  Get directions <AppIcon name="external-link" size={19} />
                 </a>
               )}
             </div>
