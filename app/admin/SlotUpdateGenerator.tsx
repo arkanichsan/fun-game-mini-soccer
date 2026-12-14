@@ -9,6 +9,8 @@ type Participant = {
   name: string;
   role?: string;
   paid?: boolean;
+  paid_at?: string | null;
+  created_at?: string | null;
 };
 
 type WaitingEntry = {
@@ -57,8 +59,18 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
   }
 
   const participants = selectedEvent.participants ?? [];
-  const players = participants.filter((person) => person.role !== 'goalkeeper');
-  const keepers = participants.filter((person) => person.role === 'goalkeeper');
+  const sortByPayment = (a: Participant, b: Participant) => {
+    if (!!a.paid !== !!b.paid) return a.paid ? -1 : 1;
+    const aPaidAt = new Date(a.paid_at || a.created_at || 0).getTime();
+    const bPaidAt = new Date(b.paid_at || b.created_at || 0).getTime();
+    return aPaidAt - bPaidAt;
+  };
+  const players = participants
+    .filter((person) => person.role !== 'goalkeeper')
+    .sort(sortByPayment);
+  const keepers = participants
+    .filter((person) => person.role === 'goalkeeper')
+    .sort(sortByPayment);
   const waitingEntries = selectedEvent.event_waiting_list ?? [];
   const waitingPlayers = waitingEntries.filter((person) => person.role !== 'goalkeeper');
   const waitingKeepers = waitingEntries.filter((person) => person.role === 'goalkeeper');
