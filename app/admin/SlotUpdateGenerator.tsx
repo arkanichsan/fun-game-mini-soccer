@@ -688,7 +688,6 @@ const styles: Record<string, React.CSSProperties> = {
     gridTemplateColumns: '0.95fr 1.25fr 0.8fr',
     alignItems: 'start',
     padding: '28px 0',
-    borderBottom: '1px solid #b7c5bd',
     gap: 18,
   },
   infoItem: {
