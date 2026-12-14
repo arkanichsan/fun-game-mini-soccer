@@ -266,7 +266,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
       <div style={styles.previewArea}>
         <div ref={posterRef} style={styles.poster}>
           <header style={styles.posterTop}>
-            <div style={styles.brandMark}>ROUND</div>
+            <img src="/round-logo-master.png" alt="ROUND" style={{ display: "block", width: 230, height: 112, objectFit: "contain", margin: "0 auto 12px" }} />
             <div style={styles.kicker}>{selectedEvent.title}</div>
             <h1 style={styles.posterTitle}>SLOT UPDATE</h1>
             <div style={styles.dateText}>
