@@ -24,7 +24,7 @@
 .payment-state.is-paid,.payment-public.is-paid{background:#e8f5e2;color:#3f762e}
 .payment-state.is-unpaid,.payment-public.is-unpaid{background:#fff2df;color:#94651b}
 .payment-public{margin-left:auto;padding:5px 8px;border-radius:999px;font-size:8px;font-weight:900;letter-spacing:.4px;white-space:nowrap}
-@media(max-width:560px){.event-admin-actions{display:grid;grid-template-columns:1fr}.admin-action-link,.admin-action-button{width:100%}.admin-person{display:grid;grid-template-columns:1fr}.admin-person-actions{justify-content:flex-start}.players li{gap:8px}.payment-public{font-size:7px;padding:4px 6px}}
+@media(max-width:560px){.event-admin-actions{display:grid;grid-template-columns:1fr}.admin-action-link,.admin-action-button{width:100%}.admin-person{display:grid;grid-template-columns:1fr}.admin-person-actions{justify-content:flex-start}.players li{display:grid;grid-template-columns:22px minmax(0,1fr) 64px 56px;align-items:center;gap:8px}.players li>strong{min-width:0;overflow-wrap:anywhere}.players li .payment-public{margin-left:0;justify-self:start;font-size:7px;padding:4px 6px}.players li .joined{margin-left:0;justify-self:end}.payment-public{font-size:7px;padding:4px 6px}}
 
 /* Visitor page: Match Information inside the dark hero */
 .event-hero .hero-copy {
