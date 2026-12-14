@@ -104,6 +104,10 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
       .toUpperCase();
   }
 
+  function formatTime(time?: string) {
+    if (!time) return '';
+    return time.slice(0, 5);
+  }
   function getSlotColor(remaining: number) {
     if (remaining === 0) return '#8b948e';
     if (remaining <= 10) return '#e44d43';
@@ -190,7 +194,7 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
       keeperRemaining === 0 ? 'Status: FULL' : `Sisa ${keeperRemaining} slot`,
       '',
       `Date: ${formatDate(selectedEvent.event_date)}`,
-      `Time: ${selectedEvent.start_time || '18:00'} – ${selectedEvent.end_time || '20:00'} WIB`,
+      `Time: ${formatTime(selectedEvent.start_time) || '18:00'} – ${formatTime(selectedEvent.end_time) || '20:00'} WIB`,
       `Location: ${selectedEvent.venue_name || '-'}`,
       `ENTRY FEE: ${selectedEvent.fee ?? '-'}`,
     ].join('\n');
@@ -376,8 +380,8 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
               <div style={styles.infoText}>
                 <b>TIME</b>
                 <span>
-                  {selectedEvent.start_time || '18:00'} –{' '}
-                  {selectedEvent.end_time || '20:00'} WIB
+                  {formatTime(selectedEvent.start_time) || '18:00'} –{' '}
+                  {formatTime(selectedEvent.end_time) || '20:00'} WIB
                 </span>
               </div>
             </div>
