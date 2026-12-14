@@ -292,6 +292,33 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
                 </span>
               </div>
               {renderRoster(keepers, keeperCapacity, 'keeper')}
+
+              <section style={styles.waitingSection}>
+                <div style={styles.waitingHeader}>
+                  <strong>WAITING LIST</strong>
+                  <span>{waitingEntries.length} PARTICIPANTS</span>
+                </div>
+                <div style={styles.waitingColumns}>
+                  <div style={styles.waitingColumn}>
+                    <b>PLAYERS ({waitingPlayers.length})</b>
+                    {waitingPlayers.length > 0 ? waitingPlayers.map((person, index) => (
+                      <div style={styles.waitingRow} key={person.id}>
+                        <span style={styles.rosterNumber}>{String(index + 1).padStart(2, '0')}</span>
+                        <span style={styles.rosterName}>{person.name}</span>
+                      </div>
+                    )) : <span style={styles.emptyWaiting}>None yet</span>}
+                  </div>
+                  <div style={styles.waitingColumn}>
+                    <b>GOALKEEPERS ({waitingKeepers.length})</b>
+                    {waitingKeepers.length > 0 ? waitingKeepers.map((person, index) => (
+                      <div style={styles.waitingRow} key={person.id}>
+                        <span style={styles.rosterNumber}>{String(index + 1).padStart(2, '0')}</span>
+                        <span style={styles.rosterName}>{person.name}</span>
+                      </div>
+                    )) : <span style={styles.emptyWaiting}>None yet</span>}
+                  </div>
+                </div>
+              </section>
             </div>
           </section>
 
@@ -299,35 +326,6 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             <span style={styles.paymentCheck}><AppIcon name="check" size={11} /></span>
             <span>Payment completed</span>
           </div>
-
-          <section style={styles.waitingSection}>
-            <div style={styles.waitingHeader}>
-              <strong>WAITING LIST</strong>
-              <span>{waitingEntries.length} PARTICIPANTS</span>
-            </div>
-            {waitingEntries.length > 0 ? (
-              <div style={styles.waitingColumns}>
-                <div style={styles.waitingColumn}>
-                  <b>PLAYERS ({waitingPlayers.length})</b>
-                  {waitingPlayers.length > 0 ? waitingPlayers.map((person, index) => (
-                    <div style={styles.waitingRow} key={person.id}>
-                      <span style={styles.rosterNumber}>{String(index + 1).padStart(2, '0')}</span>
-                      <span style={styles.rosterName}>{person.name}</span>
-                    </div>
-                  )) : <span style={styles.emptyWaiting}>None yet</span>}
-                </div>
-                <div style={styles.waitingColumn}>
-                  <b>GOALKEEPERS ({waitingKeepers.length})</b>
-                  {waitingKeepers.length > 0 ? waitingKeepers.map((person, index) => (
-                    <div style={styles.waitingRow} key={person.id}>
-                      <span style={styles.rosterNumber}>{String(index + 1).padStart(2, '0')}</span>
-                      <span style={styles.rosterName}>{person.name}</span>
-                    </div>
-                  )) : <span style={styles.emptyWaiting}>None yet</span>}
-                </div>
-              </div>
-            ) : <span style={styles.emptyWaiting}>No participants on the waiting list</span>}
-          </section>
 
           <section style={styles.eventInfo}>
             <div style={styles.infoItem}>
@@ -531,8 +529,8 @@ const styles: Record<string, React.CSSProperties> = {
   },
   waitingColumns: {
     display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: 18,
+    gridTemplateColumns: '1fr',
+    gap: 14,
   },
   waitingColumn: { display: 'grid', alignContent: 'start', gap: 7, minWidth: 0, fontSize: 14 },
   waitingRow: {
