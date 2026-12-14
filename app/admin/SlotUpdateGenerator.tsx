@@ -99,6 +99,17 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
     return '#8bc900';
   }
 
+  function getFacilityIcon(value: string) {
+    const item = value.toLowerCase();
+    if (item.includes('air') || item.includes('mineral') || item.includes('water')) return 'droplets';
+    if (item.includes('video')) return 'video';
+    if (item.includes('photo') || item.includes('foto')) return 'camera';
+    if (item.includes('wasit') || item.includes('referee')) return 'whistle';
+    if (item.includes('pisang') || item.includes('banana')) return 'banana';
+    if (item.includes('snack') || item.includes('food') || item.includes('makan')) return 'sandwich';
+    return 'check';
+  }
+
   async function downloadPoster() {
     if (downloading) return;
 
@@ -327,6 +338,26 @@ export default function SlotUpdateGenerator({ event: selectedEvent }: Props) {
             <span>Payment completed</span>
           </div>
 
+          {facilities.length > 0 ? (
+            <section style={styles.facilitiesSection}>
+              <div style={styles.facilitiesTitleRow}>
+                <span style={styles.facilitiesRule} />
+                <strong>FACILITIES</strong>
+                <span style={styles.facilitiesRule} />
+              </div>
+              <div style={styles.facilitiesGrid}>
+                {facilities.map((facility, index) => (
+                  <div style={styles.facilityItem} key={`${facility}-${index}`}>
+                    <span style={styles.facilityIcon}>
+                      <AppIcon name={getFacilityIcon(facility)} size={32} />
+                    </span>
+                    <b>{facility}</b>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : null}
+
           <section style={styles.eventInfo}>
             <div style={styles.infoItem}>
               <span style={styles.infoIcon}><AppIcon name="clock" size={17} /></span>
@@ -436,7 +467,8 @@ const styles: Record<string, React.CSSProperties> = {
   },
   poster: {
     width: 900,
-    height: 1200,
+    height: 'auto',
+    minHeight: 1200,
     minWidth: 900,
     maxWidth: 'none',
     flexShrink: 0,
@@ -605,17 +637,63 @@ const styles: Record<string, React.CSSProperties> = {
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
   },
+  facilitiesSection: {
+    padding: '22px 0 26px',
+    borderBottom: '1px solid #b7c5bd',
+  },
+  facilitiesTitleRow: {
+    display: 'grid',
+    gridTemplateColumns: '1fr auto 1fr',
+    alignItems: 'center',
+    gap: 22,
+    marginBottom: 18,
+    color: '#123b2e',
+    fontSize: 22,
+    fontWeight: 900,
+    letterSpacing: 2,
+    textAlign: 'center',
+  },
+  facilitiesRule: { height: 1, background: '#8d9a87' },
+  facilitiesGrid: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'start',
+    gap: '16px 22px',
+  },
+  facilityItem: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'start',
+    gap: 7,
+    minWidth: 92,
+    maxWidth: 120,
+    color: '#123b2e',
+    fontSize: 14,
+    fontWeight: 800,
+    textAlign: 'center',
+  },
+  facilityIcon: {
+    width: 76,
+    height: 68,
+    display: 'grid',
+    placeItems: 'center',
+    borderRadius: 18,
+    background: '#e5edc5',
+    color: '#123b2e',
+  },
   eventInfo: {
     display: 'grid',
     gridTemplateColumns: '0.95fr 1.25fr 0.8fr',
-    alignItems: 'stretch',
+    alignItems: 'start',
     padding: '28px 0',
     borderBottom: '1px solid #b7c5bd',
     gap: 18,
   },
   infoItem: {
     display: 'flex',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: 9,
     minWidth: 0,
     borderRight: '1px solid #b7c5bd',
