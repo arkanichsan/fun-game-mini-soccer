@@ -253,7 +253,7 @@ export default function Home() {
                     {featuredPaymentQueue && (
                       <div className="home-payment-priority" role="note">
                         <strong><AppIcon name="info" size={14} /> PAYMENT PRIORITY</strong>
-                        <p>Once your payment is marked as paid, you automatically move to the top of the waiting list.</p>
+                        <p>Once your payment is confirmed, you will automatically move to the active list and secure your spot in the game.</p>
                       </div>
                     )}
                   </section>
