@@ -5478,3 +5478,40 @@ body {
 .home-payment-priority>strong svg{flex:none}
 .home-payment-priority p{margin:0;color:#654a34;font-size:10px;line-height:1.55;font-weight:600}
 @media(max-width:760px){.home-payment-priority{padding:10px 11px}.home-payment-priority p{font-size:9px}}
+
+/* ROUND homepage payment progress: typography follows the Barlow Condensed / DM Sans system. */
+.home-page .home-slot-summary.is-payment-queue{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.home-page .home-payment-progress{width:100%;margin-top:14px;padding:13px 15px 14px;border:1px solid #d9c6aa;border-radius:16px;background:#f4e5d0;color:#172d25}
+.home-page .home-payment-progress-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home-page .home-payment-progress-title{display:flex;align-items:center;gap:10px;min-width:0}
+.home-page .home-payment-progress-title>svg{flex:none;color:#174b38;background:none}
+.home-page .home-payment-progress-title>strong{color:#172d25;font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;line-height:1;text-transform:uppercase;letter-spacing:.15px}
+.home-page .home-payment-percent{flex:none;padding:6px 11px;border-radius:99px;background:#dff0c9;color:#315d2d;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;line-height:1;text-transform:uppercase}
+.home-page .home-payment-progress-stats{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 9px}
+.home-page .home-payment-progress-stats>strong{color:#477d38;font-family:'Barlow Condensed',sans-serif;font-size:25px;font-weight:800;line-height:1.05;letter-spacing:.1px}
+.home-page .home-payment-progress-stats>span{margin-left:auto;color:#477d38;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;line-height:1.1;text-align:right;white-space:nowrap}
+.home-page .home-payment-track{width:100%;height:13px;overflow:hidden;border-radius:99px;background:#d9d4ca}
+.home-page .home-payment-track>span{display:block;height:100%;border-radius:inherit;background:#a3e635;transition:width .45s ease,background-color .25s ease}
+.home-page .home-payment-progress.is-medium .home-payment-percent{background:#facc15;color:#59420b}
+.home-page .home-payment-progress.is-medium .home-payment-progress-stats>strong,.home-page .home-payment-progress.is-medium .home-payment-progress-stats>span{color:#a87513}
+.home-page .home-payment-progress.is-medium .home-payment-track>span{background:#facc15}
+.home-page .home-payment-progress.is-high .home-payment-percent{background:#dc3838;color:#fff}
+.home-page .home-payment-progress.is-high .home-payment-progress-stats>strong,.home-page .home-payment-progress.is-high .home-payment-progress-stats>span{color:#c93636}
+.home-page .home-payment-progress.is-high .home-payment-track>span{background:#dc3838}
+@media(max-width:760px){
+  .home-page .home-payment-progress{margin-top:12px;padding:11px 12px 12px;border-radius:14px}
+  .home-page .home-payment-progress-title{gap:8px}
+  .home-page .home-payment-progress-title>strong{font-size:17px}
+  .home-page .home-payment-percent{padding:6px 9px;font-size:14px}
+  .home-page .home-payment-progress-stats{margin:9px 0 8px}
+  .home-page .home-payment-progress-stats>strong{font-size:23px}
+  .home-page .home-payment-progress-stats>span{font-size:15px}
+  .home-page .home-payment-track{height:11px}
+}
+@media(max-width:380px){
+  .home-page .home-payment-progress{padding:10px}
+  .home-page .home-payment-progress-title>strong{font-size:15px}
+  .home-page .home-payment-percent{font-size:12px;padding:5px 8px}
+  .home-page .home-payment-progress-stats>strong{font-size:21px}
+  .home-page .home-payment-progress-stats>span{font-size:14px}
+}

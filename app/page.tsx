@@ -167,6 +167,14 @@ export default function Home() {
   const featuredKeeperCount = featured?.goalkeeper_count ?? 0;
   const featuredPaidPlayerCount = featured?.paid_player_count ?? 0;
   const featuredPaidKeeperCount = featured?.paid_goalkeeper_count ?? 0;
+  const featuredRegisteredCount = featuredPlayerCount + featuredKeeperCount;
+  const featuredPaidCount = Math.min(featuredRegisteredCount, featuredPaidPlayerCount + featuredPaidKeeperCount);
+  const featuredUnpaidCount = Math.max(0, featuredRegisteredCount - featuredPaidCount);
+  const featuredPaymentPercent = featuredRegisteredCount > 0
+    ? Math.round((featuredPaidCount / featuredRegisteredCount) * 100)
+    : 0;
+  const featuredPaymentTone = featuredPaymentPercent > 66 ? 'is-high'
+    : featuredPaymentPercent > 33 ? 'is-medium' : 'is-low';
   const featuredRemainingSlots = Math.max(0, featuredPlayerCapacity - featuredPlayerCount)
     + Math.max(0, featuredKeeperCapacity - featuredKeeperCount);
   const featuredAllSlotsPaid = featuredPaidPlayerCount >= featuredPlayerCapacity
@@ -215,7 +223,7 @@ export default function Home() {
                     <span><AppIcon name="clock" size={18} /><b>{featured.start_time.slice(0, 5)}{featured.end_time ? ` – ${featured.end_time.slice(0, 5)}` : ''} WIB</b></span>
                     <span><AppIcon name="map-pin" size={18} /><b>{featured.venue_name}</b></span>
                   </div>
-                  <div className="home-slot-summary" aria-label="Participant slot availability">
+                  <div className={`home-slot-summary ${featuredPaymentQueue ? 'is-payment-queue' : ''}`} aria-label="Participant slot availability">
                     <div className="home-slot-item">
                       <span className="home-slot-icon" aria-hidden="true"><AppIcon name="player" size={20} /></span>
                       <div><small>Player Slots</small><strong><em>{featuredPlayerCount}</em> / {featuredPlayerCapacity}</strong></div>
@@ -224,17 +232,31 @@ export default function Home() {
                       <span className="home-slot-icon keeper" aria-hidden="true"><AppIcon name="goalkeeper" size={20} /></span>
                       <div><small>Goalkeeper Slots</small><strong><em>{featuredKeeperCount}</em> / {featuredKeeperCapacity}</strong></div>
                     </div>
-                    {featuredPaymentQueue ? (
-                      <div className="home-payment-priority" role="note">
-                        <strong><AppIcon name="info" size={15} /> PAYMENT PRIORITY</strong>
-                        <p>Once your payment is marked as paid, you automatically move to the top of the waiting list.</p>
-                      </div>
-                    ) : (
+                    {!featuredPaymentQueue && (
                       <span className={`home-slot-remaining ${featuredFullyBooked ? 'is-full' : ''}`}>
                         {featuredFullyBooked ? 'Fully Booked' : `Sisa ${featuredRemainingSlots} Slot`}
                       </span>
                     )}
                   </div>
+                  <section className={`home-payment-progress ${featuredPaymentTone}`} aria-label={`Payment progress: ${featuredPaidCount} of ${featuredRegisteredCount} participants paid, ${featuredPaymentPercent} percent`}>
+                    <div className="home-payment-progress-head">
+                      <div className="home-payment-progress-title"><AppIcon name="wallet" size={21} /><strong>Payment Progress</strong></div>
+                      <span className="home-payment-percent">{featuredPaymentPercent}% Paid</span>
+                    </div>
+                    <div className="home-payment-progress-stats">
+                      <strong>{featuredPaidCount} / {featuredRegisteredCount} Paid</strong>
+                      <span>{featuredUnpaidCount} Unpaid</span>
+                    </div>
+                    <div className="home-payment-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={featuredPaymentPercent} aria-label="Paid participants">
+                      <span style={{ width: `${featuredPaymentPercent}%` }} />
+                    </div>
+                  </section>
+                  {featuredPaymentQueue && (
+                    <div className="home-payment-priority" role="note">
+                      <strong><AppIcon name="info" size={15} /> PAYMENT PRIORITY</strong>
+                      <p>Once your payment is marked as paid, you automatically move to the top of the waiting list.</p>
+                    </div>
+                  )}
                   <div className="home-featured-bottom">
                     <div className="home-fee-block"><small>ENTRY FEE</small><strong>{featured.fee || 'Contact Admin'}</strong><small className="home-fee-unit">/ Player</small></div>
                     <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? (featuredPaymentQueue ? 'Join Waiting List' : featuredFullyBooked ? 'View Details' : 'Register Now') : 'View Details'} <span>→</span></a>
