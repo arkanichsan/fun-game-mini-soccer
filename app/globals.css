@@ -5512,3 +5512,5 @@ body {
   .home-page .home-payment-progress{padding:10px}
   .home-page .home-payment-progress-stats>strong{font-size:17px}
 }
+.home-page .home-payment-audience{display:block;color:#8a6845;font-family:'DM Sans',sans-serif;font-size:9px;font-weight:800;line-height:1.2;letter-spacing:.65px;text-transform:uppercase}
+@media(max-width:760px){.home-page .home-payment-audience{font-size:8px;letter-spacing:.55px}}
