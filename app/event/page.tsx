@@ -112,8 +112,10 @@ export default function EventDirectoryPage() {
       <div className="directory-shell">
         <header className="site-page-header">
           <a className="site-page-brand" href="/" aria-label="ROUND home"><img className="round-brand-logo" src="/round-logo.svg" alt="ROUND" /></a>
-          <LanguageSwitch />
-          <a className="site-page-home-link" href="/"> <AppIcon name="home" size={16} /> <span>{t('Home')}</span></a>
+          <div className="site-page-header-actions">
+            <LanguageSwitch />
+            <a className="site-page-home-link" href="/"> <AppIcon name="home" size={16} /> <span>{t('Home')}</span></a>
+          </div>
         </header>
         <section className="directory-hero" data-reveal="hero">
           <div className="directory-hero-copy">

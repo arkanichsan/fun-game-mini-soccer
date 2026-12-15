@@ -5518,3 +5518,12 @@ body {
 
 .round-language-switch{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:34px;padding:0 10px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.06em;cursor:pointer;flex:0 0 auto}
 .round-language-switch:focus-visible{outline:2px solid #9bd85c;outline-offset:3px}
+
+
+/* Keep the language control grouped with the right-side header action. */
+.home-header-actions,.site-page-header-actions{display:inline-flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto}
+.round-language-switch{height:46px;min-width:54px;padding:0 15px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em}
+.round-language-switch:hover{border-color:#A3E635;color:#A3E635;background:rgba(255,255,255,.06)}
+.home-header.is-scrolled .round-language-switch,.site-page-header.is-scrolled .round-language-switch{color:#fff;border-color:#182E26;background:#182E26}
+.home-header.is-scrolled .round-language-switch:hover,.site-page-header.is-scrolled .round-language-switch:hover{color:#A3E635;border-color:#182E26;background:#182E26}
+@media(max-width:760px){.home-header-actions,.site-page-header-actions{gap:8px}.round-language-switch{height:40px;min-width:48px;padding:0 12px;border-radius:10px;font-size:11px}}

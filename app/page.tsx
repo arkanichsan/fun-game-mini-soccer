@@ -195,8 +195,10 @@ export default function Home() {
             <a href="#upcoming">EVENT</a>
             <a href="#history">HISTORY</a>
           </nav>
-          <LanguageSwitch />
-          <a className="home-admin-link" href="/admin"><AppIcon name="external-link" size={15} /> <span>Admin</span></a>
+          <div className="home-header-actions">
+            <LanguageSwitch />
+            <a className="home-admin-link" href="/admin"><AppIcon name="external-link" size={15} /> <span>Admin</span></a>
+          </div>
         </header>
 
         <section className="home-hero" data-reveal="hero">
