@@ -252,8 +252,8 @@ export default function Home() {
                     </div>
                     {featuredPaymentQueue && (
                       <div className="home-payment-priority" role="note">
-                        <strong><AppIcon name="info" size={14} /> PAYMENT PRIORITY</strong>
-                        <p>Once your payment is confirmed, you will automatically move to the active list and secure your spot in the game.</p>
+                        <strong><AppIcon name="info" size={14} /> WAITING LIST PRIORITY</strong>
+                        <p>For players on the waiting list: Once your payment is confirmed, you will receive priority to move to the active list when a spot becomes available.</p>
                       </div>
                     )}
                   </section>
