@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { toPng } from 'html-to-image';
 import AppIcon from '@/lib/AppIcon';
+import { useLocale } from '@/lib/locale';
 
 type Award = { category: string; winner_name: string; photo_url?: string | null; winner_stat?: string | null };
 type PlayerLeader = { player_name: string; photo_url?: string | null; goals: number; assists: number };
@@ -25,6 +26,7 @@ function formatDate(value: string) {
 }
 
 export default function HomeRecapSections() {
+  const { t } = useLocale();
   const [data, setData] = useState<RecapData | null>(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
   const [isPhotoClosing, setIsPhotoClosing] = useState(false);
@@ -244,11 +246,11 @@ export default function HomeRecapSections() {
     {data.recap && <section className="home-section round-home-awards" data-reveal="section">
       <div className="home-section-card round-home-card" ref={eventCardRef}>
         <div className="home-section-heading round-home-heading">
-          <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="trophy" size={22}/></span><div><h2>Previous Event Awards</h2><p>Winners and full results from the latest event.</p></div></div>
+          <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="trophy" size={22}/></span><div><h2>{t('Previous Event Awards')}</h2><p>{t('Winners and full results from the latest event.')}</p></div></div>
           <div className="round-event-share-stack"><span className="round-event-badge"><AppIcon name="calendar" size={14}/>{data.recap.event.title}</span><button type="button" className="round-share-event-trigger" onClick={openEventShare}><AppIcon name="share-2" size={14}/> Share Event</button></div>
         </div>
         {champion && <div className="round-champion-banner">
-          {champion.photo_url ? <button type="button" className="round-photo-trigger round-champion-photo-trigger" onClick={() => openPhoto(champion.photo_url!, `Winning team ${champion.winner_name}`)} aria-label={`View full photo of ${champion.winner_name}`}><img src={champion.photo_url} alt={`Winning team ${champion.winner_name}`}/><span className="round-photo-hint">View photo</span></button> : <div className="round-champion-placeholder"><AppIcon name="trophy" size={42}/><span>CHAMPION</span></div> }
+          {champion.photo_url ? <button type="button" className="round-photo-trigger round-champion-photo-trigger" onClick={() => openPhoto(champion.photo_url!, `Winning team ${champion.winner_name}`)} aria-label={`View full photo of ${champion.winner_name}`}><img src={champion.photo_url} alt={`Winning team ${champion.winner_name}`}/><span className="round-photo-hint">{t('View photo')}</span></button> : <div className="round-champion-placeholder"><AppIcon name="trophy" size={42}/><span>{t('CHAMPION')}</span></div> }
           <div className="round-champion-fade"/><span className="round-champion-confetti" aria-hidden="true"/><span className="round-champion-badge"><AppIcon name="trophy" size={12}/> WINNERS</span>
           <div className="round-champion-caption"><small><AppIcon name="crown" size={15}/> THE CHAMPION <AppIcon name="crown" size={15}/></small><strong>{teamLabel[champion.winner_name] || champion.winner_name}</strong><button type="button" className="round-share-award-trigger" onClick={() => setShareAward({ title: 'Champion', name: teamLabel[champion.winner_name] || champion.winner_name, stat: data.recap?.event.title || '', photo: champion.photo_url || null })}><AppIcon name="share-2" size={13}/> Share</button></div>
         </div>}
@@ -257,7 +259,7 @@ export default function HomeRecapSections() {
             const award = data.recap?.awards.find((item) => item.category === meta.category);
             return <article className="round-award-public" key={meta.category}>
               <div className="round-award-public-label"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
-              {award?.photo_url ? <button type="button" className="round-award-public-photo round-photo-trigger" onClick={() => openPhoto(award.photo_url!, award.winner_name)} aria-label={`View full photo of ${award.winner_name}`}><img src={award.photo_url} alt={award.winner_name}/><span className="round-photo-hint">View photo</span></button> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
+              {award?.photo_url ? <button type="button" className="round-award-public-photo round-photo-trigger" onClick={() => openPhoto(award.photo_url!, award.winner_name)} aria-label={`View full photo of ${award.winner_name}`}><img src={award.photo_url} alt={award.winner_name}/><span className="round-photo-hint">{t('View photo')}</span></button> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
               <strong>{award?.winner_name || 'To be announced'}</strong>
               {award?.winner_stat && <span>{/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat}</span>}
               {award?.winner_name && <button type="button" className="round-share-award-trigger" onClick={() => setShareAward({ title: meta.title === 'Top Assists' ? 'Top Assist' : meta.title, name: award.winner_name, stat: award.winner_stat ? (/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat) : '', photo: award.photo_url || null })}><AppIcon name="share-2" size={13}/> Share</button>}
@@ -267,7 +269,7 @@ export default function HomeRecapSections() {
         <div className="round-public-standings">
           <h3><AppIcon name="chart-no-axes-column-increasing" size={19}/> Standings</h3>
           <div className="round-public-table">
-            <div className="round-public-table-head"><span>#</span><span>Team</span><span>GF</span><span>GA</span><span>GD</span><span>Points</span></div>
+            <div className="round-public-table-head"><span>#</span><span>{t('Team')}</span><span>GF</span><span>GA</span><span>GD</span><span>{t('Points')}</span></div>
             {data.recap.standings.map((team, index) => <div className={`round-public-table-row ${index === 0 ? 'is-champion' : ''}`} key={team.team}>
               <b>{index + 1}</b><strong><i style={{ background: teamColors[team.team] }}/>{teamLabel[team.team] || team.team}</strong><span>{team.gf}</span><span>{team.ga}</span><span>{team.gd > 0 ? '+' : ''}{team.gd}</span><b>{team.points}</b>
             </div>)}
@@ -278,13 +280,13 @@ export default function HomeRecapSections() {
     {hasAllTime && <section className="home-section round-home-alltime" data-reveal="section">
       <div className="home-section-card round-home-card">
         <div className="home-section-heading round-home-heading">
-          <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="chart-no-axes-column-increasing" size={22}/></span><div><h2>All-Time Statistics</h2><p>Player performance across all ROUND events.</p></div></div>
+          <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="chart-no-axes-column-increasing" size={22}/></span><div><h2>{t('All-Time Statistics')}</h2><p>{t('Player performance across all ROUND events.')}</p></div></div>
         </div>
         <div className="round-alltime-list">
           {leaders.map((leader) => leader.stat && <article className="round-alltime-row" key={leader.category}>
             <div className="round-alltime-card-head"><span className="round-alltime-icon"><AppIcon name={leader.icon} size={21}/></span><b>{leader.category === 'top_scorer' ? 'TOP SCORER' : 'TOP ASSIST'}</b></div>
             <div className="round-alltime-hero">
-              {leader.stat.photo_url ? <button type="button" className="round-photo-trigger round-alltime-photo-trigger" onClick={() => openPhoto(leader.stat!.photo_url!, leader.stat!.player_name)} aria-label={`View full photo of ${leader.stat.player_name}`}><img className="round-alltime-photo" src={leader.stat.photo_url} alt={leader.stat.player_name}/><span className="round-photo-hint">View photo</span></button> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={34}/></span>}
+              {leader.stat.photo_url ? <button type="button" className="round-photo-trigger round-alltime-photo-trigger" onClick={() => openPhoto(leader.stat!.photo_url!, leader.stat!.player_name)} aria-label={`View full photo of ${leader.stat.player_name}`}><img className="round-alltime-photo" src={leader.stat.photo_url} alt={leader.stat.player_name}/><span className="round-photo-hint">{t('View photo')}</span></button> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={34}/></span>}
               <div className="round-alltime-hero-caption">
                 <b className="round-alltime-name">{leader.stat.player_name}</b>
                 <strong className="round-alltime-count">{leader.count} {leader.unit}</strong>
@@ -304,8 +306,8 @@ export default function HomeRecapSections() {
     </section>}
     {shareEvent && data.recap && <div className="round-share-award-backdrop" role="dialog" aria-modal="true" aria-label="Share event recap" onClick={() => !shareBusy && setShareEvent(false)}>
       <div className="round-share-award-dialog round-share-event-dialog" onClick={(event) => event.stopPropagation()}>
-        <div className="round-share-award-dialog-head"><strong>Share Event Card</strong><button type="button" onClick={() => setShareEvent(false)} aria-label="Close">×</button></div>
-        {shareBusy ? <div className="round-event-card-preview-loading">Preparing PNG…</div> : eventPreview && <img className="round-event-card-preview" src={eventPreview} alt="Previous Event Awards card preview"/>}
+        <div className="round-share-award-dialog-head"><strong>{t('Share Event Card')}</strong><button type="button" onClick={() => setShareEvent(false)} aria-label="Close">×</button></div>
+        {shareBusy ? <div className="round-event-card-preview-loading">{t('Preparing PNG…')}</div> : eventPreview && <img className="round-event-card-preview" src={eventPreview} alt="Previous Event Awards card preview"/>}
         <div className="round-share-award-actions">
           <button type="button" disabled={shareBusy || !eventPreview} onClick={async () => { if (!eventPreview) return; setShareBusy(true); try { const blob = await (await fetch(eventPreview)).blob(); const file = new File([blob], 'ROUND-event-recap.png', { type: 'image/png' }); if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) await navigator.share({ files: [file], title: data.recap?.event.title || 'ROUND Event Recap', text: 'ROUND Community Event Recap' }); else { const link = document.createElement('a'); link.href = eventPreview; link.download = 'ROUND-event-recap.png'; link.click(); } } catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) alert('Unable to share this card. Try downloading it instead.'); } finally { setShareBusy(false); } }}><AppIcon name="share-2" size={15}/> Share</button>
           <button type="button" disabled={shareBusy || !eventPreview} onClick={() => { if (!eventPreview) return; const link = document.createElement('a'); link.href = eventPreview; link.download = 'ROUND-event-recap.png'; link.click(); }}><AppIcon name="download" size={15}/> Download PNG</button>
@@ -318,8 +320,8 @@ export default function HomeRecapSections() {
         <div className="round-award-story-poster" ref={awardPosterRef}>
           <div className="round-award-story-top"><img src="/round-logo.svg" alt="ROUND"/><span>{data.recap?.event.title || 'ROUND COMMUNITY'}</span></div>
           <div className="round-award-story-photo">{shareAward.photo ? <img src={shareAward.photo} alt={shareAward.name}/> : <div className="round-award-story-photo-empty">ROUND</div>}</div>
-          <div className="round-award-story-content"><div className="round-award-story-kicker">OFFICIAL EVENT AWARD</div><h2>{shareAward.title}</h2><div className="round-award-story-divider">✦</div><strong className="round-award-story-name">{shareAward.name}</strong>{shareAward.stat && <div className="round-award-story-stat">{shareAward.stat}</div>}</div>
-          <div className="round-award-story-footer"><span>PLAY WITH PRIDE</span><span>Respect, Openness, Unity, Network, Dedication</span></div>
+          <div className="round-award-story-content"><div className="round-award-story-kicker">{t('OFFICIAL EVENT AWARD')}</div><h2>{shareAward.title}</h2><div className="round-award-story-divider">✦</div><strong className="round-award-story-name">{shareAward.name}</strong>{shareAward.stat && <div className="round-award-story-stat">{shareAward.stat}</div>}</div>
+          <div className="round-award-story-footer"><span>{t('PLAY WITH PRIDE')}</span><span>Respect, Openness, Unity, Network, Dedication</span></div>
         </div>
         <div className="round-share-award-actions">
           <button type="button" disabled={shareBusy} onClick={async () => { if (!awardPosterRef.current) return; setShareBusy(true); try { const dataUrl = await toPng(awardPosterRef.current, { pixelRatio: 3, cacheBust: true }); const blob = await (await fetch(dataUrl)).blob(); const file = new File([blob], 'ROUND-award.png', { type: 'image/png' }); if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) await navigator.share({ files: [file], title: shareAward.title, text: 'ROUND Community Award' }); else { const link = document.createElement('a'); link.href = dataUrl; link.download = 'ROUND-award.png'; link.click(); } } catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) alert('Unable to share this poster. Try downloading it instead.'); } finally { setShareBusy(false); } }}><AppIcon name="share-2" size={15}/>{shareBusy ? 'Preparing…' : 'Share'}</button>

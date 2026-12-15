@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { trackPageView } from '@/lib/analytics';
 import { getEventLifecycle } from '@/lib/event-status';
 import AppIcon from '@/lib/AppIcon';
+import { LanguageSwitch, useLocale } from '@/lib/locale';
 
 type EventItem = {
   id: string; slug: string; title: string; event_date: string; start_time: string;
@@ -15,13 +16,14 @@ type EventItem = {
   waiting_count: number; player_count: number; goalkeeper_count: number;
 };
 
-function formatDate(value: string) {
-  return new Date(`${value}T00:00:00`).toLocaleDateString('en-US', {
+function formatDate(value: string, locale: 'en' | 'id' = 'en') {
+  return new Date(`${value}T00:00:00`).toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-US', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   });
 }
 
 export default function EventDirectoryPage() {
+  const { t, locale } = useLocale();
   useEffect(() => {
     const header = document.querySelector('.site-page-header');
     if (!header) return;
@@ -110,18 +112,19 @@ export default function EventDirectoryPage() {
       <div className="directory-shell">
         <header className="site-page-header">
           <a className="site-page-brand" href="/" aria-label="ROUND home"><img className="round-brand-logo" src="/round-logo.svg" alt="ROUND" /></a>
-          <a className="site-page-home-link" href="/"> <AppIcon name="home" size={16} /> <span>Home</span></a>
+          <LanguageSwitch />
+          <a className="site-page-home-link" href="/"> <AppIcon name="home" size={16} /> <span>{t('Home')}</span></a>
         </header>
         <section className="directory-hero" data-reveal="hero">
           <div className="directory-hero-copy">
-            <span className="directory-eyebrow">MINI SOCCER EVENTS</span>
-            <h1>CHOOSE AN EVENT.<br /><em>JOIN THE GAME.</em></h1>
-            <p>Browse upcoming matches or revisit completed events.</p>
+            <span className="directory-eyebrow">{t('MINI SOCCER EVENTS')}</span>
+            <h1>{t('CHOOSE AN EVENT.')}<br /><em>{t('JOIN THE GAME.')}</em></h1>
+            <p>{t('Browse upcoming matches or revisit completed events.')}</p>
           </div>
           <div className="directory-hero-mark" aria-hidden="true"><AppIcon name="ball" size={120} /></div>
           <div className="directory-hero-bottom">
-            <span>MINI SOCCER EVENTS</span>
-            <span>PLAY TOGETHER · STAY CONNECTED</span>
+            <span>{t('MINI SOCCER EVENTS')}</span>
+            <span>{t('PLAY TOGETHER · STAY CONNECTED')}</span>
           </div>
         </section>
 
@@ -153,7 +156,7 @@ export default function EventDirectoryPage() {
                 const percentage = capacity > 0 ? Math.min(100, Math.round((filled / capacity) * 100)) : 0;
                 const lifecycle = getEventLifecycle(event);
                 const isOpen = event.status === 'open' && lifecycle === 'upcoming';
-                const eventLabel = lifecycle === 'cancelled' ? 'EVENT CANCELLED' : lifecycle === 'completed' ? 'EVENT COMPLETED' : lifecycle === 'ongoing' ? 'MATCH IN PROGRESS' : isOpen ? 'REGISTRATION OPEN' : 'REGISTRATION CLOSED';
+                const eventLabel = lifecycle === 'cancelled' ? t('EVENT CANCELLED') : lifecycle === 'completed' ? t('EVENT COMPLETED') : lifecycle === 'ongoing' ? t('MATCH IN PROGRESS') : isOpen ? t('REGISTRATION OPEN') : t('REGISTRATION CLOSED');
                 const hasPhotoDoc = Boolean(event.photo_documentation_url?.trim());
                 const hasVideoDoc = Boolean(event.video_documentation_url?.trim());
                 const hasDocs = hasPhotoDoc || hasVideoDoc;
@@ -163,36 +166,36 @@ export default function EventDirectoryPage() {
                   <article className="directory-event-card" key={event.id} data-reveal="event-card">
                     <div className={`directory-event-visual ${coverImage ? 'has-event-photo' : ''}`}>
                       {coverImage ? <img className="directory-event-photo" src={coverImage} alt={`Venue photo ${event.venue_name}`} /> : <><div className="visual-grid" /><span className="visual-ball"><AppIcon name="ball" size={48} /></span></>}
-                      <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)} · <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
+                      <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date, locale)} · <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
                     </div>
                     <div className="directory-event-info">
                       <div className="directory-event-status"><i /> {eventLabel}</div>
                       <h3>{event.title}</h3>
-                      <div className="directory-meta"><AppIcon name="calendar" size={17} />{formatDate(event.event_date)}</div>
+                      <div className="directory-meta"><AppIcon name="calendar" size={17} />{formatDate(event.event_date, locale)}</div>
                       <div className="directory-meta"><AppIcon name="clock" size={17} />{event.start_time.slice(0, 5)}{event.end_time ? ` – ${event.end_time.slice(0, 5)}` : ''} WIB</div>
                       <div className="directory-meta"><AppIcon name="map-pin" size={17} />{event.venue_name}</div>
                     </div>
                     <div className="directory-event-stats">
                       <div className="directory-stat-pair">
-                        <div><strong>{filled}<small> / {capacity}</small></strong><span>SLOT TERISI</span></div>
-                        <div><strong>{event.waiting_count}</strong><span>WAITING LIST</span></div>
+                        <div><strong>{filled}<small> / {capacity}</small></strong><span>{t('SLOT TERISI')}</span></div>
+                        <div><strong>{event.waiting_count}</strong><span>{t('WAITING LIST')}</span></div>
                       </div>
                       <div className="directory-progress"><span style={{ width: `${percentage}%` }} /></div>
                       <div className="directory-progress-caption">{percentage}% TERISI</div>
                     </div>
-                    <a className="directory-event-cta" href={`/event/${event.slug}`}>{isOpen ? 'VIEW & JOIN' : 'VIEW DETAILS'} <span>→</span></a>
+                    <a className="directory-event-cta" href={`/event/${event.slug}`}>{isOpen ? t('VIEW & JOIN') : t('VIEW DETAILS')} <span>→</span></a>
                   </article>
                 ) : (
                   <article className="directory-history-card" key={event.id} data-reveal="history-card">
                     <a className={`history-visual ${coverImage ? 'has-event-photo' : ''}`} href={`/event/${event.slug}`} aria-label={`Details ${event.title}`}>
                       {coverImage ? <img src={coverImage} alt={`Venue photo ${event.venue_name}`} /> : <span className="history-visual-fallback"><AppIcon name="ball" size={36} /></span>}
-                      <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)} · <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
+                      <span className="history-venue-overlay"><b><AppIcon name="map-pin" size={15} /> {event.venue_name}</b><small><AppIcon name="calendar" size={14} /> {formatDate(event.event_date, locale)} · <AppIcon name="clock" size={14} /> {event.start_time.slice(0, 5)} WIB</small></span>
                     </a>
                     <div className="history-info">
                       <a className="history-card-detail" href={`/event/${event.slug}`}>
-                        <span className="history-badge">{lifecycle === 'cancelled' ? 'CANCELLED' : '<><AppIcon name="check" size={12} /> SELESAI</>'}</span>
+                        <span className="history-badge">{lifecycle === 'cancelled' ? t('CANCELLED') : '<><AppIcon name="check" size={12} /> SELESAI</>'}</span>
                         <h3>{event.title}</h3>
-                        <p><AppIcon name="calendar" size={15} /> {formatDate(event.event_date)}</p>
+                        <p><AppIcon name="calendar" size={15} /> {formatDate(event.event_date, locale)}</p>
                         <p><AppIcon name="players" size={15} /> {filled} PARTICIPANTS</p>
                       </a>
                       <div className="history-documentation">
@@ -206,7 +209,7 @@ export default function EventDirectoryPage() {
                               {hasPhotoDoc && <a className="history-doc-photo" href={event.photo_documentation_url!} target="_blank" rel="noopener noreferrer"><AppIcon name="image" size={16} /> Photo</a>}
                               {hasVideoDoc && <a className="history-doc-video" href={event.video_documentation_url!} target="_blank" rel="noopener noreferrer"><AppIcon name="play" size={16} /> Video</a>}
                             </div>
-                          ) : <p className="history-doc-empty">Documentation is not available yet.</p>
+                          ) : <p className="history-doc-empty">{t('Documentation is not available yet.')}</p>
                         )}
                       </div>
                     </div>

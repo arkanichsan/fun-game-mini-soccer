@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { trackPageView } from '@/lib/analytics';
 import { getEventLifecycle } from '@/lib/event-status';
 import AppIcon from '@/lib/AppIcon';
+import { LanguageSwitch, useLocale } from '@/lib/locale';
 
 type EventData = {
   id: string;
@@ -51,6 +52,7 @@ type Participant = {
 type WaitingEntry = Participant;
 
 export default function EventPage() {
+  const { t, locale } = useLocale();
   const params = useParams<{ slug: string }>();
   const slug = params.slug;
 
@@ -158,7 +160,7 @@ export default function EventPage() {
   if (loading) {
     return (
       <main className="shell">
-        <div className="loading">Loading event...</div>
+        <div className="loading">{t('Loading event...')}</div>
       </main>
     );
   }
@@ -192,7 +194,7 @@ export default function EventPage() {
   const registrationAvailable = lifecycle === 'upcoming' && event.status === 'open';
 
   const date = new Date(`${event.event_date}T00:00:00`).toLocaleDateString(
-    'en-US',
+    locale === 'id' ? 'id-ID' : 'en-US',
     {
       weekday: 'long',
       day: 'numeric',
@@ -212,13 +214,14 @@ export default function EventPage() {
     <main className="event-shell">
       <header className="site-page-header">
         <a className="site-page-brand" href="/" aria-label="ROUND home"><img className="round-brand-logo" src="/round-logo.svg" alt="ROUND" /></a>
-        <a className="site-page-home-link" href="/"><AppIcon name="home" size={16} /> <span>Home</span></a>
+        <LanguageSwitch />
+          <a className="site-page-home-link" href="/"><AppIcon name="home" size={16} /> <span>{t('Home')}</span></a>
       </header>
       <header className="event-hero" data-reveal="hero">
         <div className="topline">
           <span className="brand-mark">FG / MATCHDAY</span>
           <span className="status">
-            ● {lifecycle === 'cancelled' ? 'EVENT CANCELLED' : lifecycle === 'completed' ? 'EVENT COMPLETED' : lifecycle === 'ongoing' ? 'MATCH IN PROGRESS' : event.status === 'open' ? 'REGISTRATION OPEN' : 'REGISTRATION CLOSED'}
+            ● {lifecycle === 'cancelled' ? t('EVENT CANCELLED') : lifecycle === 'completed' ? t('EVENT COMPLETED') : lifecycle === 'ongoing' ? t('MATCH IN PROGRESS') : event.status === 'open' ? t('REGISTRATION OPEN') : t('REGISTRATION CLOSED')}
           </span>
         </div>
 
@@ -246,7 +249,7 @@ export default function EventPage() {
           <div className="hero-match-row">
             <span className="hero-match-icon" aria-hidden="true"><AppIcon name="calendar" size={20} /></span>
             <div>
-              <span className="hero-match-label">MATCH DATE</span>
+              <span className="hero-match-label">{t('MATCH DATE')}</span>
               <strong>{date}</strong>
             </div>
           </div>
@@ -254,7 +257,7 @@ export default function EventPage() {
           <div className="hero-match-row">
             <span className="hero-match-icon" aria-hidden="true"><AppIcon name="clock" size={20} /></span>
             <div>
-              <span className="hero-match-label">KICK-OFF TIME</span>
+              <span className="hero-match-label">{t('KICK-OFF TIME')}</span>
               <strong>
                 {event.start_time.slice(0, 5)} WIB
                 {event.end_time ? ` – ${event.end_time.slice(0, 5)} WIB` : ''}
@@ -265,7 +268,7 @@ export default function EventPage() {
           <div className="hero-match-row">
             <span className="hero-match-icon" aria-hidden="true"><AppIcon name="map-pin" size={20} /></span>
             <div className="hero-match-location">
-              <span className="hero-match-label">MATCH LOCATION</span>
+              <span className="hero-match-label">{t('MATCH LOCATION')}</span>
               <strong>{event.venue_name}</strong>
               <span className="hero-match-address">{event.venue_address}</span>
               {event.maps_url && (
@@ -288,11 +291,11 @@ export default function EventPage() {
               {people.length}
               <small>/{event.capacity}</small>
             </b>
-            <span>REGISTERED PARTICIPANTS</span>
+            <span>{t('REGISTERED PARTICIPANTS')}</span>
           </div>
           <div>
             <b>{event.fee || '—'}</b>
-            <span>ENTRY FEE / PLAYER</span>
+            <span>{t('ENTRY FEE / PLAYER')}</span>
           </div>
         </div>
       </header>
@@ -301,7 +304,7 @@ export default function EventPage() {
         <article className="panel" data-reveal="panel">
           <div className="section-heading">
 
-            <h2>Facilities</h2>
+            <h2>{t('Facilities')}</h2>
           </div>
           {event.facilities?.length ? (
             <div className="facility-list">
@@ -313,17 +316,17 @@ export default function EventPage() {
               ))}
             </div>
           ) : (
-            <p className="muted">No facilities have been added yet.</p>
+            <p className="muted">{t('No facilities have been added yet.')}</p>
           )}
         </article>
       </section>
 
       {(event.photo_documentation_url || event.video_documentation_url) && (
         <section className="event-documentation-public" data-reveal="section">
-          <div className="event-documentation-heading"><div><h2>Event Documentation</h2><p>Relive the highlights from this match.</p></div></div>
+          <div className="event-documentation-heading"><div><h2>{t('Event Documentation')}</h2><p>{t('Relive the highlights from this match.')}</p></div></div>
           <div className="event-documentation-actions">
-            {event.photo_documentation_url && <a className="event-documentation-button photo" href={event.photo_documentation_url} target="_blank" rel="noopener noreferrer"><span><AppIcon name="image" size={22} /></span><b>Photo</b><small>Match photos</small><i><AppIcon name="external-link" size={17} /></i></a>}
-            {event.video_documentation_url && <a className="event-documentation-button video" href={event.video_documentation_url} target="_blank" rel="noopener noreferrer"><span><AppIcon name="play" size={22} /></span><b>Video</b><small>Match videos</small><i><AppIcon name="external-link" size={17} /></i></a>}
+            {event.photo_documentation_url && <a className="event-documentation-button photo" href={event.photo_documentation_url} target="_blank" rel="noopener noreferrer"><span><AppIcon name="image" size={22} /></span><b>Photo</b><small>{t('Match photos')}</small><i><AppIcon name="external-link" size={17} /></i></a>}
+            {event.video_documentation_url && <a className="event-documentation-button video" href={event.video_documentation_url} target="_blank" rel="noopener noreferrer"><span><AppIcon name="play" size={22} /></span><b>Video</b><small>{t('Match videos')}</small><i><AppIcon name="external-link" size={17} /></i></a>}
           </div>
         </section>
       )}
@@ -333,7 +336,7 @@ export default function EventPage() {
           <article className="panel" data-reveal="panel">
             <div className="section-heading">
 
-              <h2>Participants</h2>
+              <h2>{t('Participants')}</h2>
               <span className="count-pill">
                 {people.length} / {event.capacity}
               </span>
@@ -378,7 +381,7 @@ export default function EventPage() {
                 ))}
               </ol>
             ) : (
-              <div className="empty">No players yet.</div>
+              <div className="empty">{t('No players yet.')}</div>
             )}
 
             <h3 className="list-subtitle">
@@ -399,18 +402,18 @@ export default function EventPage() {
                     >
                       {p.paid ? 'PAID' : 'UNPAID'}
                     </span>
-                    <span className="joined">KEEPER</span>
+                    <span className="joined">{t('KEEPER')}</span>
                   </li>
                 ))}
               </ol>
             ) : (
-              <div className="empty">No goalkeepers yet.</div>
+              <div className="empty">{t('No goalkeepers yet.')}</div>
             )}
 
             <div className="public-waiting-list">
               <div className="public-waiting-head">
                 <div>
-                  <h3>WAITING LIST</h3>
+                  <h3>{t('WAITING LIST')}</h3>
                   <span>{waitingList.length} people on the waiting list</span>
                 </div>
                 <span className="waiting-live">● LIVE</span>
@@ -434,23 +437,23 @@ export default function EventPage() {
                     </div>
                   )}
                 </>
-              ) : <p className="empty">The waiting list is empty.</p>}
+              ) : <p className="empty">{t('The waiting list is empty.')}</p>}
             </div>
           </article>
         </div>
 
         <aside className="side-column">
           {registrationAvailable ? <article className="join-card" data-reveal="join">
-            <span className="eyebrow">SECURE YOUR SPOT</span>
+            <span className="eyebrow">{t('SECURE YOUR SPOT')}</span>
             <h2>
               Join the
               <br />
-              <em>game.</em>
+              <em>{t('game.')}</em>
             </h2>
-            <p>Enter your name and select a role. If the quota is full, you will automatically be added to the waiting list.</p>
+            <p>{t('Enter your name and select a role. If the quota is full, you will automatically be added to the waiting list.')}</p>
 
             <form onSubmit={join}>
-              <label htmlFor="player-role">POSITION</label>
+              <label htmlFor="player-role">{t('POSITION')}</label>
               <select
                 id="player-role"
                 value={role}
@@ -467,7 +470,7 @@ export default function EventPage() {
                 </option>
               </select>
 
-              <label htmlFor="player-name">PARTICIPANT NAME</label>
+              <label htmlFor="player-name">{t('PARTICIPANT NAME')}</label>
               <input
                 id="player-name"
                 value={name}
@@ -508,13 +511,13 @@ export default function EventPage() {
             <div className="privacy">
               🔒 Participants cannot edit or remove a name after registering.
             </div>
-          </article> : <article className="join-card event-status-card"><span className="eyebrow">MATCHDAY STATUS</span><h2>{lifecycle === 'cancelled' ? 'Event cancelled.' : lifecycle === 'completed' ? 'Event completed.' : lifecycle === 'ongoing' ? 'The match is in progress.' : 'Registration is closed.'}</h2><p>{lifecycle === 'cancelled' ? 'This event will not take place.' : lifecycle === 'completed' ? 'Thank you to all participants. Match documentation is available above if it has been uploaded.' : lifecycle === 'ongoing' ? 'Registration is closed because the match is in progress.' : 'Registration for this event has been closed by the organizer.'}</p></article>}
+          </article> : <article className="join-card event-status-card"><span className="eyebrow">{t('MATCHDAY STATUS')}</span><h2>{lifecycle === 'cancelled' ? 'Event cancelled.' : lifecycle === 'completed' ? 'Event completed.' : lifecycle === 'ongoing' ? 'The match is in progress.' : 'Registration is closed.'}</h2><p>{lifecycle === 'cancelled' ? 'This event will not take place.' : lifecycle === 'completed' ? 'Thank you to all participants. Match documentation is available above if it has been uploaded.' : lifecycle === 'ongoing' ? 'Registration is closed because the match is in progress.' : 'Registration for this event has been closed by the organizer.'}</p></article>}
 
         </aside>
       </section>
 
       <footer className="event-footer" data-reveal="footer">
-        FUN GAME MINI SOCCER <span>MINI SOCCER EVENTS</span>
+        FUN GAME MINI SOCCER <span>{t('MINI SOCCER EVENTS')}</span>
       </footer>
     </main>
   );

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { trackPageView } from '@/lib/analytics';
 import { getEventLifecycle } from '@/lib/event-status';
 import AppIcon from '@/lib/AppIcon';
+import { LanguageSwitch, useLocale } from '@/lib/locale';
 import HomeRecapSections from './HomeRecapSections';
 
 type EventItem = {
@@ -35,8 +36,8 @@ function localDateKey() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 }
 
-function formatDate(value: string) {
-  return new Date(`${value}T00:00:00`).toLocaleDateString('en-US', {
+function formatDate(value: string, locale: 'en' | 'id' = 'en') {
+  return new Date(`${value}T00:00:00`).toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-US', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
   });
 }
@@ -54,6 +55,7 @@ function EventArtwork({ event, className = '' }: { event: EventItem; className?:
 }
 
 export default function Home() {
+  const { t, locale } = useLocale();
   const [events, setEvents] = useState<EventItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -193,6 +195,7 @@ export default function Home() {
             <a href="#upcoming">EVENT</a>
             <a href="#history">HISTORY</a>
           </nav>
+          <LanguageSwitch />
           <a className="home-admin-link" href="/admin"><AppIcon name="external-link" size={15} /> <span>Admin</span></a>
         </header>
 
@@ -207,40 +210,40 @@ export default function Home() {
         <section className="home-section home-upcoming" id="upcoming" data-reveal="section">
           <div className="home-section-card">
             <div className="home-section-heading">
-              <div><h2>Upcoming Matches</h2><p>Find your next game and join the match.</p></div>
+              <div><h2>{t('Upcoming Matches')}</h2><p>{t('Find your next game and join the match.')}</p></div>
               <a href="/event">View All Events <span>→</span></a>
             </div>
-            {loading ? <div className="home-state">Loading event...</div> : error ? <div className="home-state">{error}</div> : featured ? (
+            {loading ? <div className="home-state">{t('Loading event...')}</div> : error ? <div className="home-state">{error}</div> : featured ? (
               <article className="home-featured-event" data-reveal="card">
                 <a href={`/event/${featured.slug}`} className="home-featured-image" aria-label={`Lihat ${featured.title}`}>
                   <EventArtwork event={featured} />
                 </a>
                 <div className="home-featured-details">
-                  <span className={`home-open-pill ${featured.status !== 'open' || getEventLifecycle(featured) === 'ongoing' || featuredFullyBooked ? 'is-closed' : featuredPaymentQueue ? 'is-queue' : ''}`}><i /> {getEventLifecycle(featured) === 'ongoing' ? 'Match in Progress' : featuredFullyBooked ? 'Fully Booked' : featuredPaymentQueue ? 'Payment Queue' : featured.status === 'open' ? 'Registration Open' : 'Registration Closed'}</span>
+                  <span className={`home-open-pill ${featured.status !== 'open' || getEventLifecycle(featured) === 'ongoing' || featuredFullyBooked ? 'is-closed' : featuredPaymentQueue ? 'is-queue' : ''}`}><i /> {getEventLifecycle(featured) === 'ongoing' ? t('Match in Progress') : featuredFullyBooked ? t('Fully Booked') : featuredPaymentQueue ? t('Payment Queue') : featured.status === 'open' ? t('Registration Open') : t('Registration Closed')}</span>
                   <h3>{featured.title}</h3>
                   <div className="home-event-facts">
-                    <span><AppIcon name="calendar" size={18} /><b>{formatDate(featured.event_date)}</b></span>
+                    <span><AppIcon name="calendar" size={18} /><b>{formatDate(featured.event_date, locale)}</b></span>
                     <span><AppIcon name="clock" size={18} /><b>{featured.start_time.slice(0, 5)}{featured.end_time ? ` – ${featured.end_time.slice(0, 5)}` : ''} WIB</b></span>
                     <span><AppIcon name="map-pin" size={18} /><b>{featured.venue_name}</b></span>
                   </div>
                   <div className={`home-slot-summary ${featuredPaymentQueue ? 'is-payment-queue' : ''}`} aria-label="Participant slot availability">
                     <div className="home-slot-item">
                       <span className="home-slot-icon" aria-hidden="true"><AppIcon name="player" size={20} /></span>
-                      <div><small>Player Slots</small><strong><em>{featuredPlayerCount}</em> / {featuredPlayerCapacity}</strong></div>
+                      <div><small>{t('Player Slots')}</small><strong><em>{featuredPlayerCount}</em> / {featuredPlayerCapacity}</strong></div>
                     </div>
                     <div className="home-slot-item">
                       <span className="home-slot-icon keeper" aria-hidden="true"><AppIcon name="goalkeeper" size={20} /></span>
-                      <div><small>Goalkeeper Slots</small><strong><em>{featuredKeeperCount}</em> / {featuredKeeperCapacity}</strong></div>
+                      <div><small>{t('Goalkeeper Slots')}</small><strong><em>{featuredKeeperCount}</em> / {featuredKeeperCapacity}</strong></div>
                     </div>
                     {!featuredPaymentQueue && (
                       <span className={`home-slot-remaining ${featuredFullyBooked ? 'is-full' : ''}`}>
-                        {featuredFullyBooked ? 'Fully Booked' : `Sisa ${featuredRemainingSlots} Slot`}
+                        {featuredFullyBooked ? t('Fully Booked') : `Sisa ${featuredRemainingSlots} Slot`}
                       </span>
                     )}
                   </div>
                   <section className={`home-payment-progress ${featuredPaymentTone}`} aria-label={`Payment progress: ${featuredPaidCount} of ${featuredRegisteredCount} participants paid, ${featuredPaymentPercent} percent`}>
                     <div className="home-payment-progress-head">
-                      <div className="home-payment-progress-title"><AppIcon name="wallet" size={17} /><strong>Payment Progress</strong></div>
+                      <div className="home-payment-progress-title"><AppIcon name="wallet" size={17} /><strong>{t('Payment Progress')}</strong></div>
                       <span className="home-payment-percent">{featuredPaymentPercent}% Paid</span>
                     </div>
                     <div className="home-payment-progress-stats">
@@ -253,19 +256,19 @@ export default function Home() {
                     {featuredPaymentQueue && (
                       <div className="home-payment-priority" role="note">
                         <strong><AppIcon name="info" size={14} /> WAITING LIST PRIORITY</strong>
-                        <span className="home-payment-audience">FOR PLAYERS ON THE WAITING LIST</span>
-                        <p>Once your payment is confirmed, you will receive priority to move to the active list.</p>
+                        <span className="home-payment-audience">{t('FOR PLAYERS ON THE WAITING LIST')}</span>
+                        <p>{t('Once your payment is confirmed, you will receive priority to move to the active list.')}</p>
                       </div>
                     )}
                   </section>
                   <div className="home-featured-bottom">
-                    <div className="home-fee-block"><small>ENTRY FEE</small><strong>{featured.fee || 'Contact Admin'}</strong><small className="home-fee-unit">/ Player</small></div>
-                    <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? (featuredPaymentQueue || featuredFullyBooked ? 'Join the Queue' : 'Join the Game') : 'View Details'} <span>→</span></a>
+                    <div className="home-fee-block"><small>{t('ENTRY FEE')}</small><strong>{featured.fee || 'Contact Admin'}</strong><small className="home-fee-unit">/ Player</small></div>
+                    <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? (featuredPaymentQueue || featuredFullyBooked ? t('Join the Queue') : t('Join the Game')) : t('View Details')} <span>→</span></a>
                   </div>
                 </div>
               </article>
             ) : (
-              <div className="home-state"><strong>No events are currently open.</strong><span>Stay tuned for the next match.</span></div>
+              <div className="home-state"><strong>{t('No events are currently open.')}</strong><span>{t('Stay tuned for the next match.')}</span></div>
             )}
           </div>
         </section>
@@ -275,25 +278,25 @@ export default function Home() {
         <section className="home-section home-history" id="history" data-reveal="section">
           <div className="home-section-card">
             <div className="home-section-heading round-home-heading">
-              <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="history" size={22}/></span><div><h2>Event History</h2><p>Highlights from previous matches.</p></div></div>
+              <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="history" size={22}/></span><div><h2>{t('Event History')}</h2><p>{t('Highlights from previous matches.')}</p></div></div>
               <a href="/event?tab=history">View All <span>→</span></a>
             </div>
-            {loading ? <div className="home-state">Loading event history...</div> : history.length ? (
+            {loading ? <div className="home-state">{t('Loading event history...')}</div> : history.length ? (
               <div className="home-history-grid">
                 {history.slice(0, 3).map((event) => (
                   <a className="home-history-card" href={`/event/${event.slug}`} key={event.id} data-reveal="history-card">
                     <EventArtwork event={event} />
                     <div className="home-history-info">
-                      {getEventLifecycle(event) === 'cancelled' && <span className="home-cancelled-pill">Cancelled</span>}
+                      {getEventLifecycle(event) === 'cancelled' && <span className="home-cancelled-pill">{t('Cancelled')}</span>}
                       <h3>{event.title}</h3>
-                      <p><AppIcon name="calendar" size={14} /> {formatDate(event.event_date)}</p>
+                      <p><AppIcon name="calendar" size={14} /> {formatDate(event.event_date, locale)}</p>
                       <p><AppIcon name="map-pin" size={14} /> {event.venue_name}</p>
                       <span className="home-history-link">View Details →</span>
                     </div>
                   </a>
                 ))}
               </div>
-            ) : !loading && <div className="home-state">Completed events will appear here.</div>}
+            ) : !loading && <div className="home-state">{t('Completed events will appear here.')}</div>}
           </div>
         </section>
 

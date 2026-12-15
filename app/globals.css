@@ -5514,3 +5514,7 @@ body {
 }
 .home-page .home-payment-audience{display:block;color:#8a6845;font-family:'DM Sans',sans-serif;font-size:9px;font-weight:800;line-height:1.2;letter-spacing:.65px;text-transform:uppercase}
 @media(max-width:760px){.home-page .home-payment-audience{font-size:8px;letter-spacing:.55px}}
+
+
+.round-language-switch{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:34px;padding:0 10px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.06em;cursor:pointer;flex:0 0 auto}
+.round-language-switch:focus-visible{outline:2px solid #9bd85c;outline-offset:3px}
