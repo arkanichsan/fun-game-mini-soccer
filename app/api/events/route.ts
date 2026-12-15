@@ -25,7 +25,7 @@ export async function GET() {
   }
 
   const [{ data: participants, error: participantsError }, { data: waiting, error: waitingError }] = await Promise.all([
-    supabase.from('participants').select('id,event_id,role').in('event_id', ids),
+    supabase.from('participants').select('id,event_id,role,paid').in('event_id', ids),
     supabase.from('event_waiting_list').select('id,event_id').in('event_id', ids),
   ]);
 
@@ -41,6 +41,8 @@ export async function GET() {
       waiting_count: eventWaiting.length,
       player_count: eventParticipants.filter((person: any) => (person.role || 'player') === 'player').length,
       goalkeeper_count: eventParticipants.filter((person: any) => person.role === 'goalkeeper').length,
+      paid_player_count: eventParticipants.filter((person: any) => (person.role || 'player') === 'player' && person.paid === true).length,
+      paid_goalkeeper_count: eventParticipants.filter((person: any) => person.role === 'goalkeeper' && person.paid === true).length,
     };
   });
 

@@ -26,6 +26,8 @@ type EventItem = {
   capacity?: number;
   player_count?: number;
   goalkeeper_count?: number;
+  paid_player_count?: number;
+  paid_goalkeeper_count?: number;
 };
 
 function localDateKey() {
@@ -163,8 +165,14 @@ export default function Home() {
   const featuredKeeperCapacity = featured?.goalkeeper_capacity ?? 0;
   const featuredPlayerCount = featured?.player_count ?? 0;
   const featuredKeeperCount = featured?.goalkeeper_count ?? 0;
+  const featuredPaidPlayerCount = featured?.paid_player_count ?? 0;
+  const featuredPaidKeeperCount = featured?.paid_goalkeeper_count ?? 0;
   const featuredRemainingSlots = Math.max(0, featuredPlayerCapacity - featuredPlayerCount)
     + Math.max(0, featuredKeeperCapacity - featuredKeeperCount);
+  const featuredAllSlotsPaid = featuredPaidPlayerCount >= featuredPlayerCapacity
+    && featuredPaidKeeperCount >= featuredKeeperCapacity;
+  const featuredPaymentQueue = featuredRemainingSlots === 0 && !featuredAllSlotsPaid;
+  const featuredFullyBooked = featuredRemainingSlots === 0 && featuredAllSlotsPaid;
 
   return (
     <main className="home-page">
@@ -200,7 +208,7 @@ export default function Home() {
                   <EventArtwork event={featured} />
                 </a>
                 <div className="home-featured-details">
-                  <span className={`home-open-pill ${featured.status !== 'open' || getEventLifecycle(featured) === 'ongoing' ? 'is-closed' : ''}`}><i /> {getEventLifecycle(featured) === 'ongoing' ? 'Match in Progress' : featured.status === 'open' ? 'Registration Open' : 'Registration Closed'}</span>
+                  <span className={`home-open-pill ${featured.status !== 'open' || getEventLifecycle(featured) === 'ongoing' || featuredFullyBooked ? 'is-closed' : featuredPaymentQueue ? 'is-queue' : ''}`}><i /> {getEventLifecycle(featured) === 'ongoing' ? 'Match in Progress' : featuredFullyBooked ? 'Fully Booked' : featuredPaymentQueue ? 'Payment Queue' : featured.status === 'open' ? 'Registration Open' : 'Registration Closed'}</span>
                   <h3>{featured.title}</h3>
                   <div className="home-event-facts">
                     <span><AppIcon name="calendar" size={18} /><b>{formatDate(featured.event_date)}</b></span>
@@ -216,13 +224,20 @@ export default function Home() {
                       <span className="home-slot-icon keeper" aria-hidden="true"><AppIcon name="goalkeeper" size={20} /></span>
                       <div><small>Goalkeeper Slots</small><strong><em>{featuredKeeperCount}</em> / {featuredKeeperCapacity}</strong></div>
                     </div>
-                    <span className={`home-slot-remaining ${featuredRemainingSlots === 0 ? 'is-full' : ''}`}>
-                      {featuredRemainingSlots === 0 ? 'Fully Booked' : `Sisa ${featuredRemainingSlots} Slot`}
-                    </span>
+                    {featuredPaymentQueue ? (
+                      <div className="home-payment-priority" role="note">
+                        <strong><AppIcon name="info" size={15} /> PAYMENT PRIORITY</strong>
+                        <p>Once your payment is marked as paid, you automatically move to the top of the waiting list. Promotion to the main participant list is handled manually by the admin.</p>
+                      </div>
+                    ) : (
+                      <span className={`home-slot-remaining ${featuredFullyBooked ? 'is-full' : ''}`}>
+                        {featuredFullyBooked ? 'Fully Booked' : `Sisa ${featuredRemainingSlots} Slot`}
+                      </span>
+                    )}
                   </div>
                   <div className="home-featured-bottom">
                     <div className="home-fee-block"><small>ENTRY FEE</small><strong>{featured.fee || 'Contact Admin'}</strong><small className="home-fee-unit">/ Player</small></div>
-                    <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? (featuredRemainingSlots === 0 ? 'Join Waiting List' : 'Register Now') : 'View Details'} <span>→</span></a>
+                    <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? (featuredPaymentQueue ? 'Join Waiting List' : featuredFullyBooked ? 'View Details' : 'Register Now') : 'View Details'} <span>→</span></a>
                   </div>
                 </div>
               </article>

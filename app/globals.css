@@ -5468,3 +5468,13 @@ body {
 }
 .round-home-awards .round-award-public > strong,
 .round-home-awards .round-award-public > span { text-align: center; }
+
+
+/* Homepage payment queue notice: vintage-brown priority panel. */
+.home-open-pill.is-queue{background:#f1e2cc;color:#76502f}
+.home-open-pill.is-queue i{background:#b7834f}
+.home-payment-priority{grid-column:1/-1;width:100%;display:grid;gap:7px;padding:12px 14px;border:1px solid #d4b995;border-radius:12px;background:#ead7bd;color:#624329}
+.home-payment-priority>strong{display:flex;align-items:center;gap:7px;color:#68472d;font-size:10px;font-weight:900;letter-spacing:.7px}
+.home-payment-priority>strong svg{flex:none}
+.home-payment-priority p{margin:0;color:#654a34;font-size:10px;line-height:1.55;font-weight:600}
+@media(max-width:760px){.home-payment-priority{padding:10px 11px}.home-payment-priority p{font-size:9px}}
