@@ -259,7 +259,7 @@ export default function Home() {
                   </section>
                   <div className="home-featured-bottom">
                     <div className="home-fee-block"><small>ENTRY FEE</small><strong>{featured.fee || 'Contact Admin'}</strong><small className="home-fee-unit">/ Player</small></div>
-                    <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? (featuredPaymentQueue ? 'Join Waiting List' : featuredFullyBooked ? 'View Details' : 'Register Now') : 'View Details'} <span>→</span></a>
+                    <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? (featuredPaymentQueue || featuredFullyBooked ? 'Join the Queue' : 'Join the Game') : 'View Details'} <span>→</span></a>
                   </div>
                 </div>
               </article>
