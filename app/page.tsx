@@ -240,7 +240,7 @@ export default function Home() {
                   </div>
                   <section className={`home-payment-progress ${featuredPaymentTone}`} aria-label={`Payment progress: ${featuredPaidCount} of ${featuredRegisteredCount} participants paid, ${featuredPaymentPercent} percent`}>
                     <div className="home-payment-progress-head">
-                      <div className="home-payment-progress-title"><AppIcon name="wallet" size={21} /><strong>Payment Progress</strong></div>
+                      <div className="home-payment-progress-title"><AppIcon name="wallet" size={17} /><strong>Payment Progress</strong></div>
                       <span className="home-payment-percent">{featuredPaymentPercent}% Paid</span>
                     </div>
                     <div className="home-payment-progress-stats">
@@ -250,13 +250,13 @@ export default function Home() {
                     <div className="home-payment-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={featuredPaymentPercent} aria-label="Paid participants">
                       <span style={{ width: `${featuredPaymentPercent}%` }} />
                     </div>
+                    {featuredPaymentQueue && (
+                      <div className="home-payment-priority" role="note">
+                        <strong><AppIcon name="info" size={14} /> PAYMENT PRIORITY</strong>
+                        <p>Once your payment is marked as paid, you automatically move to the top of the waiting list.</p>
+                      </div>
+                    )}
                   </section>
-                  {featuredPaymentQueue && (
-                    <div className="home-payment-priority" role="note">
-                      <strong><AppIcon name="info" size={15} /> PAYMENT PRIORITY</strong>
-                      <p>Once your payment is marked as paid, you automatically move to the top of the waiting list.</p>
-                    </div>
-                  )}
                   <div className="home-featured-bottom">
                     <div className="home-fee-block"><small>ENTRY FEE</small><strong>{featured.fee || 'Contact Admin'}</strong><small className="home-fee-unit">/ Player</small></div>
                     <a href={`/event/${featured.slug}`}>{featured.status === 'open' && getEventLifecycle(featured) === 'upcoming' ? (featuredPaymentQueue ? 'Join Waiting List' : featuredFullyBooked ? 'View Details' : 'Register Now') : 'View Details'} <span>→</span></a>
