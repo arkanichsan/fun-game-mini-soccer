@@ -227,7 +227,7 @@ export default function Home() {
                     {featuredPaymentQueue ? (
                       <div className="home-payment-priority" role="note">
                         <strong><AppIcon name="info" size={15} /> PAYMENT PRIORITY</strong>
-                        <p>Once your payment is marked as paid, you automatically move to the top of the waiting list. Promotion to the main participant list is handled manually by the admin.</p>
+                        <p>Once your payment is marked as paid, you automatically move to the top of the waiting list.</p>
                       </div>
                     ) : (
                       <span className={`home-slot-remaining ${featuredFullyBooked ? 'is-full' : ''}`}>
