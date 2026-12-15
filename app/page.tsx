@@ -201,7 +201,7 @@ export default function Home() {
 
         <section className="home-hero" data-reveal="hero">
           <div className="home-hero-copy">
-            <h1>WHERE PEOPLE<br /><em>COME TOGETHER</em></h1>
+            <h1>{t('WHERE PEOPLE')}<br /><em>{t('COME TOGETHER')}</em></h1>
             <p>Discover activities, meet new people, and create meaningful experiences.</p>
           </div>
           <div className="home-hero-watermark" aria-hidden="true"><AppIcon name="ball" size={150} /></div>
@@ -237,18 +237,18 @@ export default function Home() {
                     </div>
                     {!featuredPaymentQueue && (
                       <span className={`home-slot-remaining ${featuredFullyBooked ? 'is-full' : ''}`}>
-                        {featuredFullyBooked ? t('Fully Booked') : `Sisa ${featuredRemainingSlots} Slot`}
+                        {featuredFullyBooked ? t('Fully Booked') : `${t('Sisa')} ${featuredRemainingSlots} Slot`}
                       </span>
                     )}
                   </div>
                   <section className={`home-payment-progress ${featuredPaymentTone}`} aria-label={`Payment progress: ${featuredPaidCount} of ${featuredRegisteredCount} participants paid, ${featuredPaymentPercent} percent`}>
                     <div className="home-payment-progress-head">
                       <div className="home-payment-progress-title"><AppIcon name="wallet" size={17} /><strong>{t('Payment Progress')}</strong></div>
-                      <span className="home-payment-percent">{featuredPaymentPercent}% Paid</span>
+                      <span className="home-payment-percent">{featuredPaymentPercent}% {t('Paid')}</span>
                     </div>
                     <div className="home-payment-progress-stats">
-                      <strong>{featuredPaidCount} / {featuredRegisteredCount} Paid</strong>
-                      <span>{featuredUnpaidCount} Unpaid</span>
+                      <strong>{featuredPaidCount} / {featuredRegisteredCount} {t('Paid')}</strong>
+                      <span>{featuredUnpaidCount} {t('Unpaid')}</span>
                     </div>
                     <div className="home-payment-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={featuredPaymentPercent} aria-label="Paid participants">
                       <span style={{ width: `${featuredPaymentPercent}%` }} />

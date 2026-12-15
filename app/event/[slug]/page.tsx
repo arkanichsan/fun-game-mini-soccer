@@ -226,18 +226,18 @@ export default function EventPage() {
         </div>
 
         <div className="hero-copy">
-          <span className="eyebrow">LET'S PLAY TOGETHER</span>
+          <span className="eyebrow">{t("LET'S PLAY TOGETHER")}</span>
           <h1>{event.title}</h1>
         </div>
 
           {!!event.event_images?.length && (
-            <div className="event-photo-gallery" data-reveal="gallery" aria-label="Venue photo gallery">
+            <div className="event-photo-gallery" data-reveal="gallery" aria-label={t("Venue photo gallery")}>
               <div className="event-photo-main">
                 <img src={event.event_images[Math.min(activeGalleryImage, event.event_images.length - 1)]} alt={`Venue photo ${activeGalleryImage + 1}`} />
                 <span className="event-photo-counter">{activeGalleryImage + 1} / {event.event_images.length}</span>
                 {event.event_images.length > 1 && <>
-                  <button type="button" className="event-photo-nav prev" aria-label="Previous photo" onClick={() => setActiveGalleryImage((activeGalleryImage - 1 + event.event_images!.length) % event.event_images!.length)}>‹</button>
-                  <button type="button" className="event-photo-nav next" aria-label="Next photo" onClick={() => setActiveGalleryImage((activeGalleryImage + 1) % event.event_images!.length)}>›</button>
+                  <button type="button" className="event-photo-nav prev" aria-label={t("Previous photo")} onClick={() => setActiveGalleryImage((activeGalleryImage - 1 + event.event_images!.length) % event.event_images!.length)}>‹</button>
+                  <button type="button" className="event-photo-nav next" aria-label={t("Next photo")} onClick={() => setActiveGalleryImage((activeGalleryImage + 1) % event.event_images!.length)}>›</button>
                 </>}
               </div>
               {event.event_images.length > 1 && <div className="event-photo-thumbs">{event.event_images.map((url, index) => <button type="button" key={url} className={activeGalleryImage === index ? 'active' : ''} onClick={() => setActiveGalleryImage(index)} aria-label={`View photo ${index + 1}`}><img src={url} alt={`Venue thumbnail ${index + 1}`} /></button>)}</div>}

@@ -7,6 +7,21 @@ type LocaleContextValue = { locale: Locale; setLocale: (locale: Locale) => void;
 const LocaleContext = createContext<LocaleContextValue>({ locale: 'en', setLocale: () => undefined, t: (value) => value });
 
 const id: Record<string, string> = {
+  'No event history yet.': 'Belum ada riwayat event.',
+  'There are no events yet.': 'Belum ada event.',
+  'Video documentation': 'Dokumentasi video',
+  'Photo documentation': 'Dokumentasi foto',
+  'Video': 'Video',
+  'Photo': 'Foto',
+  'PLAY TOGETHER · STAY CONNECTED': 'MAIN BARENG · TETAP TERHUBUNG',
+  'Venue photo': 'Foto venue',
+  'Next photo': 'Foto berikutnya',
+  'Previous photo': 'Foto sebelumnya',
+  'Venue photo gallery': 'Galeri foto venue',
+  'MATCHDAY': 'HARI PERTANDINGAN',
+  'LET\'S PLAY TOGETHER': 'YUK MAIN BARENG',
+  'Paid participants': 'Peserta yang sudah lunas',
+  '% Paid': '% Lunas',
   'TEMPAT KITA': 'TEMPAT KITA',
   'BERTEMU BERSAMA': 'BERTEMU BERSAMA',
   'Sisa': 'Sisa',
