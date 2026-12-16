@@ -3366,7 +3366,7 @@
 }
 
 
-/* ROUND results, awards and all-time statistics — isolated feature styles. */
+/* ROUND results, awards and all-time statistics ï¿½ isolated feature styles. */
 .round-admin-panel{display:flex;flex-direction:column;gap:18px;margin:20px 0 32px;padding:22px;border:1px solid #dfe8dc;border-radius:20px;background:#fff;box-shadow:0 10px 30px rgba(20,48,33,.06)}
 .round-admin-top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
 .round-admin-top h2{margin:5px 0;color:#17382c;font-size:32px;font-weight:900}
@@ -3797,7 +3797,7 @@
 }
 
 
-/* ROUND Emerald Luxury — full visual treatment for public All-Time Statistics. */
+/* ROUND Emerald Luxury ï¿½ full visual treatment for public All-Time Statistics. */
 .round-home-alltime .round-home-card{
   position:relative;
   overflow:hidden;
@@ -3983,7 +3983,7 @@
 }
 
 
-/* ROUND All-Time Statistics — Ivory Champagne Luxury (homepage palette refinement). */
+/* ROUND All-Time Statistics ï¿½ Ivory Champagne Luxury (homepage palette refinement). */
 .round-home-alltime .round-home-card{
   background:
     radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.98) 0%,transparent 44%),
@@ -4583,7 +4583,7 @@
 .round-event-story-footer span{font-size:clamp(5px,1.25vw,6px);font-weight:700;letter-spacing:.25px}
 @media(max-width:600px){.round-home-heading{align-items:flex-start}.round-event-share-stack{max-width:46%}.round-event-badge{max-width:100%;white-space:normal;text-align:right;justify-content:flex-end}.round-share-event-trigger{font-size:9px;padding:7px 9px}}
 
-/* ROUND event recap poster v2 — editorial hierarchy, photo-led layout. */
+/* ROUND event recap poster v2 ï¿½ editorial hierarchy, photo-led layout. */
 .round-event-story-poster-v2{gap:1.65%;padding:6% 6.5% 4.5%;background:radial-gradient(ellipse at 82% 12%,rgba(190,151,83,.16),transparent 34%),linear-gradient(155deg,#183b2d 0%,#102b21 58%,#0b211a 100%);color:#f7f1e4}
 .round-event-story-poster-v2:before{inset:3.2%;border:1px solid rgba(226,196,137,.48)}
 .round-story-v2-header{height:12%;flex:none;display:grid;grid-template-columns:24% 1fr;align-items:center;gap:5%;border-bottom:1px solid rgba(226,196,137,.42);padding-bottom:3%}
@@ -4642,7 +4642,7 @@
 .round-export-capture .round-award-public-placeholder{background:#e8d8b9!important;color:#70421f!important}
 .round-export-capture .round-public-standings{background:#f5ead7!important;border-color:#d8c39d!important}
 
-/* ROUND vintage paper background — visual layer only; page content/layout stays unchanged. */
+/* ROUND vintage paper background ï¿½ visual layer only; page content/layout stays unchanged. */
 html, body { min-height: 100%; }
 body {
   background-color: #f7f0e3;
@@ -4681,7 +4681,7 @@ body {
 }
 
 
-/* ROUND card depth pass — stronger visible elevation on all public-page card surfaces. */
+/* ROUND card depth pass ï¿½ stronger visible elevation on all public-page card surfaces. */
 .home-page .home-section-card,
 .home-page .home-featured-event,
 .home-page .home-history-card,
@@ -4708,7 +4708,7 @@ body {
   filter: drop-shadow(0 4px 5px rgba(74, 51, 27, 0.10));
 }
 
-/* ROUND deeper card elevation — firmer contact shadow and longer warm cast shadow. */
+/* ROUND deeper card elevation ï¿½ firmer contact shadow and longer warm cast shadow. */
 .home-page .home-section-card,
 .home-page .home-featured-event,
 .home-page .home-history-card,
@@ -4905,7 +4905,7 @@ body {
   .admin-menu-backdrop { top:64px; height:calc(100dvh - 64px); }
 }
 
-/* ROUND Soft Editorial Elevation — quiet depth for primary cards across the app. */
+/* ROUND Soft Editorial Elevation ï¿½ quiet depth for primary cards across the app. */
 .home-page .home-section-card,
 .home-page .home-featured-event,
 .home-page .round-home-card,
@@ -5050,7 +5050,7 @@ body {
   display: none !important;
 }
 
-/* ROUND tactile elevation pass — distinct contact edge, restrained ambient shadow, and top highlight. */
+/* ROUND tactile elevation pass ï¿½ distinct contact edge, restrained ambient shadow, and top highlight. */
 .home-page .home-section-card,
 .home-page .home-section-card:hover,
 .home-page .home-featured-event,
@@ -5134,7 +5134,7 @@ body {
   transform: none !important;
 }
 
-/* Premium Tactile 3D prototype — All-Time only. Build depth from a defined edge, not a larger blur. */
+/* Premium Tactile 3D prototype ï¿½ All-Time only. Build depth from a defined edge, not a larger blur. */
 .home-page .round-home-alltime > .round-home-card,
 .home-page .round-home-alltime > .round-home-card:hover {
   background: linear-gradient(155deg, #fffef9 0%, #f7f3e8 58%, #f0ecdf 100%) !important;
@@ -5217,7 +5217,7 @@ body {
   outline-offset: -2px;
 }
 
-/* ROUND primary-card elevation system — extend the approved All-Time tactile finish. */
+/* ROUND primary-card elevation system ï¿½ extend the approved All-Time tactile finish. */
 /* Homepage hero and upcoming-event surfaces. */
 .home-page .home-hero,
 .home-page .home-hero:hover,
@@ -5559,3 +5559,21 @@ body {
 .asset-table-wrap{overflow-x:auto;border:1px solid #e7e1d4;border-radius:13px;background:#fffdf8}.asset-table{width:100%;border-collapse:collapse;min-width:760px}.asset-table th{padding:12px 13px;background:#f5f2e9;color:#7b887e;text-align:left;font-size:9px;font-weight:900;letter-spacing:.7px}.asset-table td{padding:13px;border-top:1px solid #eeeae1;color:#536257;font-size:11px}.asset-table td strong{color:#173b2b}.asset-history-button{padding:6px 9px;border:1px solid #dfe5db;border-radius:7px;background:#fff;color:#315d45;font-size:10px;font-weight:800}
 .asset-purchase-history{padding:10px 4px}.asset-purchase-history>strong{display:block;margin-bottom:8px;color:#536257;font-size:9px;letter-spacing:.8px}.asset-purchase-row{display:grid;grid-template-columns:130px 1fr auto;gap:12px;padding:8px 0;border-top:1px solid #eeeae1;color:#66736a;font-size:10px}.asset-purchase-row b{color:#17623e}.asset-purchase-row small{grid-column:1/-1;color:#879187}.asset-empty{padding:28px;border:1px dashed #d9d8cc;border-radius:12px;background:#fffdf8;color:#7b887e;text-align:center;font-size:12px}
 @media(max-width:760px){.asset-panel-toolbar{flex-direction:column;align-items:stretch}.asset-primary-button{width:100%}.asset-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.asset-kpis article{padding:13px}.asset-form{padding:15px}.asset-form-grid{grid-template-columns:1fr}.asset-form-wide{grid-column:auto}.asset-table-heading{align-items:stretch;flex-direction:column}.asset-table-heading input{max-width:none}.asset-total-preview{flex-wrap:wrap}.asset-total-preview small{width:100%;margin-left:0}.asset-purchase-row{grid-template-columns:1fr auto}.asset-purchase-row span:nth-child(2){grid-column:1/-1;grid-row:2}}
+
+/* Asset history: compact, readable purchase rows on narrow screens */
+@media(max-width:760px){
+ .asset-table{min-width:0;table-layout:fixed}
+ .asset-table th:nth-child(2),.asset-table td:nth-child(2),.asset-table th:nth-child(4),.asset-table td:nth-child(4),.asset-table th:nth-child(5),.asset-table td:nth-child(5){display:none}
+ .asset-table th:nth-child(1),.asset-table td:nth-child(1){width:48%;overflow-wrap:anywhere}
+ .asset-table th:nth-child(3),.asset-table td:nth-child(3){width:18%;text-align:center}
+ .asset-table th:nth-child(6),.asset-table td:nth-child(6){width:34%;text-align:right}
+ .asset-table td{padding:13px 10px}
+ .asset-table td[colspan="6"]{display:table-cell!important;width:100%;padding:0 12px}
+ .asset-purchase-history{padding:13px 0}
+ .asset-purchase-history>strong{font-size:10px;line-height:1.5;margin-bottom:10px}
+ .asset-purchase-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;padding:11px 0;font-size:11px}
+ .asset-purchase-row span:first-child{grid-column:1/-1;color:#78857c;font-size:10px}
+ .asset-purchase-row span:nth-child(2){grid-column:1;grid-row:2}
+ .asset-purchase-row b{grid-column:2;grid-row:2;white-space:nowrap}
+ .asset-purchase-row small{grid-column:1/-1}
+}
