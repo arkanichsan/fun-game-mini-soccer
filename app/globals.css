@@ -5527,3 +5527,12 @@ body {
 .home-header.is-scrolled .round-language-switch,.site-page-header.is-scrolled .round-language-switch{color:#fff;border-color:#182E26;background:#182E26}
 .home-header.is-scrolled .round-language-switch:hover,.site-page-header.is-scrolled .round-language-switch:hover{color:#A3E635;border-color:#182E26;background:#182E26}
 @media(max-width:760px){.home-header-actions,.site-page-header-actions{gap:8px}.round-language-switch{height:40px;min-width:48px;padding:0 12px;border-radius:10px;font-size:11px}}
+
+
+/* Financial overview cards must remain opaque against the admin paper background. */
+.admin-shell .financial-overview-grid > .financial-subpanel {
+  background: #fffdf8 !important;
+  border: 1px solid #e7e1d4 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 16px rgba(57, 47, 31, .07) !important;
+}
