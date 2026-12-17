@@ -558,10 +558,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   playerColumn: { paddingRight: 16, borderRight: '1px solid #b7c5bd', minWidth: 0 },
   keeperColumn: { minWidth: 0 },
-  waitingSection: {
-    padding: '22px 0',
-    borderBottom: '1px solid #b7c5bd',
-  },
+  waitingSection: { padding: '12px 0 6px' },
   waitingHeader: {
     display: 'flex',
     justifyContent: 'space-between',
@@ -575,21 +572,9 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 14,
     letterSpacing: 1,
   },
-  waitingColumns: {
-    display: 'grid',
-    gridTemplateColumns: '1fr',
-    gap: 14,
-  },
-  waitingColumn: { display: 'grid', alignContent: 'start', gap: 7, minWidth: 0, fontSize: 14 },
-  waitingRow: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 7,
-    minWidth: 0,
-    minHeight: 36,
-    borderBottom: '1px solid #edf0ec',
-    fontSize: 14,
-  },
+  waitingColumns: { display: 'grid', gridTemplateColumns: '1fr', gap: 8 },
+  waitingColumn: { display: 'grid', alignContent: 'start', gap: 3, minWidth: 0, fontSize: 12 },
+  waitingRow: { display: 'flex', alignItems: 'center', gap: 5, minWidth: 0, minHeight: 25, fontSize: 12 },
   paymentCheck: {
     width: 19,
     height: 19,
