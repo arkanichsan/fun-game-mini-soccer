@@ -5599,3 +5599,12 @@ body {
 .round-event-documentation-link:hover{transform:none;filter:none;background:#efe0c2}
 .round-event-documentation-link.is-photos,.round-event-documentation-link.is-videos{border-color:#d9c49b;background:#f7efdf;color:#70421f}
 .round-event-documentation-link svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;flex:none}
+
+/* Restore the approved documentation colors; keep only typography and icon refinements. */
+.round-event-documentation{background:linear-gradient(145deg,#fffaf0 0%,#f5ead7 100%)!important;border-color:#e5d4b4!important}
+.round-event-documentation-heading{min-height:43px!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:11px!important;background:#70421f!important;color:#fff8e9!important;font-family:'DM Sans',sans-serif!important;font-size:15px!important;font-weight:800!important;letter-spacing:0!important}
+.round-event-documentation-heading svg{width:18px!important;height:18px!important;color:#f2dfbd!important;stroke:#f2dfbd!important}
+.round-event-documentation-actions{margin-top:9px!important}
+.round-event-documentation-link.is-photos{border-color:#c6d8b5!important;background:#dce8d5!important;color:#244b35!important}
+.round-event-documentation-link.is-videos{border-color:#d2ae70!important;background:#d9b77e!important;color:#50351d!important}
+.round-event-documentation-link.is-photos svg,.round-event-documentation-link.is-videos svg{stroke:currentColor!important;color:inherit!important}
