@@ -5608,3 +5608,7 @@ body {
 .round-event-documentation-link.is-photos{border-color:#c6d8b5!important;background:#dce8d5!important;color:#244b35!important}
 .round-event-documentation-link.is-videos{border-color:#d2ae70!important;background:#d9b77e!important;color:#50351d!important}
 .round-event-documentation-link.is-photos svg,.round-event-documentation-link.is-videos svg{stroke:currentColor!important;color:inherit!important}
+
+/* Fine-tune only the Event Documentation heading scale. */
+.round-event-documentation-heading{font-size:13px!important;font-weight:700!important}
+.round-event-documentation-heading svg{width:16px!important;height:16px!important}
