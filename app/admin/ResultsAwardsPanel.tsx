@@ -103,6 +103,10 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
     const data = await response.json();
     if (!response.ok || !data.urls?.[0]) throw new Error(data.error || 'Photo upload failed.');
     if (target.startsWith('award:')) updateAward(target.slice(6), { photo_url: data.urls[0] });
+    if (target.startsWith('player:')) {
+      const playerKey = target.slice(7);
+      setPlayerStats((current) => current.map((player) => keyName(player.player_name) === playerKey ? { ...player, photo_url: data.urls[0] } : player));
+    }
     if (target.startsWith('alltime:')) {
       const leaderType = target.slice(8);
       const leader = leaderType === 'top_scorer' ? allTime.topScorers[0] : allTime.topAssists[0];
@@ -197,12 +201,17 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
             { category: 'top_scorer', label: 'Top Goal Scorer', rows: topScorers, field: 'goals' as const, unit: 'Goals' },
             { category: 'top_assist', label: 'Top Assist', rows: topAssists, field: 'assists' as const, unit: 'Assists' },
           ].map((item) => {
-            const winner = item.rows[0]; const award = awards.find((a) => a.category === item.category) || emptyAward(item.category);
-            return <article className="round-award-edit" key={item.category}><div className="round-award-edit-head"><b>{item.label}</b><small>{winner ? `${winner.player_name} · ${winner[item.field]} ${item.unit}` : 'No statistics available'}</small></div>
-              <label className="round-upload">{award.photo_url ? <img src={award.photo_url} alt={`Photo ${item.label}`}/> : <span><AppIcon name="image-plus" size={23}/><small>Upload winner photo</small></span>}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 7/4, item.label, `award:${item.category}`)}/><em>{award.photo_url ? 'Change Photo' : 'Choose Photo'}</em></label>
-              <input value={winner?.player_name || ''} readOnly placeholder="Winner name (automatic)"/>
-              <input value={winner ? `${winner[item.field]} ${item.unit}` : ''} readOnly placeholder="Statistics (automatic)"/>
-              {item.rows.length > 1 && item.rows[0][item.field] === item.rows[1][item.field] && <small className="round-tie-note">Tie: {item.rows.filter((p) => p[item.field] === item.rows[0][item.field]).map((p) => p.player_name).join(', ')}</small>}
+            const winner = item.rows[0];
+            const winningValue = winner ? winner[item.field] : 0;
+            const tiedWinners = winningValue > 0 ? item.rows.filter((player) => player[item.field] === winningValue) : [];
+            return <article className="round-award-edit" key={item.category}>
+              <div className="round-award-edit-head"><b>{item.label}</b><small>{tiedWinners.length ? tiedWinners.length + ' winner' + (tiedWinners.length === 1 ? '' : 's') + ' ? ' + winningValue + ' ' + item.unit + (tiedWinners.length > 1 ? ' each' : '') : 'No statistics available'}</small></div>
+              {tiedWinners.length ? <div className="round-event-tied-upload-list">{tiedWinners.map((player) => <div className="round-event-tied-upload" key={keyName(player.player_name)}>
+                <div className="round-event-tied-upload-photo">{player.photo_url ? <img src={player.photo_url} alt={player.player_name}/> : <AppIcon name="user-round" size={22}/>}</div>
+                <div className="round-event-tied-upload-info"><b>{player.player_name}</b><small>{player[item.field]} {item.unit}</small></div>
+                <label className="round-event-player-photo-upload">{player.photo_url ? 'Change Photo' : 'Upload Photo'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 7/4, item.label + ' ? ' + player.player_name, 'player:' + keyName(player.player_name))}/></label>
+              </div>)}</div> : <p className="muted">Enter goals or assists in Player Statistics to calculate the winner.</p>}
+              {tiedWinners.length > 1 && <small className="round-tie-note">Tie: all {tiedWinners.length} players share the highest {item.unit.toLowerCase()} and receive this award.</small>}
             </article>;
           })}</div>
         </div>

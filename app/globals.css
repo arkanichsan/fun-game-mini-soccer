@@ -5664,3 +5664,15 @@ body {
 .round-home-awards .round-award-tied-player .round-share-award-trigger{width:auto!important;height:auto!important;min-width:0!important;min-height:34px!important;display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:7px;margin:9px 0 0!important;padding:7px 14px!important;border:1px solid #d9c49b;border-radius:9px;background:#f7efdf;color:#70421f;font-size:11px!important;line-height:1.2}
 .round-home-awards .round-award-tied-player .round-share-award-trigger svg{display:block!important;width:14px!important;height:14px!important;flex:none;margin:0!important}
 @media(max-width:480px){.round-home-awards .round-award-tied-player .round-award-tied-name{font-size:12px}}
+
+/* Per-player event winner photo uploads in Event Award Summary. */
+.round-event-tied-upload-list{display:flex;flex-direction:column;gap:8px}
+.round-event-tied-upload{display:flex;align-items:center;gap:10px;min-width:0;padding:9px;border:1px solid #e5ebe2;border-radius:10px;background:#fbfcfa}
+.round-event-tied-upload-photo{display:flex;align-items:center;justify-content:center;width:54px;height:44px;flex:none;overflow:hidden;border:1px solid #d7c49b;border-radius:7px;background:#f3ead8;color:#8b9a82}
+.round-event-tied-upload-photo img{width:100%;height:100%;object-fit:cover}
+.round-event-tied-upload-info{display:flex;min-width:0;flex:1;flex-direction:column;gap:3px}
+.round-event-tied-upload-info b{color:#244a35;font-size:11px;overflow-wrap:anywhere}
+.round-event-tied-upload-info small{color:#9a783f;font-size:10px;font-weight:800}
+.round-event-player-photo-upload{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:32px;flex:none;padding:6px 9px;border:1px solid #c8d7c0;border-radius:8px;background:#edf4e9;color:#315c39;font-size:9px;font-weight:800;cursor:pointer}
+.round-event-player-photo-upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+@media(max-width:480px){.round-event-tied-upload{gap:7px;padding:7px}.round-event-tied-upload-photo{width:46px;height:40px}.round-event-player-photo-upload{padding:6px 7px;font-size:8px}}
