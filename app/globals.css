@@ -5577,3 +5577,15 @@ body {
  .asset-purchase-row b{grid-column:2;grid-row:2;white-space:nowrap}
  .asset-purchase-row small{grid-column:1/-1}
 }
+
+/* Previous Event documentation links: vintage sage + gold. */
+.round-event-documentation{margin-top:12px;padding:9px;border:1px solid #e5d4b4;border-radius:15px;background:linear-gradient(145deg,#fffaf0 0%,#f5ead7 100%);box-shadow:0 3px 8px rgba(65,40,20,.08)}
+.round-event-documentation-heading{display:flex;align-items:center;gap:9px;min-height:43px;padding:0 14px;border-radius:11px;background:#70421f;color:#fff8e9;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;letter-spacing:.25px}
+.round-event-documentation-heading svg{flex:none;color:#f2dfbd}
+.round-event-documentation-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:9px}
+.round-event-documentation-link{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:10px;border:1px solid transparent;border-radius:12px;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:800;transition:transform .18s ease,filter .18s ease}
+.round-event-documentation-link:hover{transform:translateY(-1px);filter:brightness(.98)}
+.round-event-documentation-link.is-photos{border-color:#c6d8b5;background:#dce8d5;color:#244b35}
+.round-event-documentation-link.is-videos{border-color:#d2ae70;background:#d9b77e;color:#50351d}
+.round-event-documentation-link svg{flex:none}
+@media(max-width:520px){.round-event-documentation{margin-top:10px;padding:8px}.round-event-documentation-heading{min-height:40px;font-size:16px}.round-event-documentation-link{min-height:48px;font-size:16px;gap:7px}}

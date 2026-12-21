@@ -8,7 +8,7 @@ import { useLocale } from '@/lib/locale';
 type Award = { category: string; winner_name: string; photo_url?: string | null; winner_stat?: string | null };
 type PlayerLeader = { player_name: string; photo_url?: string | null; goals: number; assists: number };
 type RecapData = {
-  recap: null | { event: { title: string; event_date: string; venue_name: string }; awards: Award[]; standings: { team: string; gf: number; ga: number; gd: number; points: number }[] };
+  recap: null | { event: { title: string; event_date: string; venue_name: string; photo_documentation_url?: string | null; video_documentation_url?: string | null }; awards: Award[]; standings: { team: string; gf: number; ga: number; gd: number; points: number }[] };
   allTime: { topScorer: PlayerLeader | null; topAssist: PlayerLeader | null; topScorers: PlayerLeader[]; topAssists: PlayerLeader[] };
 };
 const awardMeta = [
@@ -275,6 +275,13 @@ export default function HomeRecapSections() {
             </div>)}
           </div>
         </div>
+        {(data.recap.event.photo_documentation_url || data.recap.event.video_documentation_url) && <div className="round-event-documentation">
+          <div className="round-event-documentation-heading"><AppIcon name="folder" size={20}/><strong>Event Documentation</strong></div>
+          <div className="round-event-documentation-actions">
+            {data.recap.event.photo_documentation_url && <a className="round-event-documentation-link is-photos" href={data.recap.event.photo_documentation_url} target="_blank" rel="noopener noreferrer"><AppIcon name="image" size={22}/><span>Photos</span></a>}
+            {data.recap.event.video_documentation_url && <a className="round-event-documentation-link is-videos" href={data.recap.event.video_documentation_url} target="_blank" rel="noopener noreferrer"><AppIcon name="play" size={22}/><span>Videos</span></a>}
+          </div>
+        </div>}
       </div>
     </section>}
     {hasAllTime && <section className="home-section round-home-alltime" data-reveal="section">

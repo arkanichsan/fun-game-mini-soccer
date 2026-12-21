@@ -17,7 +17,7 @@ function standings(matches: any[]) {
 
 export async function GET() {
   const supabase = db();
-  const { data: publishedRows, error: recapError } = await supabase.from('event_recaps').select('event_id,published_at,events(id,title,event_date,venue_name)').eq('is_published', true);
+  const { data: publishedRows, error: recapError } = await supabase.from('event_recaps').select('event_id,published_at,events(id,title,event_date,venue_name,photo_documentation_url,video_documentation_url)').eq('is_published', true);
   if (recapError) return NextResponse.json({ error: recapError.message }, { status: 500 });
   const published = [...(publishedRows || [])].sort((a: any, b: any) => String(b.events?.event_date || '').localeCompare(String(a.events?.event_date || '')));
   const { data: allPublished, error: allError } = await supabase.from('event_recaps').select('event_id').eq('is_published', true);
