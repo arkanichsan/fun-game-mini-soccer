@@ -5612,3 +5612,18 @@ body {
 /* Fine-tune only the Event Documentation heading scale. */
 .round-event-documentation-heading{font-size:13px!important;font-weight:700!important}
 .round-event-documentation-heading svg{width:16px!important;height:16px!important}
+
+/* Event award ties: compact winner rows, scoped to automatic award cards. */
+.round-home-awards .round-award-public.is-tied{justify-content:flex-start;padding:10px 8px 12px}
+.round-home-awards .round-award-public.is-tied .round-award-public-label{position:relative;gap:5px;flex-wrap:wrap;min-height:28px;margin:0 0 6px}
+.round-award-tie-badge{display:inline-flex;align-items:center;padding:3px 6px;border-radius:99px;background:#f1dfaa;color:#70421f;font-size:8px;font-weight:900;white-space:nowrap}
+.round-award-tied-list{display:flex;flex-direction:column;width:100%;gap:5px}
+.round-award-tied-player{display:grid;grid-template-columns:clamp(46px,15vw,64px) minmax(0,1fr);align-items:center;gap:7px;width:100%;padding:5px 2px;border-bottom:1px solid rgba(167,123,50,.2);text-align:left}
+.round-award-tied-player:last-child{border-bottom:0}
+.round-award-tied-photo,.round-award-tied-photo-placeholder{display:grid;place-items:center;width:100%;aspect-ratio:1/1;overflow:hidden;border:1px solid #c6a45e;border-radius:7px;background:#eee4d0;color:#80613a}
+.round-award-tied-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.round-award-tied-info{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:3px}
+.round-home-awards .round-award-tied-info strong{width:100%;margin:0;color:#70421f;font-size:11px;line-height:1.15;text-align:left;overflow-wrap:anywhere}
+.round-home-awards .round-award-tied-info span{margin:0;color:#9c783d;font-size:10px;font-weight:800;text-align:left}
+.round-award-tied-player .round-share-award-trigger{grid-column:2;justify-self:start;margin:0;padding:4px 7px;font-size:9px}
+@media(min-width:481px){.round-award-tied-player{grid-template-columns:64px minmax(0,1fr) auto}.round-award-tied-player .round-share-award-trigger{grid-column:3;grid-row:1}}

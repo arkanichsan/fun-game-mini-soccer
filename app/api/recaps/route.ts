@@ -56,7 +56,13 @@ export async function GET() {
   const allTime = { topScorer, topAssist, topScorers, topAssists };
   if (!published?.length) return NextResponse.json({ recap: null, allTime }, { headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate' } });
   const eventId = published[0].event_id;
-  const [{ data: matches, error: matchesError }, { data: awards, error: awardsError }] = await Promise.all([supabase.from('event_matches').select('*').eq('event_id', eventId).order('match_order'), supabase.from('event_awards').select('*').eq('event_id', eventId)]);
-  if (matchesError || awardsError) return NextResponse.json({ error: matchesError?.message || awardsError?.message }, { status: 500 });
-  return NextResponse.json({ recap: { event: published[0].events, matches: matches || [], awards: awards || [], standings: standings(matches || []) }, allTime }, { headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate' } });
+  const [{ data: matches, error: matchesError }, { data: awards, error: awardsError }, { data: eventStats, error: eventStatsError }] = await Promise.all([supabase.from('event_matches').select('*').eq('event_id', eventId).order('match_order'), supabase.from('event_awards').select('*').eq('event_id', eventId), supabase.from('event_player_stats').select('player_name,photo_url,goals,assists').eq('event_id', eventId)]);
+  if (matchesError || awardsError || eventStatsError) return NextResponse.json({ error: matchesError?.message || awardsError?.message || eventStatsError?.message }, { status: 500 });
+  const currentStats = eventStats || [];
+  const tiedLeaders = (field: 'goals' | 'assists') => {
+    const maximum = currentStats.reduce((value: number, player: any) => Math.max(value, Number(player[field]) || 0), 0);
+    return maximum > 0 ? currentStats.filter((player: any) => (Number(player[field]) || 0) === maximum).sort((x: any, y: any) => String(x.player_name).localeCompare(String(y.player_name), 'id', { sensitivity: 'base' })).map((player: any) => ({ player_name: player.player_name, photo_url: player.photo_url || null, value: maximum })) : [];
+  };
+  const eventLeaders = { top_scorer: tiedLeaders('goals'), top_assist: tiedLeaders('assists') };
+  return NextResponse.json({ recap: { event: published[0].events, matches: matches || [], awards: awards || [], eventLeaders, standings: standings(matches || []) }, allTime }, { headers: { 'Cache-Control': 'no-store, max-age=0, must-revalidate' } });
 }
