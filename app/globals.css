@@ -5589,3 +5589,13 @@ body {
 .round-event-documentation-link.is-videos{border-color:#d2ae70;background:#d9b77e;color:#50351d}
 .round-event-documentation-link svg{flex:none}
 @media(max-width:520px){.round-event-documentation{margin-top:10px;padding:8px}.round-event-documentation-heading{min-height:40px;font-size:16px}.round-event-documentation-link{min-height:48px;font-size:16px;gap:7px}}
+
+/* Refine Event Documentation to use the existing ROUND UI typography and controls. */
+.round-event-documentation{margin-top:12px;padding:12px 10px 10px;border:1px solid #eadfc9;border-radius:13px;background:#fff;box-shadow:none}
+.round-event-documentation-heading{display:flex;align-items:center;gap:7px;min-height:0;padding:0;margin:0 0 10px;border:0;border-radius:0;background:transparent;color:#70421f;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:800;letter-spacing:0;line-height:1.25}
+.round-event-documentation-heading svg{width:18px;height:18px;stroke:#70421f;stroke-width:2;flex:none}
+.round-event-documentation-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:0}
+.round-event-documentation-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 10px;border:1px solid #d9c49b;border-radius:8px;background:#f7efdf;color:#70421f;text-decoration:none;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:800;line-height:1.2;transition:background .18s ease}
+.round-event-documentation-link:hover{transform:none;filter:none;background:#efe0c2}
+.round-event-documentation-link.is-photos,.round-event-documentation-link.is-videos{border-color:#d9c49b;background:#f7efdf;color:#70421f}
+.round-event-documentation-link svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;flex:none}
