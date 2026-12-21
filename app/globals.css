@@ -5642,3 +5642,19 @@ body {
 .round-home-awards .round-award-tied-player .round-share-award-trigger{grid-column:3;grid-row:1;justify-self:end;width:26px;height:26px;min-width:26px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;line-height:0}
 .round-home-awards .round-award-tied-player .round-share-award-trigger svg{width:13px;height:13px;margin:0}
 @media(min-width:769px){.round-home-awards .round-award-tied-player{grid-template-columns:48px minmax(0,1fr) 28px}.round-home-awards .round-award-tied-photo,.round-home-awards .round-award-tied-photo-placeholder{width:48px;height:48px}}
+
+/* Event award ties: full-size portrait cards, spacious stacked winners. */
+.round-home-awards .round-award-public.is-tied{justify-content:flex-start;padding:12px 10px 16px!important}
+.round-home-awards .round-award-public-label.is-tied-heading{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:0;margin:0 0 10px;padding:0}
+.round-home-awards .round-award-public-title{display:flex;align-items:center;justify-content:center;gap:6px;min-height:24px}
+.round-home-awards .round-award-public-title svg{width:18px;height:18px;flex:none}
+.round-home-awards .round-award-public-title b{font-size:12px;line-height:1.2}
+.round-home-awards .round-award-tie-badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 9px;border-radius:99px;background:#f0dfbd;color:#70421f;font-size:9px;font-weight:800;line-height:1.1;white-space:nowrap}
+.round-home-awards .round-award-tied-list{display:flex;flex-direction:column;align-items:center;width:100%;gap:0;margin:0}
+.round-home-awards .round-award-tied-player{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;gap:0;padding:14px 0 13px;border:0;text-align:center}
+.round-home-awards .round-award-tied-player+.round-award-tied-player{border-top:1px solid rgba(167,123,50,.28)}
+.round-home-awards .round-award-tied-player .round-award-public-photo,.round-home-awards .round-award-tied-player .round-award-public-placeholder{display:block;width:88%!important;height:auto;aspect-ratio:7/4;margin:0 auto 9px!important;overflow:hidden;border:2px solid #c58b19;border-radius:10px;background:#eee4d0;box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 2px 6px rgba(122,86,29,.14)}
+.round-home-awards .round-award-tied-player .round-award-public-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;border-radius:7px}
+.round-home-awards .round-award-tied-player .round-award-tied-stat{display:block;margin:0;color:#9c783d;font-size:12px;font-weight:900;line-height:1.25;text-align:center}
+.round-home-awards .round-award-tied-player .round-share-award-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;margin:9px 0 0;padding:6px 13px;border-radius:9px;font-size:11px}
+@media(max-width:480px){.round-home-awards .round-award-public.is-tied{padding:10px 7px 13px!important}.round-home-awards .round-award-tied-player{padding:11px 0}.round-home-awards .round-award-public-title b{font-size:10px}.round-home-awards .round-award-tied-player .round-award-tied-stat{font-size:11px}}

@@ -265,12 +265,16 @@ export default function HomeRecapSections() {
             const isAutoAward = meta.category === 'top_scorer' || meta.category === 'top_assist';
             const tiedWinners = meta.category === 'top_scorer' ? (data.recap?.eventLeaders?.top_scorer || []) : meta.category === 'top_assist' ? (data.recap?.eventLeaders?.top_assist || []) : [];
             return <article className={`round-award-public ${tiedWinners.length > 1 ? 'is-tied' : ''}`} key={meta.category}>
-              <div className="round-award-public-label"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b>{tiedWinners.length > 1 && <small className="round-award-tie-badge">{tiedWinners.length} Winners</small>}</div>
+              <div className={`round-award-public-label ${isAutoAward && tiedWinners.length > 1 ? 'is-tied-heading' : ''}`}>
+                <div className="round-award-public-title"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
+                {tiedWinners.length > 1 && <small className="round-award-tie-badge">{tiedWinners.length} Winners</small>}
+              </div>
               {isAutoAward ? (tiedWinners.length ? <div className="round-award-tied-list">{tiedWinners.map((player) => <div className="round-award-tied-player" key={player.player_name}>
-                {player.photo_url ? <button type="button" className="round-award-tied-photo round-photo-trigger" onClick={() => openPhoto(player.photo_url!, player.player_name)} aria-label={`View full photo of ${player.player_name}`}><img src={player.photo_url} alt={player.player_name}/></button> : <div className="round-award-tied-photo-placeholder"><AppIcon name="user-round" size={20}/></div>}
-                <div className="round-award-tied-info"><strong>{player.player_name}</strong><span>{player.value} {meta.unit}</span></div>
+                {player.photo_url ? <button type="button" className="round-award-public-photo round-photo-trigger" onClick={() => openPhoto(player.photo_url!, player.player_name)} aria-label={`View full photo of ${player.player_name}`}><img src={player.photo_url} alt={player.player_name}/></button> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
+                <span className="round-award-tied-stat">{player.value} {meta.unit}</span>
                 <button type="button" className="round-share-award-trigger" onClick={() => setShareAward({ title: meta.title === 'Top Assists' ? 'Top Assist' : meta.title, name: player.player_name, stat: `${player.value} ${meta.unit}`, photo: player.photo_url || null })}><AppIcon name="share-2" size={13}/> Share</button>
-              </div>)}</div> : <><div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div><strong>To be announced</strong></>) : <>
+              </div>)}</div> : <><div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div><strong>To be announced</strong></>)
+                : <>
                 {award?.photo_url ? <button type="button" className="round-award-public-photo round-photo-trigger" onClick={() => openPhoto(award.photo_url!, award.winner_name)} aria-label={`View full photo of ${award.winner_name}`}><img src={award.photo_url} alt={award.winner_name}/><span className="round-photo-hint">{t('View photo')}</span></button> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
                 <strong>{award?.winner_name || 'To be announced'}</strong>
                 {award?.winner_stat && <span>{/^\d+$/.test(award.winner_stat.trim()) ? `${award.winner_stat} ${meta.unit}` : award.winner_stat}</span>}
