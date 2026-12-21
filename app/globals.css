@@ -5658,3 +5658,9 @@ body {
 .round-home-awards .round-award-tied-player .round-award-tied-stat{display:block;margin:0;color:#9c783d;font-size:12px;font-weight:900;line-height:1.25;text-align:center}
 .round-home-awards .round-award-tied-player .round-share-award-trigger{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;margin:9px 0 0;padding:6px 13px;border-radius:9px;font-size:11px}
 @media(max-width:480px){.round-home-awards .round-award-public.is-tied{padding:10px 7px 13px!important}.round-home-awards .round-award-tied-player{padding:11px 0}.round-home-awards .round-award-public-title b{font-size:10px}.round-home-awards .round-award-tied-player .round-award-tied-stat{font-size:11px}}
+
+/* Tied event award winner identity and properly sized share action. */
+.round-home-awards .round-award-tied-player .round-award-tied-name{display:block;width:100%;margin:0 0 4px;color:#70421f;font-size:14px;font-weight:900;line-height:1.2;text-align:center;overflow-wrap:anywhere}
+.round-home-awards .round-award-tied-player .round-share-award-trigger{width:auto!important;height:auto!important;min-width:0!important;min-height:34px!important;display:inline-flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:7px;margin:9px 0 0!important;padding:7px 14px!important;border:1px solid #d9c49b;border-radius:9px;background:#f7efdf;color:#70421f;font-size:11px!important;line-height:1.2}
+.round-home-awards .round-award-tied-player .round-share-award-trigger svg{display:block!important;width:14px!important;height:14px!important;flex:none;margin:0!important}
+@media(max-width:480px){.round-home-awards .round-award-tied-player .round-award-tied-name{font-size:12px}}

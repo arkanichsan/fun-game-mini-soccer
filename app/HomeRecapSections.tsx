@@ -271,6 +271,7 @@ export default function HomeRecapSections() {
               </div>
               {isAutoAward ? (tiedWinners.length ? <div className="round-award-tied-list">{tiedWinners.map((player) => <div className="round-award-tied-player" key={player.player_name}>
                 {player.photo_url ? <button type="button" className="round-award-public-photo round-photo-trigger" onClick={() => openPhoto(player.photo_url!, player.player_name)} aria-label={`View full photo of ${player.player_name}`}><img src={player.photo_url} alt={player.player_name}/></button> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
+                <strong className="round-award-tied-name">{player.player_name}</strong>
                 <span className="round-award-tied-stat">{player.value} {meta.unit}</span>
                 <button type="button" className="round-share-award-trigger" onClick={() => setShareAward({ title: meta.title === 'Top Assists' ? 'Top Assist' : meta.title, name: player.player_name, stat: `${player.value} ${meta.unit}`, photo: player.photo_url || null })}><AppIcon name="share-2" size={13}/> Share</button>
               </div>)}</div> : <><div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div><strong>To be announced</strong></>)
