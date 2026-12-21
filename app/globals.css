@@ -5627,3 +5627,18 @@ body {
 .round-home-awards .round-award-tied-info span{margin:0;color:#9c783d;font-size:10px;font-weight:800;text-align:left}
 .round-award-tied-player .round-share-award-trigger{grid-column:2;justify-self:start;margin:0;padding:4px 7px;font-size:9px}
 @media(min-width:481px){.round-award-tied-player{grid-template-columns:64px minmax(0,1fr) auto}.round-award-tied-player .round-share-award-trigger{grid-column:3;grid-row:1}}
+
+/* Compact tied-winner rows: preserve the existing award card, avoid oversized stacked controls. */
+.round-home-awards .round-award-public.is-tied{padding:9px 8px 10px!important;justify-content:flex-start}
+.round-home-awards .round-award-public.is-tied .round-award-public-label{min-height:26px;gap:5px;flex-wrap:nowrap}
+.round-home-awards .round-award-tie-badge{flex:none;padding:4px 6px;border-radius:99px;background:#f0dfbd;color:#70421f;font-size:8px;font-weight:800;line-height:1;white-space:nowrap}
+.round-home-awards .round-award-tied-list{display:flex;flex-direction:column;width:100%;gap:0;margin-top:6px}
+.round-home-awards .round-award-tied-player{display:grid;grid-template-columns:42px minmax(0,1fr) 27px;align-items:center;gap:6px;width:100%;min-height:54px;padding:6px 0;border:0;border-top:1px solid rgba(167,123,50,.22);text-align:left}
+.round-home-awards .round-award-tied-photo,.round-home-awards .round-award-tied-photo-placeholder{width:42px;height:42px;aspect-ratio:1/1;flex:none;border:1px solid #c6a45e;border-radius:7px;background:#eee4d0;color:#80613a}
+.round-home-awards .round-award-tied-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.round-home-awards .round-award-tied-info{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:3px}
+.round-home-awards .round-award-tied-info strong{display:block;width:100%;margin:0;color:#70421f;font-size:10px;line-height:1.15;text-align:left;overflow-wrap:anywhere}
+.round-home-awards .round-award-tied-info span{margin:0;color:#9c783d;font-size:9px;font-weight:800;line-height:1.1;text-align:left}
+.round-home-awards .round-award-tied-player .round-share-award-trigger{grid-column:3;grid-row:1;justify-self:end;width:26px;height:26px;min-width:26px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;line-height:0}
+.round-home-awards .round-award-tied-player .round-share-award-trigger svg{width:13px;height:13px;margin:0}
+@media(min-width:769px){.round-home-awards .round-award-tied-player{grid-template-columns:48px minmax(0,1fr) 28px}.round-home-awards .round-award-tied-photo,.round-home-awards .round-award-tied-photo-placeholder{width:48px;height:48px}}
