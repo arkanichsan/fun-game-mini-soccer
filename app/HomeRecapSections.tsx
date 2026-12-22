@@ -313,7 +313,7 @@ export default function HomeRecapSections() {
             <div className="round-alltime-hero">
               {leader.stat.photo_url ? <button type="button" className="round-photo-trigger round-alltime-photo-trigger" onClick={() => openPhoto(leader.stat!.photo_url!, leader.stat!.player_name)} aria-label={`View full photo of ${leader.stat.player_name}`}><img className="round-alltime-photo" src={leader.stat.photo_url} alt={leader.stat.player_name}/><span className="round-photo-hint">{t('View photo')}</span></button> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={34}/></span>}
               <div className="round-alltime-hero-caption">
-                <b className="round-alltime-name">{leader.stat.player_name}</b>
+                <b className="round-alltime-name"><svg className="round-alltime-trophy-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v7a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/></svg><span>{leader.stat.player_name}</span><svg className="round-alltime-trophy-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v7a5 5 0 0 1-10 0V4Z"/><path d="M7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/></svg></b>
                 <strong className="round-alltime-count">{leader.count} {leader.unit}</strong>
               </div>
             </div>

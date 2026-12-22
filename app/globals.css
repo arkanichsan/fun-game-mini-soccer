@@ -5809,3 +5809,27 @@ body {
   .event-shell .join-card h2 { font-size: 54px !important; }
   .event-footer { padding: 14px 4px !important; font-size: 8px !important; }
 }
+
+/* Use real inline Lucide-style SVG trophies; avoid platform-dependent emoji glyphs. */
+.round-home-alltime .round-alltime-hero-caption .round-alltime-name{
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.round-home-alltime .round-alltime-hero-caption .round-alltime-name:before,
+.round-home-alltime .round-alltime-hero-caption .round-alltime-name:after{
+  content:none!important;
+  display:none!important;
+}
+.round-home-alltime .round-alltime-trophy-icon{
+  display:block;
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
+  color:#e2b84f;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.3));
+}
+@media(max-width:380px){
+  .round-home-alltime .round-alltime-trophy-icon{flex-basis:19px;width:19px;height:19px}
+}
