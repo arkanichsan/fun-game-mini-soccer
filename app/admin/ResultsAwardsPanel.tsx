@@ -209,7 +209,7 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
               {tiedWinners.length ? <div className="round-event-tied-upload-list">{tiedWinners.map((player) => <div className="round-event-tied-upload" key={keyName(player.player_name)}>
                 <div className="round-event-tied-upload-photo">{player.photo_url ? <img src={player.photo_url} alt={player.player_name}/> : <AppIcon name="user-round" size={22}/>}</div>
                 <div className="round-event-tied-upload-info"><b>{player.player_name}</b><small>{player[item.field]} {item.unit}</small></div>
-                <label className="round-event-player-photo-upload">{player.photo_url ? 'Change Photo' : 'Upload Photo'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 7/4, item.label + ' ? ' + player.player_name, 'player:' + keyName(player.player_name))}/></label>
+                <label className="round-event-player-photo-upload">{player.photo_url ? 'Change Photo' : 'Upload Photo'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => queueCrop(e.target.files?.[0], 4/3, item.label + ' ? ' + player.player_name, 'player:' + keyName(player.player_name))}/></label>
               </div>)}</div> : <p className="muted">Enter goals or assists in Player Statistics to calculate the winner.</p>}
               {tiedWinners.length > 1 && <small className="round-tie-note">Tie: all {tiedWinners.length} players share the highest {item.unit.toLowerCase()} and receive this award.</small>}
             </article>;
