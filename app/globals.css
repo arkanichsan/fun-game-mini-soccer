@@ -6238,3 +6238,24 @@ body {
   transform: skewX(-3deg);
 }
 .round-home-awards .round-award-public.is-photo-overlay .round-photo-hint { display: none !important; }
+
+/* Fine alignment: keep goalkeeper photo inside the card's first inner border. */
+.round-home-awards .round-award-public.is-photo-overlay .round-award-public-photo {
+  width: 88% !important;
+  margin: 8px auto 0 !important;
+  border-radius: 22px 22px 0 0 !important;
+  overflow: hidden !important;
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-public-photo > img {
+  border-radius: 22px 22px 0 0 !important;
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption {
+  bottom: 2px !important;
+  gap: 0 !important;
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption strong {
+  font-size: clamp(23px, 5.8vw, 34px) !important;
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption small {
+  display: none !important;
+}
