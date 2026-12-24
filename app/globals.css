@@ -6312,3 +6312,9 @@ body {
   color: #70421f !important;
   text-shadow: 0 2px 0 rgba(255,244,217,.45), 0 4px 10px rgba(60,35,16,.28) !important;
 }
+
+
+/* Keep the current awardee typeface and weight; remove only the italic slant. */
+.round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption strong {
+  font-style: normal !important;
+}
