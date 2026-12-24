@@ -6318,3 +6318,12 @@ body {
 .round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption strong {
   font-style: normal !important;
 }
+
+
+/* Bring the Top Defender stat closer to the name, matching the tied-award spacing. */
+.round-home-awards .round-award-public.is-photo-overlay:not(.is-tied) .round-award-public-photo + span {
+  margin-top: 0 !important;
+}
+.round-home-awards .round-award-public.is-photo-overlay:not(.is-tied) .round-award-public-photo:has(+ span) {
+  margin-bottom: 4px !important;
+}
