@@ -6305,3 +6305,10 @@ body {
   font-size: clamp(13px, 3.8vw, 17px) !important;
   letter-spacing: .35px;
 }
+
+
+/* Winner names use ROUND's dark vintage-brown palette instead of champagne gold. */
+.round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption strong {
+  color: #70421f !important;
+  text-shadow: 0 2px 0 rgba(255,244,217,.45), 0 4px 10px rgba(60,35,16,.28) !important;
+}
