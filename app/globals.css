@@ -6195,8 +6195,8 @@ body {
   object-position: center 35%;
   border: 0 !important;
   border-radius: 0 !important;
-  -webkit-mask-image: linear-gradient(180deg, #000 58%, rgba(0,0,0,0) 100%);
-  mask-image: linear-gradient(180deg, #000 58%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 62%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(180deg, #000 62%, rgba(0,0,0,0) 100%);
 }
 .round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption {
   position: absolute;
