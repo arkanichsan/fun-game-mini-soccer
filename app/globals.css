@@ -6170,3 +6170,71 @@ body {
     aspect-ratio: 16 / 9;
   }
 }
+
+/* ROUND Champion Photo Fade Style — goalkeeper award only.
+   Use an alpha mask so the ivory award-card background shows through the lower photo. */
+.round-home-awards .round-award-public.is-photo-overlay .round-award-public-photo {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 7 / 4;
+  margin: 8px 0 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-public-photo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  border: 0 !important;
+  border-radius: 0 !important;
+  -webkit-mask-image: linear-gradient(180deg, #000 58%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(180deg, #000 58%, rgba(0,0,0,0) 100%);
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption {
+  position: absolute;
+  z-index: 3;
+  right: 8px;
+  bottom: 12px;
+  left: 8px;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 0 4px;
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption small {
+  display: block !important;
+  color: #fff;
+  font-size: clamp(8px, 2vw, 10px);
+  font-weight: 1000;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 2px rgba(0,0,0,.95), 0 4px 10px rgba(0,0,0,.85);
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption strong {
+  display: block !important;
+  width: auto;
+  margin: 0;
+  color: #f3dfb0 !important;
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: clamp(27px, 7vw, 40px);
+  font-style: italic;
+  font-weight: 1000;
+  letter-spacing: .8px;
+  line-height: .94;
+  text-transform: uppercase;
+  text-shadow: 0 3px 0 rgba(73,43,16,.65), 0 5px 14px rgba(0,0,0,.8);
+  transform: skewX(-3deg);
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-photo-hint { display: none !important; }
