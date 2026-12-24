@@ -6327,3 +6327,12 @@ body {
 .round-home-awards .round-award-public.is-photo-overlay:not(.is-tied) .round-award-public-photo:has(+ span) {
   margin-bottom: 4px !important;
 }
+
+
+/* Restore breathing room between the defender's overlaid name and its stat. */
+.round-home-awards .round-award-public.is-photo-overlay:not(.is-tied) .round-award-public-photo:has(+ span) {
+  margin-bottom: 12px !important;
+}
+.round-home-awards .round-award-public.is-photo-overlay:not(.is-tied) .round-award-public-photo + span {
+  margin-top: 0 !important;
+}
