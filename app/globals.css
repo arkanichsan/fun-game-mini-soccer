@@ -6208,3 +6208,109 @@ body {
     clip-path: polygon(3% 8%,14% 4%,25% 7%,37% 3%,49% 7%,62% 3%,74% 7%,87% 4%,97% 9%,95% 24%,98% 40%,95% 56%,98% 73%,94% 91%,80% 95%,65% 92%,50% 96%,35% 92%,20% 96%,5% 91%,3% 75%,1% 58%,4% 42%,1% 25%);
   }
 }
+
+/* Precision correction: keep laurel beside the award title and restore single-award labels. */
+.round-home-awards .round-award-public.is-tied .round-award-public-label.is-tied-heading {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(7px, 2.2vw, 16px) !important;
+  min-height: 62px !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+}
+.round-home-awards .round-award-public.is-tied .round-award-heading-core {
+  flex: 0 1 auto;
+  align-self: center;
+  padding: 0;
+}
+.round-home-awards .round-award-public.is-tied .round-award-laurel {
+  width: clamp(25px, 6vw, 37px);
+  height: 49px;
+  margin: 0;
+  color: #b28a45;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-label,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  min-height: 91px !important;
+  margin: 0 -10px 9px !important;
+  padding: 19px 5px 10px !important;
+  gap: 7px !important;
+  overflow: visible;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-heading-core,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-heading-core {
+  display: flex !important;
+  flex: 0 1 auto !important;
+  align-self: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0;
+  padding: 0 !important;
+  z-index: 2;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-title,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: auto !important;
+  color: #fff5df !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-title b,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-title b {
+  display: inline-block !important;
+  position: static !important;
+  color: #fff5df !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-size: clamp(13px, 3.1vw, 18px) !important;
+  font-style: italic;
+  font-weight: 900 !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-title svg,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-title svg {
+  position: static !important;
+  transform: none !important;
+  width: 22px !important;
+  height: 22px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #fff5df !important;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-laurel,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-laurel {
+  flex: 0 0 24px;
+  width: 24px !important;
+  height: 43px !important;
+  margin: 0 !important;
+  color: #d9ad4b !important;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-label::before,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-label::before {
+  inset: 8px 0 7px !important;
+  clip-path: polygon(2% 17%,7% 10%,13% 14%,18% 7%,24% 12%,31% 6%,38% 12%,45% 7%,52% 12%,59% 6%,66% 12%,73% 7%,80% 13%,87% 8%,94% 13%,98% 18%,96% 30%,99% 42%,96% 55%,99% 68%,95% 82%,88% 87%,81% 82%,74% 91%,66% 85%,59% 92%,51% 86%,43% 92%,35% 85%,27% 92%,19% 85%,11% 91%,4% 83%,2% 69%,4% 56%,1% 43%,4% 29%);
+}
+/* More organic brush edge: softer irregular curves rather than sharp zig-zag cuts. */
+.round-home-awards .round-award-public-photo,
+.round-home-awards .round-award-public-placeholder,
+.round-home-awards .round-award-tied-player .round-award-public-photo,
+.round-home-awards .round-award-tied-player .round-award-public-placeholder {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cpath fill='white' d='M19 25 Q34 17 48 21 Q61 13 79 20 Q96 15 113 19 Q131 13 149 19 Q169 14 187 19 Q207 13 226 19 Q246 14 264 20 Q284 13 303 19 Q322 14 340 20 Q360 15 380 22 Q391 28 385 45 Q392 59 385 76 Q393 91 386 108 Q393 124 386 143 Q393 160 385 179 Q392 197 384 215 Q392 232 383 249 Q390 266 378 282 Q362 289 346 282 Q329 290 311 283 Q293 291 275 284 Q256 291 237 284 Q218 291 199 284 Q180 291 161 284 Q142 291 123 284 Q104 291 85 284 Q66 290 48 282 Q31 288 17 278 Q10 262 17 246 Q10 229 17 212 Q10 194 17 177 Q10 159 17 142 Q10 124 17 106 Q10 88 17 71 Q10 53 19 25 Z'/%3E%3Cpath fill='white' d='M7 48 Q19 39 28 45 Q20 57 8 62 Z M374 34 Q389 25 397 33 Q389 45 377 48 Z M5 231 Q17 220 27 227 Q18 240 6 246 Z M369 268 Q385 257 395 266 Q386 279 373 282 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cpath fill='white' d='M19 25 Q34 17 48 21 Q61 13 79 20 Q96 15 113 19 Q131 13 149 19 Q169 14 187 19 Q207 13 226 19 Q246 14 264 20 Q284 13 303 19 Q322 14 340 20 Q360 15 380 22 Q391 28 385 45 Q392 59 385 76 Q393 91 386 108 Q393 124 386 143 Q393 160 385 179 Q392 197 384 215 Q392 232 383 249 Q390 266 378 282 Q362 289 346 282 Q329 290 311 283 Q293 291 275 284 Q256 291 237 284 Q218 291 199 284 Q180 291 161 284 Q142 291 123 284 Q104 291 85 284 Q66 290 48 282 Q31 288 17 278 Q10 262 17 246 Q10 229 17 212 Q10 194 17 177 Q10 159 17 142 Q10 124 17 106 Q10 88 17 71 Q10 53 19 25 Z'/%3E%3Cpath fill='white' d='M7 48 Q19 39 28 45 Q20 57 8 62 Z M374 34 Q389 25 397 33 Q389 45 377 48 Z M5 231 Q17 220 27 227 Q18 240 6 246 Z M369 268 Q385 257 395 266 Q386 279 373 282 Z'/%3E%3C/svg%3E");
+}
