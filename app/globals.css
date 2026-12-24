@@ -5956,3 +5956,255 @@ body {
 .round-home-awards .round-award-public.is-tied.tied-count-2 .round-award-tied-player {
   min-width: 0;
 }
+
+/* ROUND award finish: editorial laurel headers and brush-cut player portraits. */
+.round-home-awards .round-award-public-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch;
+  gap: 12px;
+}
+.round-home-awards .round-award-public-grid > .round-award-public.is-tied {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.round-home-awards .round-award-public-label {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 2vw, 16px);
+  width: 100%;
+  min-height: 70px;
+  margin: 0 0 10px;
+  padding: 5px 2px;
+  text-align: center;
+}
+.round-home-awards .round-award-heading-core {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+.round-home-awards .round-award-laurel {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(25px, 7vw, 43px);
+  height: clamp(39px, 11vw, 60px);
+  color: #24543a;
+  overflow: visible;
+}
+.round-home-awards .round-award-laurel.is-right { transform: scaleX(-1); }
+.round-home-awards .round-award-public-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #17432f;
+  text-align: center;
+}
+.round-home-awards .round-award-public-title b {
+  color: inherit;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(19px, 5vw, 29px);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1.08;
+  text-align: center;
+}
+.round-home-awards .round-award-public-title svg {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 auto;
+  color: #805326;
+  stroke: currentColor;
+}
+.round-home-awards .round-award-tie-badge {
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: #f0d9a7;
+  color: #70421f;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+.round-home-awards .round-award-public.is-tied .round-award-tied-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  justify-items: stretch;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+}
+.round-home-awards .round-award-public.is-tied.tied-count-2 .round-award-tied-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.round-home-awards .round-award-public.is-tied.tied-count-3 .round-award-tied-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.round-home-awards .round-award-public.is-tied .round-award-tied-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  padding: 8px 0 4px;
+  border: 0;
+  text-align: center;
+}
+.round-home-awards .round-award-public.is-tied .round-award-tied-player + .round-award-tied-player {
+  border: 0;
+}
+.round-home-awards .round-award-public-photo,
+.round-home-awards .round-award-public-placeholder,
+.round-home-awards .round-award-tied-player .round-award-public-photo,
+.round-home-awards .round-award-tied-player .round-award-public-placeholder {
+  position: relative;
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  margin: 0 auto 9px !important;
+  padding: 3px;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #c99524 !important;
+  box-shadow: none !important;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cpath fill='white' d='M18 28 L48 17 82 20 111 12 146 19 178 13 211 19 248 12 280 20 318 14 351 22 382 17 390 45 384 70 393 94 386 119 394 145 386 169 393 195 382 221 390 246 379 271 385 286 351 291 319 284 286 292 253 284 220 291 187 284 154 291 120 284 88 292 56 285 20 289 14 266 21 241 12 216 20 190 12 164 20 139 12 113 20 88 12 62 Z'/%3E%3Cpath fill='white' d='M8 54 L28 45 22 67 5 74 Z M370 36 L397 25 392 48 376 55 Z M4 232 L25 220 18 244 2 251 Z M369 270 L396 260 390 283 373 290 Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cpath fill='white' d='M18 28 L48 17 82 20 111 12 146 19 178 13 211 19 248 12 280 20 318 14 351 22 382 17 390 45 384 70 393 94 386 119 394 145 386 169 393 195 382 221 390 246 379 271 385 286 351 291 319 284 286 292 253 284 220 291 187 284 154 291 120 284 88 292 56 285 20 289 14 266 21 241 12 216 20 190 12 164 20 139 12 113 20 88 12 62 Z'/%3E%3Cpath fill='white' d='M8 54 L28 45 22 67 5 74 Z M370 36 L397 25 392 48 376 55 Z M4 232 L25 220 18 244 2 251 Z M369 270 L396 260 390 283 373 290 Z'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.round-home-awards .round-award-public-photo img,
+.round-home-awards .round-award-tied-player .round-award-public-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  border: 0;
+  border-radius: 0;
+}
+.round-home-awards .round-award-tied-name,
+.round-home-awards .round-award-public > strong {
+  display: block;
+  width: 100%;
+  margin: 0 0 5px;
+  color: #17432f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(16px, 4.4vw, 24px);
+  font-weight: 900;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.round-home-awards .round-award-tied-stat,
+.round-home-awards .round-award-public > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 31px;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f0d9a7;
+  color: #70421f;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+}
+/* Single-winner awards: dark-green brush banner with gold laurel details. */
+.round-home-awards .round-award-public.award-category-top_defender,
+.round-home-awards .round-award-public.award-category-top_goalkeeper {
+  padding: 0 10px 16px !important;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-label,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-label {
+  min-height: 104px;
+  margin: 0 -10px 5px;
+  padding: 14px 5px 17px;
+  gap: 5px;
+  color: #f7edda;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-label::before,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-label::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 9px 0 7px;
+  background: #075239;
+  clip-path: polygon(2% 14%,8% 8%,14% 12%,20% 3%,28% 9%,36% 4%,44% 10%,51% 2%,59% 9%,67% 3%,75% 10%,84% 4%,91% 11%,98% 7%,96% 26%,100% 40%,96% 58%,99% 77%,91% 83%,84% 78%,76% 91%,67% 84%,59% 94%,50% 86%,42% 94%,33% 85%,24% 93%,16% 84%,8% 91%,2% 82%,4% 65%,0 49%,4% 32%);
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-heading-core,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-heading-core {
+  align-self: flex-end;
+  padding-top: 25px;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-title,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-title {
+  color: #fff5df;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-title b,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-title b {
+  color: #fff5df;
+  font-size: clamp(14px, 3.5vw, 20px);
+  white-space: nowrap;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-title svg,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-title svg {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  transform: translateX(-50%);
+  border: 2px solid #f3e7cf;
+  border-radius: 50%;
+  background: #075239;
+  color: #fff5df;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-laurel,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-laurel {
+  width: 23px;
+  height: 38px;
+  margin-top: 20px;
+  color: #d9ad4b;
+}
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-photo,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-photo,
+.round-home-awards .round-award-public.award-category-top_defender .round-award-public-placeholder,
+.round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-placeholder {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 9px !important;
+}
+.round-home-awards .round-award-public.award-category-top_defender > strong,
+.round-home-awards .round-award-public.award-category-top_goalkeeper > strong {
+  margin: 0 0 7px;
+  font-size: clamp(20px, 5vw, 27px);
+}
+@media (max-width: 390px) {
+  .round-home-awards .round-award-public-grid { gap: 8px; }
+  .round-home-awards .round-award-public.is-tied .round-award-tied-list { gap: 7px; }
+  .round-home-awards .round-award-public.is-tied .round-award-tied-name { font-size: 14px; }
+  .round-home-awards .round-award-public.is-tied .round-award-tied-stat { min-height: 27px; padding: 5px 8px; font-size: 10px; }
+  .round-home-awards .round-award-public.award-category-top_defender .round-award-public-title b,
+  .round-home-awards .round-award-public.award-category-top_goalkeeper .round-award-public-title b { font-size: 12px; }
+}
+@supports not (mask-image: url(#round-award-brush)) {
+  .round-home-awards .round-award-public-photo,
+  .round-home-awards .round-award-public-placeholder {
+    clip-path: polygon(3% 8%,14% 4%,25% 7%,37% 3%,49% 7%,62% 3%,74% 7%,87% 4%,97% 9%,95% 24%,98% 40%,95% 56%,98% 73%,94% 91%,80% 95%,65% 92%,50% 96%,35% 92%,20% 96%,5% 91%,3% 75%,1% 58%,4% 42%,1% 25%);
+  }
+}
