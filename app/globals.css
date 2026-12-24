@@ -6293,3 +6293,15 @@ body {
   font-weight: 800 !important;
   line-height: 1.2 !important;
 }
+
+
+/* Scale award winner names to the actual width of each portrait in tied rows.
+   Single-winner cards (Top Defender / Top Goal Keeper) keep the approved base size. */
+.round-home-awards .round-award-public.is-tied.tied-count-2 .round-award-champion-caption strong {
+  font-size: clamp(16px, 5vw, 23px) !important;
+  letter-spacing: .5px;
+}
+.round-home-awards .round-award-public.is-tied.tied-count-3 .round-award-champion-caption strong {
+  font-size: clamp(13px, 3.8vw, 17px) !important;
+  letter-spacing: .35px;
+}
