@@ -264,7 +264,7 @@ export default function HomeRecapSections() {
             const award = data.recap?.awards.find((item) => item.category === meta.category);
             const isAutoAward = meta.category === 'top_scorer' || meta.category === 'top_assist';
             const tiedWinners = meta.category === 'top_scorer' ? (data.recap?.eventLeaders?.top_scorer || []) : meta.category === 'top_assist' ? (data.recap?.eventLeaders?.top_assist || []) : [];
-            return <article className={`round-award-public ${tiedWinners.length > 1 ? 'is-tied' : ''}`} key={meta.category}>
+            return <article className={`round-award-public ${tiedWinners.length > 1 ? 'is-tied tied-count-' + tiedWinners.length : ''}`} key={meta.category}>
               <div className={`round-award-public-label ${isAutoAward && tiedWinners.length > 1 ? 'is-tied-heading' : ''}`}>
                 <div className="round-award-public-title"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
                 {tiedWinners.length > 1 && <small className="round-award-tie-badge">{tiedWinners.length} Winners</small>}

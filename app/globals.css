@@ -5944,3 +5944,15 @@ body {
 }
 /* Admin upload preview follows the same 4:3 crop used by the public gallery. */
 .round-event-tied-upload-photo { width: 64px; height: 48px; }
+
+/* Explicit winner counts: three tied players must stay on one row. */
+.round-home-awards .round-award-public.is-tied.tied-count-3 .round-award-tied-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.round-home-awards .round-award-public.is-tied.tied-count-2 .round-award-tied-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.round-home-awards .round-award-public.is-tied.tied-count-3 .round-award-tied-player,
+.round-home-awards .round-award-public.is-tied.tied-count-2 .round-award-tied-player {
+  min-width: 0;
+}
