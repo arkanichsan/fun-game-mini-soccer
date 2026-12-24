@@ -6259,3 +6259,13 @@ body {
 .round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption small {
   display: none !important;
 }
+
+
+/* Let the Top Goal Keeper name sit directly across the photo's fade boundary. */
+.round-home-awards .round-award-public.is-photo-overlay .round-award-public-photo {
+  margin-bottom: 16px !important;
+  overflow: visible !important;
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption {
+  bottom: -16px !important;
+}
