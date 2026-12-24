@@ -6269,3 +6269,17 @@ body {
 .round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption {
   bottom: -8px !important;
 }
+
+
+/* Award statistics are plain typography, not pill badges. */
+.round-home-awards .round-award-public.is-tied .round-award-tied-stat {
+  display: block !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #70421f !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
