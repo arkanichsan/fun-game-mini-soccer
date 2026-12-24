@@ -20,14 +20,6 @@ const awardMeta = [
 ];
 const teamLabel: Record<string, string> = { 'Tim Merah': 'Red Team', 'Tim Biru': 'Blue Team', 'Tim Hitam': 'Black Team', 'Tim Putih': 'White Team' };
 const teamColors: Record<string, string> = { 'Tim Merah': '#dc4545', 'Tim Biru': '#3978d5', 'Tim Hitam': '#252525', 'Tim Putih': '#e4e7e3' };
-function AwardLaurel({ side }: { side: 'left' | 'right' }) {
-  return <svg className={`round-award-laurel is-${side}`} viewBox="0 0 44 64" aria-hidden="true" focusable="false">
-    <path d="M37 61C17 52 7 33 17 5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    <g fill="currentColor">
-      <path d="M31 56C22 59 15 55 12 48C22 47 28 50 31 56Z"/><path d="M23 49C14 49 8 43 8 36C18 37 23 42 23 49Z"/><path d="M18 39C10 36 7 29 10 23C19 27 22 33 18 39Z"/><path d="M17 27C11 21 12 14 17 9C24 16 24 22 17 27Z"/><path d="M19 15C17 8 21 3 28 2C29 10 25 15 19 15Z"/><path d="M31 56C39 51 41 44 38 38C30 43 28 49 31 56Z"/><path d="M23 49C32 46 36 39 33 33C25 37 22 42 23 49Z"/><path d="M18 39C27 36 30 29 26 23C19 28 16 33 18 39Z"/><path d="M17 27C25 23 27 16 22 11C16 17 14 22 17 27Z"/>
-    </g>
-  </svg>;
-}
 
 function formatDate(value: string) {
   if (!value) return '';
@@ -272,14 +264,10 @@ export default function HomeRecapSections() {
             const award = data.recap?.awards.find((item) => item.category === meta.category);
             const isAutoAward = meta.category === 'top_scorer' || meta.category === 'top_assist';
             const tiedWinners = meta.category === 'top_scorer' ? (data.recap?.eventLeaders?.top_scorer || []) : meta.category === 'top_assist' ? (data.recap?.eventLeaders?.top_assist || []) : [];
-            return <article className={`round-award-public award-category-${meta.category} ${tiedWinners.length > 1 ? 'is-tied tied-count-' + tiedWinners.length : ''}`} key={meta.category}>
+            return <article className={`round-award-public ${tiedWinners.length > 1 ? 'is-tied tied-count-' + tiedWinners.length : ''}`} key={meta.category}>
               <div className={`round-award-public-label ${isAutoAward && tiedWinners.length > 1 ? 'is-tied-heading' : ''}`}>
-                <AwardLaurel side="left"/>
-                <div className="round-award-heading-core">
-                  <div className="round-award-public-title"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
-                  {tiedWinners.length > 1 && <small className="round-award-tie-badge">{tiedWinners.length} Winners</small>}
-                </div>
-                <AwardLaurel side="right"/>
+                <div className="round-award-public-title"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
+                {tiedWinners.length > 1 && <small className="round-award-tie-badge">{tiedWinners.length} Winners</small>}
               </div>
               {isAutoAward ? (tiedWinners.length ? <div className="round-award-tied-list">{tiedWinners.map((player) => <div className="round-award-tied-player" key={player.player_name}>
                 {player.photo_url ? <button type="button" className="round-award-public-photo round-photo-trigger" onClick={() => openPhoto(player.photo_url!, player.player_name)} aria-label={`View full photo of ${player.player_name}`}><img src={player.photo_url} alt={player.player_name}/></button> : <div className="round-award-public-placeholder"><AppIcon name="user-round" size={28}/></div>}
