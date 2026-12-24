@@ -6243,11 +6243,11 @@ body {
 .round-home-awards .round-award-public.is-photo-overlay .round-award-public-photo {
   width: 88% !important;
   margin: 8px auto 0 !important;
-  border-radius: 22px 22px 0 0 !important;
+  border-radius: 8px 8px 0 0 !important;
   overflow: hidden !important;
 }
 .round-home-awards .round-award-public.is-photo-overlay .round-award-public-photo > img {
-  border-radius: 22px 22px 0 0 !important;
+  border-radius: 8px 8px 0 0 !important;
 }
 .round-home-awards .round-award-public.is-photo-overlay .round-award-champion-caption {
   bottom: 2px !important;
