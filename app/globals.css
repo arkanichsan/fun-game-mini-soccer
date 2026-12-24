@@ -5956,3 +5956,17 @@ body {
 .round-home-awards .round-award-public.is-tied.tied-count-2 .round-award-tied-player {
   min-width: 0;
 }
+
+/* Unified editorial serif typography across all four Previous Event award titles. */
+.round-home-awards .round-award-public-label b {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  letter-spacing: .01em;
+}
+.round-home-awards .round-award-public-title b {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  letter-spacing: .01em;
+}
