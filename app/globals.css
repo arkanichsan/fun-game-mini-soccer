@@ -6082,3 +6082,19 @@ body {
     font-size: 10px;
   }
 }
+
+/* Final override: remove the gold photo frame and re-enable the embedded caption.
+   The legacy generic rule hides every span inside award photos with !important. */
+.round-home-awards .round-award-public.is-photo-overlay .round-award-public-photo {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-public-photo img {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+.round-home-awards .round-award-public.is-photo-overlay .round-award-photo-overlay {
+  display: flex !important;
+}
