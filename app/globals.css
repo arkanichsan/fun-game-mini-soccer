@@ -6283,3 +6283,13 @@ body {
   font-weight: 800 !important;
   line-height: 1.25 !important;
 }
+
+
+/* Match tied scorer/assist stat labels to the single-winner award stat. */
+.round-home-awards .round-award-public.is-tied .round-award-tied-stat {
+  margin-top: 4px !important;
+  color: #B58A45 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+}
