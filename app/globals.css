@@ -5972,35 +5972,33 @@ body {
 }
 
 
-/* Dry-brush photo treatment for Top Goal Keeper only — desktop and mobile. */
-.round-home-awards .round-award-public.is-brush-preview .round-award-public-photo {
-  display: block;
-  width: 96% !important;
-  aspect-ratio: 1000 / 570;
-  height: auto !important;
-  margin-left: auto;
-  margin-right: auto;
-  overflow: visible;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  -webkit-mask-image: url('/images/round-dry-brush-mask.svg');
-  mask-image: url('/images/round-dry-brush-mask.svg');
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-mode: alpha;
-  mask-mode: alpha;
-}
-.round-home-awards .round-award-public.is-brush-preview .round-award-public-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 0 !important;
-  object-fit: cover;
-  object-position: center 25%;
+/* TEMP PREVIEW: dry-brush photo treatment for Top Goal Keeper only.
+   Desktop-only so the existing mobile award layout remains unchanged. */
+@media (min-width: 761px) {
+  .round-home-awards .round-award-public.is-brush-preview .round-award-public-photo {
+    width: 96% !important;
+    aspect-ratio: 1000 / 570;
+    height: auto;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    -webkit-mask-image: url('/images/round-dry-brush-mask.svg');
+    mask-image: url('/images/round-dry-brush-mask.svg');
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-mode: alpha;
+    mask-mode: alpha;
+  }
+  .round-home-awards .round-award-public.is-brush-preview .round-award-public-photo img {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    object-fit: cover;
+    object-position: center 25%;
+  }
 }
