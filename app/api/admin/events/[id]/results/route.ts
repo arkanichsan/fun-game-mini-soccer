@@ -12,7 +12,7 @@ const TEAM_ALIASES: Record<string, string> = {
   'tim putih': 'Tim Putih', 'white team': 'Tim Putih',
 };
 const normalizeTeam = (value: unknown) => {
-  const key = String(value ?? '').trim().toLocaleLowerCase('en-US').replace(/\\s+/g, ' ');
+  const key = String(value ?? '').trim().toLocaleLowerCase('en-US').replace(/\s+/g, ' ');
   return TEAM_ALIASES[key] || String(value ?? '').trim();
 };
 type Params = { params: Promise<{ id: string }> };
