@@ -19,6 +19,8 @@ const CARDS = [
   { key: 'all_time', title: 'All-Time Statistics', description: 'Main statistics section card.', ratio: 1.35, group: 'ALL-TIME STATISTICS' },
   { key: 'all_time_top_scorer', title: 'All-Time Top Scorer', description: 'Top scorer leaderboard card.', ratio: 0.78, group: 'ALL-TIME STATISTICS' },
   { key: 'all_time_top_assist', title: 'All-Time Top Assist', description: 'Top assist leaderboard card.', ratio: 0.78, group: 'ALL-TIME STATISTICS' },
+  { key: 'upcoming', title: 'Upcoming Matches', description: 'Full upcoming matches section including heading and event content.', ratio: 1.35, group: 'HOMEPAGE SECTIONS', dynamic: true },
+  { key: 'event_history', title: 'Event History', description: 'Full event history section including heading and event cards.', ratio: 1.35, group: 'HOMEPAGE SECTIONS', dynamic: true },
 ] as const;
 
 const DEFAULT_ITEM: BackgroundItem = { image_url: '', overlay: 'balanced' };
@@ -46,7 +48,7 @@ export default function HomepageAppearancePanel() {
   }, []);
 
   useEffect(() => {
-    if (!['previous_event', 'all_time_top_scorer', 'all_time_top_assist'].includes(crop?.key || '')) return;
+    if (!['previous_event', 'all_time_top_scorer', 'all_time_top_assist', 'upcoming', 'event_history'].includes(crop?.key || '')) return;
     const iframe = homepageFrame.current;
     if (!iframe) return;
     let resizeObserver: ResizeObserver | null = null;
@@ -59,7 +61,11 @@ export default function HomepageAppearancePanel() {
           ? '.round-home-alltime [data-alltime-category="top_scorer"]'
           : crop?.key === 'all_time_top_assist'
             ? '.round-home-alltime [data-alltime-category="top_assist"]'
-            : '';
+            : crop?.key === 'upcoming'
+              ? '.home-upcoming .home-section-card'
+              : crop?.key === 'event_history'
+                ? '.home-history .home-section-card'
+                : '';
       if (!selector) return;
       const card = iframe.contentDocument?.querySelector(selector);
       if (!card || card === observed) return;
@@ -67,7 +73,8 @@ export default function HomepageAppearancePanel() {
       const updateRatio = () => {
         const rect = card.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
-          setCrop((current) => current?.key === 'previous_event' ? { ...current, ratio: rect.width / rect.height } : current);
+          const ratio = rect.width / rect.height;
+          setCrop((current) => current && current.key === crop?.key && Math.abs(current.ratio - ratio) > 0.002 ? { ...current, ratio } : current);
         }
       };
       updateRatio();
@@ -149,7 +156,7 @@ export default function HomepageAppearancePanel() {
         {CARDS.filter((card) => card.group === group).map((card) => {
           const item = backgrounds[card.key] || DEFAULT_ITEM;
           return <article className="round-appearance-item" key={card.key}>
-            <div className="round-appearance-item-heading"><div><b>{card.title}</b><p>{card.description}</p></div><span className="round-appearance-ratio">{card.ratio.toFixed(2)}:1</span></div>
+            <div className="round-appearance-item-heading"><div><b>{card.title}</b><p>{card.description}</p></div><span className="round-appearance-ratio">{'dynamic' in card && card.dynamic ? 'Dynamic' : `${card.ratio.toFixed(2)}:1`}</span></div>
             <div className={`round-appearance-preview overlay-${item.overlay}`} style={item.image_url ? { backgroundImage: item.overlay === 'none' ? `url("${item.image_url}")` : `linear-gradient(135deg, rgba(8,48,35,${item.overlay === 'soft' ? .48 : item.overlay === 'strong' ? .82 : .66}), rgba(112,66,31,${item.overlay === 'soft' ? .2 : item.overlay === 'strong' ? .58 : .38})), url("${item.image_url}")` } : undefined}>
               {!item.image_url && <><AppIcon name="image" size={25}/><span>Default background</span></>}
               {item.image_url && <span>Custom background</span>}
@@ -170,7 +177,7 @@ export default function HomepageAppearancePanel() {
       </div>
     </div>)}
     <div className="round-appearance-footer"><button type="button" className="admin-action-button" onClick={save} disabled={loading || saving || !!uploadingKey}>{saving ? 'Saving...' : 'Save Homepage Appearance'}</button>{message && <p className={message.includes('successfully') || message.includes('uploaded') ? 'notice success' : 'notice'}>{message}</p>}</div>
-    {['previous_event', 'all_time_top_scorer', 'all_time_top_assist'].includes(crop?.key || '') && <iframe ref={homepageFrame} src="/" title="Live Previous Event dimensions" aria-hidden="true" tabIndex={-1} style={{ position: 'fixed', left: '-10000px', top: 0, width: '100vw', height: '5000px', border: 0, visibility: 'hidden', pointerEvents: 'none' }} />}
+    {['previous_event', 'all_time_top_scorer', 'all_time_top_assist'].includes(crop?.key || '') && <iframe ref={homepageFrame} src="/" title="Live homepage card dimensions" aria-hidden="true" tabIndex={-1} style={{ position: 'fixed', left: '-10000px', top: 0, width: '100vw', height: '5000px', border: 0, visibility: 'hidden', pointerEvents: 'none' }} />}
     {crop && <ImageCropper key={crop.key} file={crop.file} ratio={crop.ratio} title={crop.title} onCancel={() => setCrop(null)} onSave={uploadCropped}/>}
   </section>;
 }
