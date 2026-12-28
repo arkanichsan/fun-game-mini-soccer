@@ -145,7 +145,10 @@ export default function ResultsAwardsPanel({ events }: { events: EventOption[] }
         body: JSON.stringify({ matches, awards: autoAwards, playerStats, isPublished: nextPublished }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Failed to save hasil.');
+      if (!response.ok) {
+        const diagnostic = data.details ? `\\n\\nDiagnostic: ${JSON.stringify(data.details)}` : '';
+        throw new Error((data.error || 'Failed to save hasil.') + diagnostic);
+      }
       setPublished(!!data.isPublished); setSaveState('success');
       setMessage(nextPublished ? 'Success. Public page data has been updated.' : 'Success. Draft saved.');
       // Refresh accumulated rankings after server confirmation.
