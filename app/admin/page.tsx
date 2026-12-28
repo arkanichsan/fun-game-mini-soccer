@@ -180,19 +180,18 @@ export default function AdminPage() {
       setArchiveMessage('Choose a JPG, PNG, or WebP image up to 8 MB.');
       return;
     }
-    setArchiveImageUploading(true);
     setArchiveMessage('');
-    try {
-      const body = new FormData();
-      body.append('files', file);
-      const response = await fetch('/api/admin/event-images', { method: 'POST', body });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.urls?.[0]) throw new Error(result.error || 'Failed to upload background image.');
-      setArchiveDraft((current) => ({ ...current, background_image_url: result.urls[0] }));
-      setArchiveMessage('Background image uploaded. Save settings to publish it.');
-    } catch (err) {
-      setArchiveMessage(err instanceof Error ? err.message : 'Failed to upload background image.');
-    } finally { setArchiveImageUploading(false); }
+    setVenueCropQueue({
+      files: [file], index: 0, current: [], urls: [], ratio: 1.85,
+      onChange: (urls) => {
+        if (urls[0]) {
+          setArchiveDraft((current) => ({ ...current, background_image_url: urls[0] }));
+          setArchiveMessage('Fitted background uploaded. Save settings to publish it.');
+        }
+        setArchiveImageUploading(false);
+      },
+    });
+    setArchiveImageUploading(true);
   }
 
   async function saveArchiveSettings(event: FormEvent<HTMLFormElement>) {
@@ -526,8 +525,12 @@ export default function AdminPage() {
         venueCropQueue.onChange([...venueCropQueue.current, ...urls].slice(0, 3));
         setVenueCropQueue(null);
       } else setVenueCropQueue({ ...venueCropQueue, urls, index: venueCropQueue.index + 1 });
-    } catch (err) { setError(err instanceof Error ? err.message : 'Failed to upload photo.'); setVenueCropQueue(null); }
-    finally { setUploadingImages(false); }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to upload photo.';
+      if (venueCropQueue.ratio === 1.85) { setArchiveMessage(message); setArchiveImageUploading(false); }
+      else setError(message);
+      setVenueCropQueue(null);
+    } finally { setUploadingImages(false); }
   }
 
   async function saveEditEvent(e: FormEvent<HTMLFormElement>) {
@@ -1479,7 +1482,7 @@ export default function AdminPage() {
         </section>
       )}
 
-      {venueCropQueue && <ImageCropper key={venueCropQueue.index} file={venueCropQueue.files[venueCropQueue.index]} ratio={venueCropQueue.ratio} title={venueCropQueue.ratio === 2 ? 'Event poster' : 'Venue photo'} onCancel={() => setVenueCropQueue(null)} onSave={saveVenueCrop} />}
+      {venueCropQueue && <ImageCropper key={venueCropQueue.index} file={venueCropQueue.files[venueCropQueue.index]} ratio={venueCropQueue.ratio} title={venueCropQueue.ratio === 1.85 ? 'Archive card background' : venueCropQueue.ratio === 2 ? 'Event poster' : 'Venue photo'} onCancel={() => { if (venueCropQueue.ratio === 1.85) setArchiveImageUploading(false); setVenueCropQueue(null); }} onSave={saveVenueCrop} />}
 
       <footer className="event-footer">
         FUN GAME MINI SOCCER
