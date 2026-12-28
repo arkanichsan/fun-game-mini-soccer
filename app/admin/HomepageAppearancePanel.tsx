@@ -9,7 +9,7 @@ type BackgroundItem = { image_url: string; overlay: Overlay };
 type Backgrounds = Record<string, BackgroundItem>;
 
 const CARDS = [
-  { key: 'previous_event', title: 'Previous Event & Awards', description: 'Main recap card including awards and match standings.', ratio: 1.35, group: 'PREVIOUS EVENT' },
+  { key: 'previous_event', title: 'Previous Event & Awards', description: 'Main recap card including awards and match standings.', ratio: 1.35, group: 'PREVIOUS EVENT', dynamic: true },
   { key: 'champion_banner', title: 'Champion Banner', description: 'Winning team photo banner.', ratio: 3.2, group: 'PREVIOUS EVENT' },
   { key: 'award_top_scorer', title: 'Top Scorer', description: 'Award winner card.', ratio: 1.35, group: 'PREVIOUS EVENT' },
   { key: 'award_top_assist', title: 'Top Assist', description: 'Award winner card.', ratio: 1.35, group: 'PREVIOUS EVENT' },
@@ -17,8 +17,8 @@ const CARDS = [
   { key: 'award_top_goalkeeper', title: 'Top Goal Keeper', description: 'Award winner card.', ratio: 1.35, group: 'PREVIOUS EVENT' },
   { key: 'standings', title: 'Standings', description: 'Team standings table card.', ratio: 2.2, group: 'PREVIOUS EVENT' },
   { key: 'all_time', title: 'All-Time Statistics', description: 'Main statistics section card.', ratio: 1.35, group: 'ALL-TIME STATISTICS' },
-  { key: 'all_time_top_scorer', title: 'All-Time Top Scorer', description: 'Top scorer leaderboard card.', ratio: 0.78, group: 'ALL-TIME STATISTICS' },
-  { key: 'all_time_top_assist', title: 'All-Time Top Assist', description: 'Top assist leaderboard card.', ratio: 0.78, group: 'ALL-TIME STATISTICS' },
+  { key: 'all_time_top_scorer', title: 'All-Time Top Scorer', description: 'Top scorer leaderboard card.', ratio: 0.78, group: 'ALL-TIME STATISTICS', dynamic: true },
+  { key: 'all_time_top_assist', title: 'All-Time Top Assist', description: 'Top assist leaderboard card.', ratio: 0.78, group: 'ALL-TIME STATISTICS', dynamic: true },
   { key: 'upcoming', title: 'Upcoming Matches', description: 'Full upcoming matches section including heading and event content.', ratio: 1.35, group: 'HOMEPAGE SECTIONS', dynamic: true },
   { key: 'event_history', title: 'Event History', description: 'Full event history section including heading and event cards.', ratio: 1.35, group: 'HOMEPAGE SECTIONS', dynamic: true },
 ] as const;
