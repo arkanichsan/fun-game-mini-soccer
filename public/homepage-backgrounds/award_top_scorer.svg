@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f0df"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#a77b3f" stop-opacity=".12"/><stop offset="1" stop-color="#a77b3f" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="rgba(112,66,31,.12)"/></pattern>
+  <pattern id="grain" width="180" height="180" patternUnits="userSpaceOnUse"><path d="M0 40h30 M75 120h18 M120 30h12 M35 165h20" stroke="#70421f" stroke-opacity=".035" stroke-width="2"/></pattern>
+ </defs>
+ <rect width="1600" height="900" fill="url(#bg)"/>
+ <ellipse cx="1370" cy="170" rx="580" ry="560" fill="url(#glow)"/>
+ <rect width="1600" height="900" fill="url(#dots)" opacity=".62"/>
+ <rect width="1600" height="900" fill="url(#grain)"/>
+ <g fill="none" stroke="rgba(112,66,31,.15)" stroke-width="5">
+  <path d="M-180 900 A520 520 0 0 1 340 380 M-80 900 A420 420 0 0 1 340 480"/>
+  <path d="M1180 -120 A480 480 0 0 1 1660 360 M1280 -120 A380 380 0 0 1 1660 260"/>
+  <rect x="55" y="55" width="1490" height="790" rx="34" stroke-opacity=".34"/>
+  <path d="M55 450 H1545 M800 55 V845" stroke-opacity=".1"/>
+  <circle cx="800" cy="450" r="145" stroke-opacity=".12"/>
+ </g>
+ <g><path d="M0 740 Q400 600 800 740 T1600 740" fill="none" stroke="#a77b3f" stroke-opacity=".13" stroke-width="7"/></g>
+ <g transform="translate(1370 170)" opacity=".42">
+  <circle r="115" fill="rgba(112,66,31,.045)" stroke="#a77b3f" stroke-opacity=".22" stroke-width="8"/>
+  <path d="M0 -43.7 L41.4 -13.799999999999999 L25.3 34.5 L-25.3 34.5 L-41.4 -13.799999999999999 Z" fill="none" stroke="#a77b3f" stroke-opacity=".28" stroke-width="7"/>
+  <path d="M0 -43.7 L0 -105.80000000000001 M41.4 -13.799999999999999 L98.89999999999999 -31.05 M25.3 34.5 L63.25000000000001 94.3 M-25.3 34.5 L-63.25000000000001 94.3 M-41.4 -13.799999999999999 L-98.89999999999999 -31.05" fill="none" stroke="#a77b3f" stroke-opacity=".24" stroke-width="7"/>
+ </g>
+ <g fill="none" stroke="#a77b3f" stroke-opacity=".2" stroke-width="4"><path d="M80 115 h100 M80 115 v100 M1520 785 h-100 M1520 785 v-100"/></g>
+ </svg>
