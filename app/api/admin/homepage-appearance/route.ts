@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 const allowedKeys = new Set([
   'previous_event', 'champion_banner', 'award_top_scorer', 'award_top_assist',
   'award_top_defender', 'award_top_goalkeeper', 'standings', 'all_time',
-  'all_time_top_scorer', 'all_time_top_assist',
+  'all_time_top_scorer', 'all_time_top_assist', 'upcoming', 'event_history',
 ]);
 
 function sanitize(value: unknown) {
