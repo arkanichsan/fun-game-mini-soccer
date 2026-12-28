@@ -63,7 +63,7 @@ export default function ImageCropper({ file, ratio, title, onCancel, onSave }: P
   }
   return <div className="round-crop-backdrop" role="dialog" aria-modal="true" aria-label="Crop photo">
     <div className="round-crop-dialog">
-      <div className="round-crop-head"><div><b>Crop Photo</b><small>{title} · rasio {ratio === 3.2 ? '3.2:1 (banner)' : ratio === 2.2 ? '2.2:1 (wide card)' : ratio === 1.85 ? '1.85:1 (archive card)' : ratio === 1.35 ? '1.35:1 (card)' : ratio === 2 ? '2:1' : ratio === 1.5 ? '3:2' : ratio === 0.78 ? '0.78:1 (portrait)' : ratio === 7/4 ? '7:4' : '4:3'}</small></div><button type="button" onClick={onCancel} aria-label="Close">×</button></div>
+      <div className="round-crop-head"><div><b>Crop Photo</b><small>{title} · rasio {ratio === 3.2 ? '3.2:1 (banner)' : ratio === 2.2 ? '2.2:1 (wide card)' : ratio === 1.85 ? '1.85:1 (archive card)' : ratio === 1.35 ? '1.35:1 (card)' : ratio === 2 ? '2:1' : ratio === 1.5 ? '3:2' : ratio === 0.78 ? '0.78:1 (portrait)' : ratio === 7/4 ? '7:4' : ratio < 0.5 ? 'live homepage card' : '4:3'}</small></div><button type="button" onClick={onCancel} aria-label="Close">×</button></div>
       <div ref={frame} className="round-crop-frame" style={{ aspectRatio: String(ratio) }} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={() => setDragging(false)} onPointerCancel={() => setDragging(false)}>
         {src && <img src={src} alt="Preview crop" style={imageStyle}/>}
         <span className="round-crop-guide"/>
