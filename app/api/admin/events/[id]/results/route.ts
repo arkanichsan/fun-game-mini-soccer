@@ -70,7 +70,11 @@ export async function PUT(req: Request, { params }: Params) {
   if (!body || !Array.isArray(body.matches) || !Array.isArray(body.awards) || !Array.isArray(body.playerStats)) return NextResponse.json({ error: 'Invalid event results data.' }, { status: 400 });
 
   const matches = body.matches.map((item: any, index: number) => ({ event_id: id, team_a: normalizeTeam(item.team_a), team_b: normalizeTeam(item.team_b), score_a: Number(item.score_a), score_b: Number(item.score_b), match_order: index }));
-  if (matches.some((m: any) => !TEAMS.includes(m.team_a) || !TEAMS.includes(m.team_b) || m.team_a === m.team_b || !Number.isInteger(m.score_a) || !Number.isInteger(m.score_b) || m.score_a < 0 || m.score_b < 0)) return NextResponse.json({ error: 'Check the selected teams and the score for each match.' }, { status: 400 });
+  const invalidMatch = matches.find((m: any) => !TEAMS.includes(m.team_a) || !TEAMS.includes(m.team_b) || m.team_a === m.team_b || !Number.isInteger(m.score_a) || !Number.isInteger(m.score_b) || m.score_a < 0 || m.score_b < 0);
+  if (invalidMatch) return NextResponse.json({
+    error: `Match ${invalidMatch.match_order + 1} is invalid. Check both team selections and enter whole-number scores of 0 or greater.`,
+    details: { team_a: invalidMatch.team_a, team_b: invalidMatch.team_b, score_a: invalidMatch.score_a, score_b: invalidMatch.score_b, allowed_teams: TEAMS }
+  }, { status: 400 });
 
   const playerStats = body.playerStats.filter((item: any) => String(item.player_name || '').trim()).map((item: any) => ({ event_id: id, player_name: String(item.player_name).trim().replace(/\s+/g, ' '), photo_url: typeof item.photo_url === 'string' && item.photo_url.trim() ? item.photo_url.trim() : null, goals: Number(item.goals || 0), assists: Number(item.assists || 0), saves: Number(item.saves || 0), updated_at: new Date().toISOString() }));
   if (playerStats.some((s: any) => !Number.isInteger(s.goals) || !Number.isInteger(s.assists) || !Number.isInteger(s.saves) || s.goals < 0 || s.assists < 0 || s.saves < 0)) return NextResponse.json({ error: 'Goals, assists, and saves must be zero or greater.' }, { status: 400 });
