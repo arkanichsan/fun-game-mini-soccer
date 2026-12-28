@@ -6484,3 +6484,44 @@ body {
 .round-home-awards .round-award-public[style*="--round-card-bg-image"],
 .round-home-awards .round-public-standings[style*="--round-card-bg-image"],
 .round-home-alltime .round-alltime-row[style*="--round-card-bg-image"] { background-image:var(--round-card-bg-image)!important; background-size:cover!important; background-position:center!important; }
+
+/* ROUND Event Documentation — raised editorial card depth, matching the homepage feature cards. */
+.round-documentation-banner {
+  border:1px solid rgba(224,198,145,.95);
+  box-shadow:
+    0 2px 0 rgba(112,66,31,.18),
+    0 5px 0 rgba(16,61,45,.16),
+    0 9px 0 rgba(16,61,45,.08),
+    0 17px 30px rgba(32,43,30,.2),
+    inset 0 1px 0 rgba(255,255,255,.22);
+  transform:translateY(0);
+  transition:transform .24s ease,box-shadow .24s ease,filter .24s ease;
+}
+.round-documentation-banner::after {
+  content:"";
+  position:absolute;
+  inset:1px;
+  z-index:1;
+  border:1px solid rgba(255,248,233,.12);
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.09),transparent 38%,transparent 72%,rgba(0,0,0,.1));
+}
+.round-documentation-banner:hover {
+  transform:translateY(-4px);
+  box-shadow:
+    0 2px 0 rgba(112,66,31,.18),
+    0 6px 0 rgba(16,61,45,.16),
+    0 11px 0 rgba(16,61,45,.08),
+    0 24px 38px rgba(32,43,30,.25),
+    inset 0 1px 0 rgba(255,255,255,.25);
+  filter:saturate(1.04);
+}
+.round-documentation-banner:active {
+  transform:translateY(1px);
+  box-shadow:0 1px 0 rgba(16,61,45,.2),0 5px 12px rgba(32,43,30,.18),inset 0 1px 2px rgba(0,0,0,.12);
+}
+@media (prefers-reduced-motion:reduce) {
+  .round-documentation-banner { transition:none; }
+  .round-documentation-banner:hover,.round-documentation-banner:active { transform:none; }
+}
