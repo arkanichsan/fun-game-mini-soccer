@@ -46,14 +46,22 @@ export default function HomepageAppearancePanel() {
   }, []);
 
   useEffect(() => {
-    if (crop?.key !== 'previous_event') return;
+    if (!['previous_event', 'all_time_top_scorer', 'all_time_top_assist'].includes(crop?.key || '')) return;
     const iframe = homepageFrame.current;
     if (!iframe) return;
     let resizeObserver: ResizeObserver | null = null;
     let mutationObserver: MutationObserver | null = null;
     let observed: Element | null = null;
     const measure = () => {
-      const card = iframe.contentDocument?.querySelector('.round-home-awards .round-home-card');
+      const selector = crop?.key === 'previous_event'
+        ? '.round-home-awards .round-home-card'
+        : crop?.key === 'all_time_top_scorer'
+          ? '.round-home-alltime [data-alltime-category="top_scorer"]'
+          : crop?.key === 'all_time_top_assist'
+            ? '.round-home-alltime [data-alltime-category="top_assist"]'
+            : '';
+      if (!selector) return;
+      const card = iframe.contentDocument?.querySelector(selector);
       if (!card || card === observed) return;
       observed = card;
       const updateRatio = () => {
@@ -162,7 +170,7 @@ export default function HomepageAppearancePanel() {
       </div>
     </div>)}
     <div className="round-appearance-footer"><button type="button" className="admin-action-button" onClick={save} disabled={loading || saving || !!uploadingKey}>{saving ? 'Saving...' : 'Save Homepage Appearance'}</button>{message && <p className={message.includes('successfully') || message.includes('uploaded') ? 'notice success' : 'notice'}>{message}</p>}</div>
-    {crop?.key === 'previous_event' && <iframe ref={homepageFrame} src="/" title="Live Previous Event dimensions" aria-hidden="true" tabIndex={-1} style={{ position: 'fixed', left: '-10000px', top: 0, width: '100vw', height: '5000px', border: 0, visibility: 'hidden', pointerEvents: 'none' }} />}
+    {['previous_event', 'all_time_top_scorer', 'all_time_top_assist'].includes(crop?.key || '') && <iframe ref={homepageFrame} src="/" title="Live Previous Event dimensions" aria-hidden="true" tabIndex={-1} style={{ position: 'fixed', left: '-10000px', top: 0, width: '100vw', height: '5000px', border: 0, visibility: 'hidden', pointerEvents: 'none' }} />}
     {crop && <ImageCropper key={crop.key} file={crop.file} ratio={crop.ratio} title={crop.title} onCancel={() => setCrop(null)} onSave={uploadCropped}/>}
   </section>;
 }
