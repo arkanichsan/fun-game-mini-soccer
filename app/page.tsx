@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { trackPageView } from '@/lib/analytics';
 import { getEventLifecycle } from '@/lib/event-status';
 import AppIcon from '@/lib/AppIcon';
 import { LanguageSwitch, useLocale } from '@/lib/locale';
 import HomeRecapSections from './HomeRecapSections';
 
+type HomepageBackground = { image_url: string; overlay: 'none' | 'soft' | 'balanced' | 'strong' };
 type EventItem = {
   id: string;
   slug: string;
@@ -61,12 +62,22 @@ export default function Home() {
   const [error, setError] = useState('');
   const [clock, setClock] = useState(Date.now());
   const [headerScrolled, setHeaderScrolled] = useState(false);
+  const [homepageBackgrounds, setHomepageBackgrounds] = useState<Record<string, HomepageBackground>>({});
 
   useEffect(() => {
     const updateHeader = () => setHeaderScrolled(window.scrollY > 24);
     updateHeader();
     window.addEventListener('scroll', updateHeader, { passive: true });
     return () => window.removeEventListener('scroll', updateHeader);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/homepage-appearance', { cache: 'no-store' })
+      .then((response) => response.ok ? response.json() : null)
+      .then((result) => { if (active && result) setHomepageBackgrounds(result.backgrounds || {}); })
+      .catch(() => undefined);
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
@@ -163,6 +174,16 @@ export default function Home() {
   }, [events, clock]);
 
   const featured = upcoming[0];
+  const sectionBackgroundStyle = (key: string): CSSProperties | undefined => {
+    const item = homepageBackgrounds[key];
+    if (!item?.image_url) return undefined;
+    if (item.overlay === 'none') return { backgroundImage: `url("${item.image_url}")`, backgroundSize: 'cover', backgroundPosition: 'center' };
+    const strength = item.overlay === 'soft' ? 0.48 : item.overlay === 'strong' ? 0.84 : 0.68;
+    return {
+      backgroundImage: `linear-gradient(135deg, rgba(8,48,35,${strength}) 0%, rgba(244,237,219,${Math.max(0.22, strength - 0.2)}) 100%), url("${item.image_url}")`,
+      backgroundSize: 'cover', backgroundPosition: 'center',
+    };
+  };
   const featuredPlayerCapacity = featured?.player_capacity ?? Math.max(0, (featured?.capacity ?? 0) - (featured?.goalkeeper_capacity ?? 0));
   const featuredKeeperCapacity = featured?.goalkeeper_capacity ?? 0;
   const featuredPlayerCount = featured?.player_count ?? 0;
