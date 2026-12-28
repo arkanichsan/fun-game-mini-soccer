@@ -231,7 +231,7 @@ export default function Home() {
         </section>
 
         <section className="home-section home-upcoming" id="upcoming" data-reveal="section">
-          <div className="home-section-card">
+          <div className="home-section-card" data-home-crop-target="upcoming" style={sectionBackgroundStyle("upcoming")}>
             <div className="home-section-heading">
               <div><h2>{t('Upcoming Matches')}</h2><p>{t('Find your next game and join the match.')}</p></div>
               <a href="/event">View All Events <span>→</span></a>
@@ -299,7 +299,7 @@ export default function Home() {
         <HomeRecapSections />
 
         <section className="home-section home-history" id="history" data-reveal="section">
-          <div className="home-section-card">
+          <div className="home-section-card" data-home-crop-target="history" style={sectionBackgroundStyle("event_history")}>
             <div className="home-section-heading round-home-heading">
               <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="history" size={22}/></span><div><h2>{t('Event History')}</h2><p>{t('Highlights from previous matches.')}</p></div></div>
               <a href="/event?tab=history">View All <span>→</span></a>
