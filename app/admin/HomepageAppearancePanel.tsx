@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ImageCropper from './ImageCropper';
 import AppIcon from '@/lib/AppIcon';
 
@@ -30,6 +30,7 @@ export default function HomepageAppearancePanel() {
   const [message, setMessage] = useState('');
   const [crop, setCrop] = useState<{ key: string; file: File; ratio: number; title: string } | null>(null);
   const [uploadingKey, setUploadingKey] = useState<string | null>(null);
+  const homepageFrame = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
     let active = true;
@@ -43,6 +44,45 @@ export default function HomepageAppearancePanel() {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    if (crop?.key !== 'previous_event') return;
+    const iframe = homepageFrame.current;
+    if (!iframe) return;
+    let resizeObserver: ResizeObserver | null = null;
+    let mutationObserver: MutationObserver | null = null;
+    let observed: Element | null = null;
+    const measure = () => {
+      const card = iframe.contentDocument?.querySelector('.round-home-awards .round-home-card');
+      if (!card || card === observed) return;
+      observed = card;
+      const updateRatio = () => {
+        const rect = card.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          setCrop((current) => current?.key === 'previous_event' ? { ...current, ratio: rect.width / rect.height } : current);
+        }
+      };
+      updateRatio();
+      resizeObserver?.disconnect();
+      resizeObserver = new ResizeObserver(updateRatio);
+      resizeObserver.observe(card);
+    };
+    const attach = () => {
+      measure();
+      const doc = iframe.contentDocument;
+      if (doc?.body) {
+        mutationObserver = new MutationObserver(measure);
+        mutationObserver.observe(doc.body, { childList: true, subtree: true });
+      }
+    };
+    iframe.addEventListener('load', attach);
+    if (iframe.contentDocument?.readyState === 'complete') attach();
+    return () => {
+      iframe.removeEventListener('load', attach);
+      resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
+    };
+  }, [crop?.key]);
 
   function update(key: string, patch: Partial<BackgroundItem>) {
     setBackgrounds((current) => ({ ...current, [key]: { ...(current[key] || DEFAULT_ITEM), ...patch } }));
@@ -122,6 +162,7 @@ export default function HomepageAppearancePanel() {
       </div>
     </div>)}
     <div className="round-appearance-footer"><button type="button" className="admin-action-button" onClick={save} disabled={loading || saving || !!uploadingKey}>{saving ? 'Saving...' : 'Save Homepage Appearance'}</button>{message && <p className={message.includes('successfully') || message.includes('uploaded') ? 'notice success' : 'notice'}>{message}</p>}</div>
+    {crop?.key === 'previous_event' && <iframe ref={homepageFrame} src="/" title="Live Previous Event dimensions" aria-hidden="true" tabIndex={-1} style={{ position: 'fixed', left: '-10000px', top: 0, width: '100vw', height: '5000px', border: 0, visibility: 'hidden', pointerEvents: 'none' }} />}
     {crop && <ImageCropper key={crop.key} file={crop.file} ratio={crop.ratio} title={crop.title} onCancel={() => setCrop(null)} onSave={uploadCropped}/>}
   </section>;
 }
