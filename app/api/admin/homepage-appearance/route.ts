@@ -12,12 +12,12 @@ const allowedKeys = new Set([
 
 function sanitize(value: unknown) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
-  const result: Record<string, { image_url: string; overlay: 'soft' | 'balanced' | 'strong' }> = {};
+  const result: Record<string, { image_url: string; overlay: 'none' | 'soft' | 'balanced' | 'strong' }> = {};
   for (const [key, raw] of Object.entries(value as Record<string, any>)) {
     if (!allowedKeys.has(key) || !raw || typeof raw !== 'object') continue;
     const image = typeof raw.image_url === 'string' ? raw.image_url.trim() : '';
     if (image && !/^https?:\/\//i.test(image)) continue;
-    const overlay = raw.overlay === 'soft' || raw.overlay === 'strong' ? raw.overlay : 'balanced';
+    const overlay = raw.overlay === 'none' || raw.overlay === 'soft' || raw.overlay === 'strong' ? raw.overlay : 'balanced';
     result[key] = { image_url: image, overlay };
   }
   return result;

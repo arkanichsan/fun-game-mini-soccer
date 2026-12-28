@@ -9,7 +9,7 @@ type Award = { category: string; winner_name: string; photo_url?: string | null;
 type EventLeader = { player_name: string; photo_url?: string | null; value: number };
 type PlayerLeader = { player_name: string; photo_url?: string | null; goals: number; assists: number };
 type DocumentationSettings = { archive_url: string | null; background_image_url: string | null; is_active: boolean };
-type HomepageBackground = { image_url: string; overlay: 'soft' | 'balanced' | 'strong' };
+type HomepageBackground = { image_url: string; overlay: 'none' | 'soft' | 'balanced' | 'strong' };
 type HomepageBackgrounds = Record<string, HomepageBackground>;
 type RecapData = {
   recap: null | { event: { title: string; event_date: string; venue_name: string; photo_documentation_url?: string | null; video_documentation_url?: string | null }; awards: Award[]; eventLeaders?: { top_scorer: EventLeader[]; top_assist: EventLeader[] }; standings: { team: string; gf: number; ga: number; gd: number; points: number }[] };
@@ -248,6 +248,7 @@ export default function HomeRecapSections() {
   const cardBackgroundStyle = (key: string, tone: 'light' | 'dark' = 'light'): CSSProperties | undefined => {
     const item = homepageBackgrounds[key];
     if (!item?.image_url) return undefined;
+    if (item.overlay === 'none') return { '--round-card-bg-image': `url(\"${item.image_url}\")`, backgroundSize: 'cover', backgroundPosition: 'center' } as CSSProperties;
     const strength = item.overlay === 'soft' ? 0.48 : item.overlay === 'strong' ? 0.84 : 0.68;
     const start = tone === 'dark' ? 'rgba(8,48,35,' : 'rgba(250,246,235,';
     const end = tone === 'dark' ? 'rgba(8,48,35,' : 'rgba(244,237,219,';

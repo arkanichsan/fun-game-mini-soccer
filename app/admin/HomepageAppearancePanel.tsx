@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import ImageCropper from './ImageCropper';
 import AppIcon from '@/lib/AppIcon';
 
-type Overlay = 'soft' | 'balanced' | 'strong';
+type Overlay = 'none' | 'soft' | 'balanced' | 'strong';
 type BackgroundItem = { image_url: string; overlay: Overlay };
 type Backgrounds = Record<string, BackgroundItem>;
 
@@ -102,7 +102,7 @@ export default function HomepageAppearancePanel() {
           const item = backgrounds[card.key] || DEFAULT_ITEM;
           return <article className="round-appearance-item" key={card.key}>
             <div className="round-appearance-item-heading"><div><b>{card.title}</b><p>{card.description}</p></div><span className="round-appearance-ratio">{card.ratio.toFixed(2)}:1</span></div>
-            <div className={`round-appearance-preview overlay-${item.overlay}`} style={item.image_url ? { backgroundImage: `linear-gradient(135deg, rgba(8,48,35,${item.overlay === 'soft' ? .48 : item.overlay === 'strong' ? .82 : .66}), rgba(112,66,31,${item.overlay === 'soft' ? .2 : item.overlay === 'strong' ? .58 : .38})), url("${item.image_url}")` } : undefined}>
+            <div className={`round-appearance-preview overlay-${item.overlay}`} style={item.image_url ? { backgroundImage: item.overlay === 'none' ? `url("${item.image_url}")` : `linear-gradient(135deg, rgba(8,48,35,${item.overlay === 'soft' ? .48 : item.overlay === 'strong' ? .82 : .66}), rgba(112,66,31,${item.overlay === 'soft' ? .2 : item.overlay === 'strong' ? .58 : .38})), url("${item.image_url}")` } : undefined}>
               {!item.image_url && <><AppIcon name="image" size={25}/><span>Default background</span></>}
               {item.image_url && <span>Custom background</span>}
             </div>
@@ -112,7 +112,7 @@ export default function HomepageAppearancePanel() {
               </label>
               <label className="round-appearance-overlay">GRADIENT
                 <select value={item.overlay} onChange={(event) => update(card.key, { overlay: event.target.value as Overlay })}>
-                  <option value="soft">Soft</option><option value="balanced">Balanced</option><option value="strong">Strong</option>
+                  <option value="none">None</option><option value="soft">Soft</option><option value="balanced">Balanced</option><option value="strong">Strong</option>
                 </select>
               </label>
               {item.image_url && <button type="button" className="round-appearance-remove" onClick={() => update(card.key, { image_url: '' })} aria-label={`Remove ${card.title} background`}><AppIcon name="trash-2" size={15}/></button>}
