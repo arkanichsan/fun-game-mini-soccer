@@ -289,7 +289,7 @@ export default function HomeRecapSections() {
         </div>
         {champion && <div className="round-champion-banner" style={cardBackgroundStyle('champion_banner', 'dark')}>
           {champion.photo_url ? <button type="button" className="round-photo-trigger round-champion-photo-trigger" onClick={() => openPhoto(champion.photo_url!, `Winning team ${champion.winner_name}`)} aria-label={`View full photo of ${champion.winner_name}`}><img src={champion.photo_url} alt={`Winning team ${champion.winner_name}`}/><span className="round-photo-hint">{t('View photo')}</span></button> : <div className="round-champion-placeholder"><AppIcon name="trophy" size={42}/><span>{t('CHAMPION')}</span></div> }
-          <div className="round-champion-fade"/><span className="round-champion-confetti" aria-hidden="true"/><span className="round-champion-badge"><AppIcon name="trophy" size={12}/> WINNERS</span>
+          <div className="round-champion-fade"/><span className="round-champion-confetti" aria-hidden="true"/>
           <div className="round-champion-caption"><small><AppIcon name="crown" size={15}/> THE CHAMPION <AppIcon name="crown" size={15}/></small><strong>{teamLabel[champion.winner_name] || champion.winner_name}</strong></div>
         </div>}
         <div className="round-award-public-grid">
