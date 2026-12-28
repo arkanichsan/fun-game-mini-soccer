@@ -306,10 +306,10 @@ export default function HomeRecapSections() {
     {documentation?.is_active && documentation.archive_url && <section className="home-section round-home-documentation" data-reveal="section">
       <a className="round-documentation-banner" href={documentation.archive_url} target="_blank" rel="noopener noreferrer" style={documentation.background_image_url ? { backgroundImage: `linear-gradient(90deg, rgba(8,48,35,.96) 0%, rgba(8,48,35,.82) 48%, rgba(8,48,35,.24) 100%), url("${documentation.background_image_url}")` } : undefined}>
         <div className="round-documentation-copy">
-          <span className="round-documentation-kicker"><AppIcon name="archive" size={15}/> ROUND COMMUNITY ARCHIVE</span>
+          <span className="round-documentation-kicker"><AppIcon name="archive" size={15}/> ARCHIVE</span>
           <h2>Event Documentation</h2>
-          <p>Arsip foto &amp; video seluruh rangkaian event ROUND.</p>
-          <span className="round-documentation-cta"><AppIcon name="image" size={18}/> Lihat Dokumentasi <AppIcon name="arrow-right" size={17}/></span>
+          <p>A collection of photos and videos from every ROUND event.</p>
+          <span className="round-documentation-cta">VIEW DOCUMENTATION <AppIcon name="arrow-right" size={18}/></span>
         </div>
         <span className="round-documentation-watermark" aria-hidden="true"><AppIcon name="camera" size={108}/></span>
       </a>

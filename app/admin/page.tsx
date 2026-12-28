@@ -98,6 +98,7 @@ export default function AdminPage() {
   const [archiveDraft, setArchiveDraft] = useState({ archive_url: '', background_image_url: '', is_active: false });
   const [archiveLoading, setArchiveLoading] = useState(false);
   const [archiveSaving, setArchiveSaving] = useState(false);
+  const [archiveImageUploading, setArchiveImageUploading] = useState(false);
   const [archiveMessage, setArchiveMessage] = useState('');
   const [analyticsPeriod, setAnalyticsPeriod] = useState('7d');
   const [analyticsEventId, setAnalyticsEventId] = useState('all');
@@ -172,6 +173,27 @@ export default function AdminPage() {
       .finally(() => { if (active) setArchiveLoading(false); });
     return () => { active = false; };
   }, [logged, activeSection]);
+
+  async function uploadArchiveBackground(file: File | undefined) {
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 8 * 1024 * 1024) {
+      setArchiveMessage('Choose a JPG, PNG, or WebP image up to 8 MB.');
+      return;
+    }
+    setArchiveImageUploading(true);
+    setArchiveMessage('');
+    try {
+      const body = new FormData();
+      body.append('files', file);
+      const response = await fetch('/api/admin/event-images', { method: 'POST', body });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.urls?.[0]) throw new Error(result.error || 'Failed to upload background image.');
+      setArchiveDraft((current) => ({ ...current, background_image_url: result.urls[0] }));
+      setArchiveMessage('Background image uploaded. Save settings to publish it.');
+    } catch (err) {
+      setArchiveMessage(err instanceof Error ? err.message : 'Failed to upload background image.');
+    } finally { setArchiveImageUploading(false); }
+  }
 
   async function saveArchiveSettings(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -827,9 +849,11 @@ export default function AdminPage() {
               {archiveLoading ? <p className="muted">Loading archive settings...</p> : <form onSubmit={saveArchiveSettings} className="round-archive-admin-form">
                 <label>ARCHIVE URL<input type="url" value={archiveDraft.archive_url} onChange={(event) => setArchiveDraft((current) => ({ ...current, archive_url: event.target.value }))} placeholder="https://drive.google.com/..." required={archiveDraft.is_active} /></label>
                 <small>Paste the main Google Drive folder or website link containing all event documentation.</small>
-                <label>BACKGROUND IMAGE URL <span>(OPTIONAL)</span><input type="url" value={archiveDraft.background_image_url} onChange={(event) => setArchiveDraft((current) => ({ ...current, background_image_url: event.target.value }))} placeholder="https://.../round-field.webp" /></label>
-                <small>Use a direct HTTPS image URL. If empty, the card uses the built-in dark green background.</small>
-                {archiveDraft.background_image_url && <div className="round-archive-image-preview" style={{ backgroundImage: `url("${archiveDraft.background_image_url}")` }} aria-label="Archive card background preview" />}
+                <label className="round-archive-upload-label">BACKGROUND IMAGE <span>(OPTIONAL)</span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp" disabled={archiveImageUploading || archiveSaving} onChange={(event) => { uploadArchiveBackground(event.target.files?.[0]); event.currentTarget.value = ''; }} />
+                </label>
+                <small>{archiveImageUploading ? 'Uploading image...' : 'Upload JPG, PNG, or WebP. Maximum 8 MB. Leave empty to use the built-in dark green background.'}</small>
+                {archiveDraft.background_image_url && <div className="round-archive-image-preview" style={{ backgroundImage: `url("${archiveDraft.background_image_url}")` }} aria-label="Archive card background preview"><button type="button" onClick={() => setArchiveDraft((current) => ({ ...current, background_image_url: '' }))} aria-label="Remove background image">Remove image</button></div>}
                 <label className="round-archive-active-toggle"><input type="checkbox" checked={archiveDraft.is_active} onChange={(event) => setArchiveDraft((current) => ({ ...current, is_active: event.target.checked }))} /><span><b>Show Event Documentation card on homepage</b><small>Turn off to hide the card without deleting its saved links.</small></span></label>
                 <button type="submit" className="admin-action-button" disabled={archiveSaving || archiveLoading}>{archiveSaving ? 'Saving...' : 'Save Documentation Settings'}</button>
                 {archiveMessage && <p className={archiveMessage.includes('saved') ? 'notice success' : 'notice'}>{archiveMessage}</p>}

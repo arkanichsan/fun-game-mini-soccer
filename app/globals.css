@@ -6388,3 +6388,14 @@ body {
   .round-documentation-watermark { right: 2%; opacity: .8; }
   .round-documentation-watermark svg { width: 76px; height: 76px; }
 }
+
+
+/* ROUND archive banner typography and upload-based background controls. */
+.round-documentation-kicker { letter-spacing: 2.2px; }
+.round-documentation-copy h2 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: clamp(32px, 6vw, 48px); font-weight: 900; letter-spacing: -.5px; line-height: .95; }
+.round-documentation-copy p { font-family: 'DM Sans', sans-serif; }
+.round-documentation-cta { gap: 14px; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 900; letter-spacing: .5px; }
+.round-archive-upload-label { display: grid; gap: 8px; margin-top: 8px; color: #70421f; font-size: 11px; font-weight: 850; letter-spacing: .7px; }
+.round-archive-upload-label input[type='file'] { width: 100%; min-height: 44px; padding: 9px; border: 1px dashed #cdbb9b; border-radius: 10px; background: #fffdf8; color: #6c5a45; font: 500 12px 'DM Sans',sans-serif; letter-spacing: 0; }
+.round-archive-image-preview { position: relative; display: flex; align-items: flex-start; justify-content: flex-end; padding: 8px; background-position: center; background-size: cover; }
+.round-archive-image-preview button { padding: 7px 10px; border: 1px solid rgba(255,255,255,.6); border-radius: 8px; background: rgba(35,35,30,.78); color: #fff; font: 700 10px 'DM Sans',sans-serif; cursor: pointer; }
