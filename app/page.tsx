@@ -73,11 +73,13 @@ export default function Home() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/homepage-appearance', { cache: 'no-store' })
+    const loadAppearance = () => fetch('/api/homepage-appearance', { cache: 'no-store' })
       .then((response) => response.ok ? response.json() : null)
       .then((result) => { if (active && result) setHomepageBackgrounds(result.backgrounds || {}); })
       .catch(() => undefined);
-    return () => { active = false; };
+    loadAppearance();
+    const timer = setInterval(loadAppearance, 60000);
+    return () => { active = false; clearInterval(timer); };
   }, []);
 
   useEffect(() => {
