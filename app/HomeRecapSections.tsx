@@ -8,6 +8,7 @@ import { useLocale } from '@/lib/locale';
 type Award = { category: string; winner_name: string; photo_url?: string | null; winner_stat?: string | null };
 type EventLeader = { player_name: string; photo_url?: string | null; value: number };
 type PlayerLeader = { player_name: string; photo_url?: string | null; goals: number; assists: number };
+type DocumentationSettings = { archive_url: string | null; background_image_url: string | null; is_active: boolean };
 type RecapData = {
   recap: null | { event: { title: string; event_date: string; venue_name: string; photo_documentation_url?: string | null; video_documentation_url?: string | null }; awards: Award[]; eventLeaders?: { top_scorer: EventLeader[]; top_assist: EventLeader[] }; standings: { team: string; gf: number; ga: number; gd: number; points: number }[] };
   allTime: { topScorer: PlayerLeader | null; topAssist: PlayerLeader | null; topScorers: PlayerLeader[]; topAssists: PlayerLeader[] };
@@ -29,6 +30,7 @@ function formatDate(value: string) {
 export default function HomeRecapSections() {
   const { t } = useLocale();
   const [data, setData] = useState<RecapData | null>(null);
+  const [documentation, setDocumentation] = useState<DocumentationSettings | null>(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
   const [isPhotoClosing, setIsPhotoClosing] = useState(false);
   const [shareAward, setShareAward] = useState<{ title: string; name: string; stat: string; photo: string | null } | null>(null);
@@ -202,6 +204,14 @@ export default function HomeRecapSections() {
   }, []);
 
   useEffect(() => {
+    let active = true;
+    const loadDocumentation = () => fetch('/api/event-documentation', { cache: 'no-store' }).then((response) => response.ok ? response.json() : null).then((result) => { if (active && result) setDocumentation(result); }).catch(() => undefined);
+    loadDocumentation();
+    const timer = setInterval(loadDocumentation, 60000);
+    return () => { active = false; clearInterval(timer); };
+  }, []);
+
+  useEffect(() => {
     if (activePhotoIndex === null) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -291,14 +301,18 @@ export default function HomeRecapSections() {
             </div>)}
           </div>
         </div>
-        {(data.recap.event.photo_documentation_url || data.recap.event.video_documentation_url) && <div className="round-event-documentation">
-          <div className="round-event-documentation-heading"><AppIcon name="folder" size={20}/><strong>Event Documentation</strong></div>
-          <div className="round-event-documentation-actions">
-            {data.recap.event.photo_documentation_url && <a className="round-event-documentation-link is-photos" href={data.recap.event.photo_documentation_url} target="_blank" rel="noopener noreferrer"><AppIcon name="image" size={22}/><span>Photos</span></a>}
-            {data.recap.event.video_documentation_url && <a className="round-event-documentation-link is-videos" href={data.recap.event.video_documentation_url} target="_blank" rel="noopener noreferrer"><AppIcon name="play" size={22}/><span>Videos</span></a>}
-          </div>
-        </div>}
       </div>
+    </section>}
+    {documentation?.is_active && documentation.archive_url && <section className="home-section round-home-documentation" data-reveal="section">
+      <a className="round-documentation-banner" href={documentation.archive_url} target="_blank" rel="noopener noreferrer" style={documentation.background_image_url ? { backgroundImage: `linear-gradient(90deg, rgba(8,48,35,.96) 0%, rgba(8,48,35,.82) 48%, rgba(8,48,35,.24) 100%), url("${documentation.background_image_url}")` } : undefined}>
+        <div className="round-documentation-copy">
+          <span className="round-documentation-kicker"><AppIcon name="archive" size={15}/> ROUND COMMUNITY ARCHIVE</span>
+          <h2>Event Documentation</h2>
+          <p>Arsip foto &amp; video seluruh rangkaian event ROUND.</p>
+          <span className="round-documentation-cta"><AppIcon name="image" size={18}/> Lihat Dokumentasi <AppIcon name="arrow-right" size={17}/></span>
+        </div>
+        <span className="round-documentation-watermark" aria-hidden="true"><AppIcon name="camera" size={108}/></span>
+      </a>
     </section>}
     {hasAllTime && <section className="home-section round-home-alltime" data-reveal="section">
       <div className="home-section-card round-home-card">

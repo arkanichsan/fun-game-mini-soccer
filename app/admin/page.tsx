@@ -47,7 +47,7 @@ export default function AdminPage() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [error, setError] = useState('');
   const [adminMenuOpen, setAdminMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<'events' | 'history' | 'create' | 'financial' | 'assets' | 'participants' | 'analytics' | 'results'>('events');
+  const [activeSection, setActiveSection] = useState<'events' | 'history' | 'create' | 'financial' | 'assets' | 'participants' | 'analytics' | 'results' | 'documentation'>('events');
   const showArchivedEvents = activeSection === 'history';
 
   useEffect(() => {
@@ -95,6 +95,10 @@ export default function AdminPage() {
   const [savingDocumentationId, setSavingDocumentationId] = useState<string | null>(null);
   const [documentationSaveMessage, setDocumentationSaveMessage] = useState<Record<string, string>>({});
   const [documentationPublicCheck, setDocumentationPublicCheck] = useState<Record<string, string>>({});
+  const [archiveDraft, setArchiveDraft] = useState({ archive_url: '', background_image_url: '', is_active: false });
+  const [archiveLoading, setArchiveLoading] = useState(false);
+  const [archiveSaving, setArchiveSaving] = useState(false);
+  const [archiveMessage, setArchiveMessage] = useState('');
   const [analyticsPeriod, setAnalyticsPeriod] = useState('7d');
   const [analyticsEventId, setAnalyticsEventId] = useState('all');
   const [analyticsData, setAnalyticsData] = useState<any>(null);
@@ -152,6 +156,39 @@ export default function AdminPage() {
     restoreSession();
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    if (!logged || activeSection !== 'documentation') return;
+    let active = true;
+    setArchiveLoading(true);
+    setArchiveMessage('');
+    fetch('/api/admin/event-documentation', { cache: 'no-store' })
+      .then(async (response) => {
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Unable to load archive settings.');
+        if (active) setArchiveDraft({ archive_url: result.archive_url || '', background_image_url: result.background_image_url || '', is_active: result.is_active === true });
+      })
+      .catch((err) => { if (active) setArchiveMessage(err instanceof Error ? err.message : 'Unable to load archive settings.'); })
+      .finally(() => { if (active) setArchiveLoading(false); });
+    return () => { active = false; };
+  }, [logged, activeSection]);
+
+  async function saveArchiveSettings(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setArchiveSaving(true);
+    setArchiveMessage('');
+    try {
+      const response = await fetch('/api/admin/event-documentation', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(archiveDraft),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Failed to save archive settings.');
+      setArchiveDraft({ archive_url: result.settings.archive_url || '', background_image_url: result.settings.background_image_url || '', is_active: result.settings.is_active === true });
+      setArchiveMessage('Event Documentation settings saved.');
+    } catch (err) {
+      setArchiveMessage(err instanceof Error ? err.message : 'Failed to save archive settings.');
+    } finally { setArchiveSaving(false); }
+  }
 
   function toggleDocumentationEditor(ev: any) {
     const isOpen = expandedDocumentation.includes(ev.id);
@@ -714,6 +751,7 @@ export default function AdminPage() {
             <button type="button" className={activeSection === 'participants' ? "active" : ""} onClick={() => { setActiveSection('participants'); setHistoryEvent('all'); loadParticipantHistory(1, 'all'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="players" /></span> Participant History</button>
             <button type="button" className={activeSection === 'results' ? "active" : ""} onClick={() => { setActiveSection('results'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="trophy" /></span> Results & Awards</button>
             <button type="button" className={activeSection === 'analytics' ? "active" : ""} onClick={() => { setActiveSection('analytics'); loadAnalytics(); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="analytics" /></span> Website Analytics</button>
+            <button type="button" className={activeSection === 'documentation' ? "active" : ""} onClick={() => { setActiveSection('documentation'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="image" /></span> Event Documentation</button>
             <div className="admin-side-spacer"></div>
             <div className="admin-side-footnote">ADMIN CONTROL</div>
           </nav>
@@ -763,9 +801,9 @@ export default function AdminPage() {
         <section className="admin-form-wrap">
           <div className="admin-dashboard-toolbar">
             <div className="admin-dashboard-heading">
-              <span className="eyebrow">{activeSection === 'history' ? 'EVENT ARCHIVE' : activeSection === 'create' ? 'NEW MATCHDAY' : activeSection === 'financial' ? 'FINANCE & REPORTING' : activeSection === 'assets' ? 'ASSET & INVENTORY CONTROL' : activeSection === 'participants' ? 'PARTICIPANT RECORDS' : activeSection === 'analytics' ? 'TRAFFIC & PERFORMANCE' : activeSection === 'results' ? 'MATCH RESULTS & AWARDS' : 'EVENT MANAGEMENT'}</span>
-              <h1>{activeSection === 'history' ? 'Event History' : activeSection === 'create' ? 'Create Event' : activeSection === 'financial' ? 'Financial Overview' : activeSection === 'assets' ? 'Asset Management' : activeSection === 'participants' ? 'Participant History' : activeSection === 'analytics' ? 'Website Analytics' : activeSection === 'results' ? 'Results & Awards' : 'Active Events'}</h1>
-              <p className="muted">{activeSection === 'history' ? 'Browse completed events and revisit their records.' : activeSection === 'create' ? 'Set up a new event and prepare your matchday.' : activeSection === 'financial' ? 'Track income, expenses, and balances across all events.' : activeSection === 'assets' ? 'Manage ROUND-owned assets, inventory quantities, and purchase history.' : activeSection === 'participants' ? 'Review participant activity across every event.' : activeSection === 'analytics' ? 'Monitor website visits and event engagement.' : activeSection === 'results' ? 'Enter match scores, manage award winners, and publish event recaps.' : 'Manage your upcoming events, participants, and matchday operations.'}</p>
+              <span className="eyebrow">{activeSection === 'history' ? 'EVENT ARCHIVE' : activeSection === 'documentation' ? 'ROUND COMMUNITY ARCHIVE' : activeSection === 'create' ? 'NEW MATCHDAY' : activeSection === 'financial' ? 'FINANCE & REPORTING' : activeSection === 'assets' ? 'ASSET & INVENTORY CONTROL' : activeSection === 'participants' ? 'PARTICIPANT RECORDS' : activeSection === 'analytics' ? 'TRAFFIC & PERFORMANCE' : activeSection === 'results' ? 'MATCH RESULTS & AWARDS' : 'EVENT MANAGEMENT'}</span>
+              <h1>{activeSection === 'history' ? 'Event History' : activeSection === 'documentation' ? 'Event Documentation' : activeSection === 'create' ? 'Create Event' : activeSection === 'financial' ? 'Financial Overview' : activeSection === 'assets' ? 'Asset Management' : activeSection === 'participants' ? 'Participant History' : activeSection === 'analytics' ? 'Website Analytics' : activeSection === 'results' ? 'Results & Awards' : 'Active Events'}</h1>
+              <p className="muted">{activeSection === 'history' ? 'Browse completed events and revisit their records.' : activeSection === 'documentation' ? 'Set the single archive link shown on the homepage for every ROUND event.' : activeSection === 'create' ? 'Set up a new event and prepare your matchday.' : activeSection === 'financial' ? 'Track income, expenses, and balances across all events.' : activeSection === 'assets' ? 'Manage ROUND-owned assets, inventory quantities, and purchase history.' : activeSection === 'participants' ? 'Review participant activity across every event.' : activeSection === 'analytics' ? 'Monitor website visits and event engagement.' : activeSection === 'results' ? 'Enter match scores, manage award winners, and publish event recaps.' : 'Manage your upcoming events, participants, and matchday operations.'}</p>
             </div>
           </div>
           {activeSection === 'analytics' && (
@@ -781,6 +819,21 @@ export default function AdminPage() {
                 {analyticsData.truncated && <p className="muted">Data is limited to the 10,000 most recent visits per request.</p>}
                 {analyticsData.total_views === 0 && <p className="muted">No visits recorded for this period. Traffic tracking starts after the migration is applied and the latest version is deployed.</p>}
               </>}
+            </section>
+          )}
+          {activeSection === 'documentation' && (
+            <section className="admin-content-panel round-archive-admin-panel">
+              <div className="round-archive-admin-intro"><AppIcon name="archive" size={24}/><div><h2>Homepage archive card</h2><p>One central URL for photos and videos from all ROUND events. Update it here without editing event records.</p></div></div>
+              {archiveLoading ? <p className="muted">Loading archive settings...</p> : <form onSubmit={saveArchiveSettings} className="round-archive-admin-form">
+                <label>ARCHIVE URL<input type="url" value={archiveDraft.archive_url} onChange={(event) => setArchiveDraft((current) => ({ ...current, archive_url: event.target.value }))} placeholder="https://drive.google.com/..." required={archiveDraft.is_active} /></label>
+                <small>Paste the main Google Drive folder or website link containing all event documentation.</small>
+                <label>BACKGROUND IMAGE URL <span>(OPTIONAL)</span><input type="url" value={archiveDraft.background_image_url} onChange={(event) => setArchiveDraft((current) => ({ ...current, background_image_url: event.target.value }))} placeholder="https://.../round-field.webp" /></label>
+                <small>Use a direct HTTPS image URL. If empty, the card uses the built-in dark green background.</small>
+                {archiveDraft.background_image_url && <div className="round-archive-image-preview" style={{ backgroundImage: `url("${archiveDraft.background_image_url}")` }} aria-label="Archive card background preview" />}
+                <label className="round-archive-active-toggle"><input type="checkbox" checked={archiveDraft.is_active} onChange={(event) => setArchiveDraft((current) => ({ ...current, is_active: event.target.checked }))} /><span><b>Show Event Documentation card on homepage</b><small>Turn off to hide the card without deleting its saved links.</small></span></label>
+                <button type="submit" className="admin-action-button" disabled={archiveSaving || archiveLoading}>{archiveSaving ? 'Saving...' : 'Save Documentation Settings'}</button>
+                {archiveMessage && <p className={archiveMessage.includes('saved') ? 'notice success' : 'notice'}>{archiveMessage}</p>}
+              </form>}
             </section>
           )}
           {activeSection === 'financial' && <FinancialPanel />}
