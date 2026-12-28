@@ -6426,3 +6426,13 @@ body {
   .round-documentation-copy p { font-size: 12px; }
   .round-documentation-cta { margin-top: 12px; padding: 8px 12px; font-size: 10px; }
 }
+
+
+/* Keep the standalone archive section on the same vertical rhythm as adjacent cards. */
+.round-home-documentation {
+  margin-top: 0 !important;
+  padding-top: 38px !important;
+}
+@media (max-width: 767px) {
+  .round-home-documentation { padding-top: 29px !important; }
+}

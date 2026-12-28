@@ -1,5 +1,5 @@
 import {
-  ArrowRight, ArrowUpRight, Award, Banana, CalendarDays, Camera, ChartLine, ChartNoAxesColumnIncreasing, Check, ChevronDown,
+  Archive, ArrowRight, ArrowUpRight, Award, Banana, CalendarDays, Camera, ChartLine, ChartNoAxesColumnIncreasing, Check, ChevronDown,
   CircleDot, Clock3, Crown, Download, Droplets, ExternalLink, Flag, Folder, Footprints, History, Image, ImagePlus,
   Hand, Home, MapPin, Pencil, Play, Plus, Sandwich, Share2, Shield, ShieldCheck, SlidersHorizontal, Trophy,
   Trash2, UserRound, UsersRound, Video, Wallet, X,
@@ -20,6 +20,7 @@ const iconMap: Record<string, LucideIcon> = {
   shield: Shield,
   players: UsersRound,
   image: Image,
+  archive: Archive,
   camera: Camera,
   video: Video,
   droplets: Droplets,
