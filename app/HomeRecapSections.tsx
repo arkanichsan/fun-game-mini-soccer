@@ -343,7 +343,7 @@ export default function HomeRecapSections() {
           <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="chart-no-axes-column-increasing" size={22}/></span><div><h2>{t('All-Time Statistics')}</h2><p>{t('Player performance across all ROUND events.')}</p></div></div>
         </div>
         <div className="round-alltime-list">
-          {leaders.map((leader) => leader.stat && <article className="round-alltime-row" key={leader.category} style={cardBackgroundStyle(leader.category === 'top_scorer' ? 'all_time_top_scorer' : 'all_time_top_assist')}>
+          {leaders.map((leader) => leader.stat && <article className="round-alltime-row" data-alltime-category={leader.category} key={leader.category} style={cardBackgroundStyle(leader.category === 'top_scorer' ? 'all_time_top_scorer' : 'all_time_top_assist')}>
             <div className="round-alltime-card-head"><span className="round-alltime-icon"><AppIcon name={leader.icon} size={21}/></span><b>{leader.category === 'top_scorer' ? 'TOP SCORER' : 'TOP ASSIST'}</b></div>
             <div className="round-alltime-hero">
               {leader.stat.photo_url ? <button type="button" className="round-photo-trigger round-alltime-photo-trigger" onClick={() => openPhoto(leader.stat!.photo_url!, leader.stat!.player_name)} aria-label={`View full photo of ${leader.stat.player_name}`}><img className="round-alltime-photo" src={leader.stat.photo_url} alt={leader.stat.player_name}/><span className="round-photo-hint">{t('View photo')}</span></button> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={34}/></span>}
