@@ -6525,3 +6525,28 @@ body {
   .round-documentation-banner { transition:none; }
   .round-documentation-banner:hover,.round-documentation-banner:active { transform:none; }
 }
+
+/* Tighten the vertical rhythm in tied award cards: title → winner count → portraits. */
+.round-home-awards .round-award-public.is-tied {
+  padding:12px 14px 15px!important;
+}
+.round-home-awards .round-award-public.is-tied .round-award-public-label.is-tied-heading {
+  gap:3px!important;
+  margin:0 0 7px!important;
+}
+.round-home-awards .round-award-public.is-tied .round-award-public-title {
+  min-height:0!important;
+  line-height:1.05!important;
+}
+.round-home-awards .round-award-public.is-tied .round-award-tie-badge {
+  padding:4px 11px!important;
+  line-height:1.05!important;
+}
+.round-home-awards .round-award-public.is-tied .round-award-tied-list {
+  margin-top:0!important;
+  gap:9px!important;
+}
+@media(max-width:380px) {
+  .round-home-awards .round-award-public.is-tied { padding:10px 9px 13px!important; }
+  .round-home-awards .round-award-public.is-tied .round-award-public-label.is-tied-heading { margin-bottom:6px!important; }
+}
