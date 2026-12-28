@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { toPng } from 'html-to-image';
 import AppIcon from '@/lib/AppIcon';
 import { useLocale } from '@/lib/locale';
@@ -9,6 +9,8 @@ type Award = { category: string; winner_name: string; photo_url?: string | null;
 type EventLeader = { player_name: string; photo_url?: string | null; value: number };
 type PlayerLeader = { player_name: string; photo_url?: string | null; goals: number; assists: number };
 type DocumentationSettings = { archive_url: string | null; background_image_url: string | null; is_active: boolean };
+type HomepageBackground = { image_url: string; overlay: 'soft' | 'balanced' | 'strong' };
+type HomepageBackgrounds = Record<string, HomepageBackground>;
 type RecapData = {
   recap: null | { event: { title: string; event_date: string; venue_name: string; photo_documentation_url?: string | null; video_documentation_url?: string | null }; awards: Award[]; eventLeaders?: { top_scorer: EventLeader[]; top_assist: EventLeader[] }; standings: { team: string; gf: number; ga: number; gd: number; points: number }[] };
   allTime: { topScorer: PlayerLeader | null; topAssist: PlayerLeader | null; topScorers: PlayerLeader[]; topAssists: PlayerLeader[] };
@@ -31,6 +33,7 @@ export default function HomeRecapSections() {
   const { t } = useLocale();
   const [data, setData] = useState<RecapData | null>(null);
   const [documentation, setDocumentation] = useState<DocumentationSettings | null>(null);
+  const [homepageBackgrounds, setHomepageBackgrounds] = useState<HomepageBackgrounds>({});
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
   const [isPhotoClosing, setIsPhotoClosing] = useState(false);
   const [shareAward, setShareAward] = useState<{ title: string; name: string; stat: string; photo: string | null } | null>(null);
@@ -205,6 +208,14 @@ export default function HomeRecapSections() {
 
   useEffect(() => {
     let active = true;
+    const loadAppearance = () => fetch('/api/homepage-appearance', { cache: 'no-store' }).then((response) => response.ok ? response.json() : null).then((result) => { if (active && result) setHomepageBackgrounds(result.backgrounds || {}); }).catch(() => undefined);
+    loadAppearance();
+    const timer = setInterval(loadAppearance, 60000);
+    return () => { active = false; clearInterval(timer); };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
     const loadDocumentation = () => fetch('/api/event-documentation', { cache: 'no-store' }).then((response) => response.ok ? response.json() : null).then((result) => { if (active && result) setDocumentation(result); }).catch(() => undefined);
     loadDocumentation();
     const timer = setInterval(loadDocumentation, 60000);
@@ -234,6 +245,17 @@ export default function HomeRecapSections() {
     { category: 'top_assist', title: 'All-Time Top Assist', icon: 'boot', stat: data.allTime.topAssist, standings: data.allTime.topAssists || [], count: data.allTime.topAssist?.assists || 0, unit: 'Assists', rankingUnit: 'Assists', field: 'assists' as const },
   ];
   const hasAllTime = !!(data.allTime.topScorer || data.allTime.topAssist);
+  const cardBackgroundStyle = (key: string, tone: 'light' | 'dark' = 'light'): CSSProperties | undefined => {
+    const item = homepageBackgrounds[key];
+    if (!item?.image_url) return undefined;
+    const strength = item.overlay === 'soft' ? 0.48 : item.overlay === 'strong' ? 0.84 : 0.68;
+    const start = tone === 'dark' ? 'rgba(8,48,35,' : 'rgba(250,246,235,';
+    const end = tone === 'dark' ? 'rgba(8,48,35,' : 'rgba(244,237,219,';
+    return {
+      '--round-card-bg-image': `linear-gradient(135deg, ${start}${strength}) 0%, ${end}${Math.max(0.22, strength - 0.2)}) 100%), url(\"${item.image_url}\")`,
+      backgroundSize: 'cover', backgroundPosition: 'center',
+    } as CSSProperties;
+  };
   const gallery = [
     ...(champion?.photo_url ? [{ src: champion.photo_url, alt: `Winning team ${champion.winner_name}`, title: `Champion • ${teamLabel[champion.winner_name] || champion.winner_name}`, subtitle: data.recap?.event.title || '' }] : []),
     ...awardMeta.flatMap((meta) => {
@@ -259,12 +281,12 @@ export default function HomeRecapSections() {
 
   return <>
     {data.recap && <section className="home-section round-home-awards" data-reveal="section">
-      <div className="home-section-card round-home-card" ref={eventCardRef}>
+      <div className="home-section-card round-home-card" ref={eventCardRef} style={cardBackgroundStyle('previous_event', 'dark')}>
         <div className="home-section-heading round-home-heading">
           <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="trophy" size={22}/></span><div><h2>{t('Previous Event Awards')}</h2><p>{t('Winners and full results from the latest event.')}</p></div></div>
           <div className="round-event-share-stack"><span className="round-event-badge"><AppIcon name="calendar" size={14}/>{data.recap.event.title}</span><button type="button" className="round-share-event-trigger" onClick={openEventShare}><AppIcon name="share-2" size={14}/> Share Event</button></div>
         </div>
-        {champion && <div className="round-champion-banner">
+        {champion && <div className="round-champion-banner" style={cardBackgroundStyle('champion_banner', 'dark')}>
           {champion.photo_url ? <button type="button" className="round-photo-trigger round-champion-photo-trigger" onClick={() => openPhoto(champion.photo_url!, `Winning team ${champion.winner_name}`)} aria-label={`View full photo of ${champion.winner_name}`}><img src={champion.photo_url} alt={`Winning team ${champion.winner_name}`}/><span className="round-photo-hint">{t('View photo')}</span></button> : <div className="round-champion-placeholder"><AppIcon name="trophy" size={42}/><span>{t('CHAMPION')}</span></div> }
           <div className="round-champion-fade"/><span className="round-champion-confetti" aria-hidden="true"/><span className="round-champion-badge"><AppIcon name="trophy" size={12}/> WINNERS</span>
           <div className="round-champion-caption"><small><AppIcon name="crown" size={15}/> THE CHAMPION <AppIcon name="crown" size={15}/></small><strong>{teamLabel[champion.winner_name] || champion.winner_name}</strong></div>
@@ -274,7 +296,7 @@ export default function HomeRecapSections() {
             const award = data.recap?.awards.find((item) => item.category === meta.category);
             const isAutoAward = meta.category === 'top_scorer' || meta.category === 'top_assist';
             const tiedWinners = meta.category === 'top_scorer' ? (data.recap?.eventLeaders?.top_scorer || []) : meta.category === 'top_assist' ? (data.recap?.eventLeaders?.top_assist || []) : [];
-            return <article className={`round-award-public is-photo-overlay ${tiedWinners.length > 1 ? 'is-tied tied-count-' + tiedWinners.length : ''}`} key={meta.category}>
+            return <article className={`round-award-public is-photo-overlay ${tiedWinners.length > 1 ? 'is-tied tied-count-' + tiedWinners.length : ''}`} key={meta.category} style={cardBackgroundStyle(`award_${meta.category}`)}>
               <div className={`round-award-public-label ${isAutoAward && tiedWinners.length > 1 ? 'is-tied-heading' : ''}`}>
                 <div className="round-award-public-title"><AppIcon name={meta.icon} size={17}/><b>{meta.title}</b></div>
                 {tiedWinners.length > 1 && <small className="round-award-tie-badge">{tiedWinners.length} Winners</small>}
@@ -292,7 +314,7 @@ export default function HomeRecapSections() {
             </article>;
           })}
         </div>
-        <div className="round-public-standings">
+        <div className="round-public-standings" style={cardBackgroundStyle('standings')}>
           <h3><AppIcon name="chart-no-axes-column-increasing" size={19}/> Standings</h3>
           <div className="round-public-table">
             <div className="round-public-table-head"><span>#</span><span>{t('Team')}</span><span>GF</span><span>GA</span><span>GD</span><span>{t('Points')}</span></div>
@@ -315,12 +337,12 @@ export default function HomeRecapSections() {
       </a>
     </section>}
     {hasAllTime && <section className="home-section round-home-alltime" data-reveal="section">
-      <div className="home-section-card round-home-card">
+      <div className="home-section-card round-home-card" style={cardBackgroundStyle('all_time')}>
         <div className="home-section-heading round-home-heading">
           <div className="round-home-title"><span className="round-heading-icon"><AppIcon name="chart-no-axes-column-increasing" size={22}/></span><div><h2>{t('All-Time Statistics')}</h2><p>{t('Player performance across all ROUND events.')}</p></div></div>
         </div>
         <div className="round-alltime-list">
-          {leaders.map((leader) => leader.stat && <article className="round-alltime-row" key={leader.category}>
+          {leaders.map((leader) => leader.stat && <article className="round-alltime-row" key={leader.category} style={cardBackgroundStyle(leader.category === 'top_scorer' ? 'all_time_top_scorer' : 'all_time_top_assist')}>
             <div className="round-alltime-card-head"><span className="round-alltime-icon"><AppIcon name={leader.icon} size={21}/></span><b>{leader.category === 'top_scorer' ? 'TOP SCORER' : 'TOP ASSIST'}</b></div>
             <div className="round-alltime-hero">
               {leader.stat.photo_url ? <button type="button" className="round-photo-trigger round-alltime-photo-trigger" onClick={() => openPhoto(leader.stat!.photo_url!, leader.stat!.player_name)} aria-label={`View full photo of ${leader.stat.player_name}`}><img className="round-alltime-photo" src={leader.stat.photo_url} alt={leader.stat.player_name}/><span className="round-photo-hint">{t('View photo')}</span></button> : <span className="round-alltime-avatar"><AppIcon name="user-round" size={34}/></span>}

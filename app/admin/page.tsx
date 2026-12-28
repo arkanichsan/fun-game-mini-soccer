@@ -6,6 +6,7 @@ import FinancialPanel from './FinancialPanel';
 import AssetManagementPanel from './AssetManagementPanel';
 import ResultsAwardsPanel from './ResultsAwardsPanel';
 import ImageCropper from './ImageCropper';
+import HomepageAppearancePanel from './HomepageAppearancePanel';
 import { getEventLifecycle } from '@/lib/event-status';
 import { useEffect, useState, type FormEvent } from 'react';
 import AppIcon from '@/lib/AppIcon';
@@ -47,7 +48,7 @@ export default function AdminPage() {
   const [checkingSession, setCheckingSession] = useState(true);
   const [error, setError] = useState('');
   const [adminMenuOpen, setAdminMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState<'events' | 'history' | 'create' | 'financial' | 'assets' | 'participants' | 'analytics' | 'results' | 'documentation'>('events');
+  const [activeSection, setActiveSection] = useState<'events' | 'history' | 'create' | 'financial' | 'assets' | 'participants' | 'analytics' | 'results' | 'documentation' | 'appearance'>('events');
   const showArchivedEvents = activeSection === 'history';
 
   useEffect(() => {
@@ -777,6 +778,7 @@ export default function AdminPage() {
             <button type="button" className={activeSection === 'results' ? "active" : ""} onClick={() => { setActiveSection('results'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="trophy" /></span> Results & Awards</button>
             <button type="button" className={activeSection === 'analytics' ? "active" : ""} onClick={() => { setActiveSection('analytics'); loadAnalytics(); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="analytics" /></span> Website Analytics</button>
             <button type="button" className={activeSection === 'documentation' ? "active" : ""} onClick={() => { setActiveSection('documentation'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="image" /></span> Event Documentation</button>
+            <button type="button" className={activeSection === 'appearance' ? "active" : ""} onClick={() => { setActiveSection('appearance'); setAdminMenuOpen(false); }}><span className="admin-nav-icon"><AdminActionIcon name="palette" /></span> Homepage Customization</button>
             <div className="admin-side-spacer"></div>
             <div className="admin-side-footnote">ADMIN CONTROL</div>
           </nav>
@@ -826,9 +828,9 @@ export default function AdminPage() {
         <section className="admin-form-wrap">
           <div className="admin-dashboard-toolbar">
             <div className="admin-dashboard-heading">
-              <span className="eyebrow">{activeSection === 'history' ? 'EVENT ARCHIVE' : activeSection === 'documentation' ? 'ROUND COMMUNITY ARCHIVE' : activeSection === 'create' ? 'NEW MATCHDAY' : activeSection === 'financial' ? 'FINANCE & REPORTING' : activeSection === 'assets' ? 'ASSET & INVENTORY CONTROL' : activeSection === 'participants' ? 'PARTICIPANT RECORDS' : activeSection === 'analytics' ? 'TRAFFIC & PERFORMANCE' : activeSection === 'results' ? 'MATCH RESULTS & AWARDS' : 'EVENT MANAGEMENT'}</span>
-              <h1>{activeSection === 'history' ? 'Event History' : activeSection === 'documentation' ? 'Event Documentation' : activeSection === 'create' ? 'Create Event' : activeSection === 'financial' ? 'Financial Overview' : activeSection === 'assets' ? 'Asset Management' : activeSection === 'participants' ? 'Participant History' : activeSection === 'analytics' ? 'Website Analytics' : activeSection === 'results' ? 'Results & Awards' : 'Active Events'}</h1>
-              <p className="muted">{activeSection === 'history' ? 'Browse completed events and revisit their records.' : activeSection === 'documentation' ? 'Set the single archive link shown on the homepage for every ROUND event.' : activeSection === 'create' ? 'Set up a new event and prepare your matchday.' : activeSection === 'financial' ? 'Track income, expenses, and balances across all events.' : activeSection === 'assets' ? 'Manage ROUND-owned assets, inventory quantities, and purchase history.' : activeSection === 'participants' ? 'Review participant activity across every event.' : activeSection === 'analytics' ? 'Monitor website visits and event engagement.' : activeSection === 'results' ? 'Enter match scores, manage award winners, and publish event recaps.' : 'Manage your upcoming events, participants, and matchday operations.'}</p>
+              <span className="eyebrow">{activeSection === 'history' ? 'EVENT ARCHIVE' : activeSection === 'appearance' ? 'HOMEPAGE DESIGN' : activeSection === 'documentation' ? 'ROUND COMMUNITY ARCHIVE' : activeSection === 'create' ? 'NEW MATCHDAY' : activeSection === 'financial' ? 'FINANCE & REPORTING' : activeSection === 'assets' ? 'ASSET & INVENTORY CONTROL' : activeSection === 'participants' ? 'PARTICIPANT RECORDS' : activeSection === 'analytics' ? 'TRAFFIC & PERFORMANCE' : activeSection === 'results' ? 'MATCH RESULTS & AWARDS' : 'EVENT MANAGEMENT'}</span>
+              <h1>{activeSection === 'history' ? 'Event History' : activeSection === 'appearance' ? 'Homepage Customization' : activeSection === 'documentation' ? 'Event Documentation' : activeSection === 'create' ? 'Create Event' : activeSection === 'financial' ? 'Financial Overview' : activeSection === 'assets' ? 'Asset Management' : activeSection === 'participants' ? 'Participant History' : activeSection === 'analytics' ? 'Website Analytics' : activeSection === 'results' ? 'Results & Awards' : 'Active Events'}</h1>
+              <p className="muted">{activeSection === 'history' ? 'Browse completed events and revisit their records.' : activeSection === 'appearance' ? 'Customize backgrounds and gradient treatments for homepage cards.' : activeSection === 'documentation' ? 'Set the single archive link shown on the homepage for every ROUND event.' : activeSection === 'create' ? 'Set up a new event and prepare your matchday.' : activeSection === 'financial' ? 'Track income, expenses, and balances across all events.' : activeSection === 'assets' ? 'Manage ROUND-owned assets, inventory quantities, and purchase history.' : activeSection === 'participants' ? 'Review participant activity across every event.' : activeSection === 'analytics' ? 'Monitor website visits and event engagement.' : activeSection === 'results' ? 'Enter match scores, manage award winners, and publish event recaps.' : 'Manage your upcoming events, participants, and matchday operations.'}</p>
             </div>
           </div>
           {activeSection === 'analytics' && (
@@ -846,6 +848,7 @@ export default function AdminPage() {
               </>}
             </section>
           )}
+          {activeSection === 'appearance' && <HomepageAppearancePanel />}
           {activeSection === 'documentation' && (
             <section className="admin-content-panel round-archive-admin-panel">
               <div className="round-archive-admin-intro"><AppIcon name="archive" size={24}/><div><h2>Homepage archive card</h2><p>One central URL for photos and videos from all ROUND events. Update it here without editing event records.</p></div></div>
